@@ -23,8 +23,8 @@ page-navigation: false
 <ul class="chapters">
 <li><a href="03-vector-spaces.html"><span class="ch-no">3</span><span class="ch-title">벡터공간과 부분공간</span><span class="ch-topics">벡터공간의 공리, 부분공간, 생성</span></a></li>
 <li><a href="04-basis-dimension.html"><span class="ch-no">4</span><span class="ch-title">선형독립, 기저, 차원</span><span class="ch-topics">독립과 종속, 좌표, 차원</span></a></li>
-<li><div class="todo"><span class="ch-no">5</span><span class="ch-title">랭크와 네 부분공간</span><span class="ch-topics">열공간, 행공간, 영공간, 랭크 정리</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">6</span><span class="ch-title">선형변환</span><span class="ch-topics">핵과 상, 행렬표현, 기저변환</span><span class="ch-todo">준비 중</span></div></li>
+<li><a href="05-rank.html"><span class="ch-no">5</span><span class="ch-title">랭크와 네 부분공간</span><span class="ch-topics">열공간, 행공간, 영공간, 랭크 정리</span></a></li>
+<li><a href="06-linear-maps.html"><span class="ch-no">6</span><span class="ch-title">선형변환</span><span class="ch-topics">핵과 상, 행렬표현, 기저변환</span></a></li>
 </ul>
 ```
 
@@ -32,8 +32,8 @@ page-navigation: false
 
 ```{=html}
 <ul class="chapters">
-<li><div class="todo"><span class="ch-no">7</span><span class="ch-title">행렬식</span><span class="ch-topics">정의와 성질, 여인수 전개, 부피</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">8</span><span class="ch-title">고윳값과 대각화</span><span class="ch-topics">특성다항식, 고유공간, 대각화 조건</span><span class="ch-todo">준비 중</span></div></li>
+<li><a href="07-determinants.html"><span class="ch-no">7</span><span class="ch-title">행렬식</span><span class="ch-topics">정의와 성질, 여인수 전개, 부피</span></a></li>
+<li><a href="08-eigenvalues.html"><span class="ch-no">8</span><span class="ch-title">고윳값과 대각화</span><span class="ch-topics">특성다항식, 고유공간, 대각화 조건</span></a></li>
 </ul>
 ```
 

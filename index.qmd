@@ -23,7 +23,7 @@ page-navigation: false
       <img src="assets/analysis.svg" alt="">
       <h2>해석학</h2>
       <p>극한과 연속, 미적분, 르베그 적분, 복소해석</p>
-      <span class="state">8장 작성</span>
+      <span class="state">13장 작성</span>
     </a>
     <a class="card-subject" href="number-theory/index.html">
       <img src="assets/number-theory.svg" alt="">

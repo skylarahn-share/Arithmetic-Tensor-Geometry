@@ -27,8 +27,8 @@ page-navigation: false
 
 ```{=html}
 <ul class="chapters">
-<li><div class="todo"><span class="ch-no">9</span><span class="ch-title">거리공간</span><span class="ch-topics">열린집합, 완비성, 콤팩트성, 축소사상</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">10</span><span class="ch-title">여러 변수의 미분</span><span class="ch-topics">전미분, 역함수 정리, 음함수 정리, 라그랑주 승수</span><span class="ch-todo">준비 중</span></div></li>
+<li><a href="09-metric-spaces.html"><span class="ch-no">9</span><span class="ch-title">거리공간</span><span class="ch-topics">열린집합, 완비성, 콤팩트성, 축소사상</span></a></li>
+<li><a href="10-several-variables.html"><span class="ch-no">10</span><span class="ch-title">여러 변수의 미분</span><span class="ch-topics">전미분, 역함수 정리, 음함수 정리, 라그랑주 승수</span></a></li>
 </ul>
 ```
 
@@ -36,9 +36,9 @@ page-navigation: false
 
 ```{=html}
 <ul class="chapters">
-<li><div class="todo"><span class="ch-no">11</span><span class="ch-title">측도</span><span class="ch-topics">길이를 다시 정의하기, 외측도, 가측집합</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">12</span><span class="ch-title">르베그 적분</span><span class="ch-topics">단조수렴, 지배수렴, 푸비니 정리</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">13</span><span class="ch-title">함수의 크기와 공간</span><span class="ch-topics">노름, 완비성, 조밀한 함수들</span><span class="ch-todo">준비 중</span></div></li>
+<li><a href="11-measure.html"><span class="ch-no">11</span><span class="ch-title">측도</span><span class="ch-topics">길이를 다시 정의하기, 외측도, 가측집합</span></a></li>
+<li><a href="12-lebesgue-integral.html"><span class="ch-no">12</span><span class="ch-title">르베그 적분</span><span class="ch-topics">단조수렴, 지배수렴, 푸비니 정리</span></a></li>
+<li><a href="13-lp-spaces.html"><span class="ch-no">13</span><span class="ch-title">함수의 크기와 공간</span><span class="ch-topics">노름, 완비성, 조밀한 함수들</span></a></li>
 </ul>
 ```
 

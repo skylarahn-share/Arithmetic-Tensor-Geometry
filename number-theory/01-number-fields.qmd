@@ -1,0 +1,312 @@
+---
+title: "[1장]{.chapter-no} 수체와 절댓값"
+pagetitle: "1장 수체와 절댓값"
+chapter: 1
+jupyter: python3
+---
+
+$0$이 아닌 정수의 크기는 $1$ 이상입니다. 단순하지만 정수론의 많은 증명이 이 사실로 끝납니다. 이 장의 목표는 이 원리를 $\sqrt2$나 $i$가 들어 있는 수로 넓히는 것입니다. 그러려면 수의 **크기를 재는 방법**이 여러 가지라는 것부터 알아야 합니다.
+
+## 유리수의 크기를 재는 방법
+
+::: {#def-abs}
+## 절댓값
+체 $K$에서 음이 아닌 실수로 가는 함수 $|\cdot|$이 다음을 만족하면 **절댓값**이라 한다.
+
+- $|x|=0$일 필요충분조건은 $x=0$이다.
+- $|xy|=|x||y|$
+- $|x+y|\le|x|+|y|$
+
+$0$이 아닌 모든 $x$에서 $1$인 절댓값은 **자명하다**고 한다.
+:::
+
+보통의 절댓값 말고도 있습니다. $0$이 아닌 유리수 $x$를 $x=p^v\frac ab$로 쓰고($a,b$는 소수 $p$로 나누어떨어지지 않는 정수) $v_p(x)=v$라 합시다. $|x|_p=p^{-v_p(x)}$, $|0|_p=0$이 **$p$진 절댓값**입니다. $p$로 많이 나누어질수록 작습니다.
+
+::: {#prp-ultra}
+## 강한 삼각부등식
+$$|x+y|_p\le\max(|x|_p,|y|_p)$$
+이고, $|x|_p\ne|y|_p$이면 등호가 성립한다.
+:::
+
+::: {.proof}
+$v=\min(v_p(x),v_p(y))$라 하면 $x=p^v\frac ab$, $y=p^v\frac cd$이고 $b,d$는 $p$로 나누어떨어지지 않는다. $x+y=p^v\frac{ad+bc}{bd}$이므로 $v_p(x+y)\ge v$다. 이것이 부등식이다.
+
+$|x|_p>|y|_p$라 하자. $x=(x+y)-y$이므로 $|x|_p\le\max(|x+y|_p,|y|_p)$다. 왼쪽이 $|y|_p$보다 크므로 $|x|_p\le|x+y|_p$이고, 앞의 부등식과 합치면 등호다. $\square$
+:::
+
+::: {#exm-padic}
+## 5진 절댓값
+$|50|_5=\frac1{25}$, $|\frac35|_5=5$, $|7|_5=1$이다. $1,\ 1+5,\ 1+5+25,\dots$의 이웃한 차이 $5,25,125,\dots$는 5진 절댓값으로 $0$에 가까워진다. 실제로 이 합은 $\frac{5^{n}-1}4$이고, 5진 거리로는 $-\frac14$로 수렴한다.
+:::
+
+더 이상한 절댓값은 없을까요? 없습니다.
+
+::: {#thm-ostrowski}
+## 오스트로프스키 정리
+$\mathbb Q$의 자명하지 않은 절댓값은 보통의 절댓값 $|x|^c$ $(0<c\le1)$이거나, 어떤 소수 $p$의 $|x|_p^c$ $(c>0)$다.
+:::
+
+::: {.proof}
+절댓값을 $\|\cdot\|$로 쓰자. 곱을 보존하므로 양의 정수에서의 값만 알면 된다.
+
+비교하는 부등식
+
+:   $a,b\ge2$를 정수라 하고 $b^k$을 $a$진법으로 쓰자. $b^k=c_0+c_1a+\cdots+c_sa^s$이고 $0\le c_i<a$, $s\le k\frac{\log b}{\log a}$다. $M$을 $\|0\|,\dots,\|a-1\|$의 최댓값이라 하면
+    $$\|b\|^k\le(s+1)\,M\max(1,\|a\|)^s.$$
+    $k$제곱근을 취하고 $k\to\infty$로 보내면 $\|b\|\le\max(1,\|a\|)^{\log b/\log a}$다.
+
+모든 $a\ge2$에서 $\|a\|>1$인 경우
+
+:   부등식에서 $\|b\|^{1/\log b}\le\|a\|^{1/\log a}$이고, $a$와 $b$를 바꾸면 반대도 성립한다. 그러므로 $\|a\|^{1/\log a}$는 $a$와 상관없는 상수 $e^c$이고 $\|a\|=a^c$다. $2^c=\|1+1\|\le2$이므로 $c\le1$이다.
+
+$\|a\|\le1$인 $a\ge2$가 있는 경우
+
+:   부등식에 의해 모든 정수 $b$에서 $\|b\|\le1$이다. 자명하지 않으므로 $\|p\|<1$인 소수 $p$가 있다. 다른 소수 $q$도 $\|q\|<1$이라면, $N$을 크게 잡아 $\|p^N\|,\|q^N\|<\frac12$이 되게 하자. $p^N$과 $q^N$은 서로소이므로 $up^N+vq^N=1$인 정수 $u,v$가 있고, $1\le\|u\|\|p^N\|+\|v\|\|q^N\|<1$이 되어 모순이다. 그러므로 다른 소수에서는 모두 $1$이고, $\|x\|=\|p\|^{v_p(x)}$다. $\square$
+:::
+
+지수 $c$는 눈금을 바꾸는 것뿐이므로, 유리수의 크기를 재는 방법은 **보통의 절댓값 하나와 소수마다 하나씩**입니다. 알맞은 눈금을 고르면 이들이 **곱 공식**으로 묶입니다(산술 텐서 기하학 [정리 2.3](../arithmetic-tensor-geometry/02-multiples.qmd#product-thm)).
+$$|x|\cdot\prod_p|x|_p=1\qquad(x\in\mathbb Q,\ x\ne0)$$
+
+## 수체와 매장
+
+::: {#def-field}
+## 수체와 매장
+$\mathbb C$에 들어 있는 체 $K$가 $\mathbb Q$를 포함하고, $\mathbb Q$ 위의 벡터공간으로서 유한차원이면 **수체**라 한다. 그 차원 $n$을 $K$의 **차수**라 한다. 합과 곱을 보존하고 $1$을 $1$로 보내는 함수 $\sigma:K\to\mathbb C$를 $K$의 **매장**이라 한다.
+:::
+
+::: {#exm-fields}
+## 매장의 예
+
+- $\mathbb Q(\sqrt2)=\{a+b\sqrt2\}$의 차수는 $2$다. $\sigma(\sqrt2)^2=\sigma(2)=2$이므로 매장은 $\sqrt2$를 $\sqrt2$나 $-\sqrt2$로 보내는 두 개다.
+- $\mathbb Q(i)$의 매장은 그대로 두는 것과 켤레복소수를 취하는 것, 두 개다.
+- $\mathbb Q(\sqrt[3]2)$의 차수는 $3$이다. $\sqrt[3]2$를 $x^3=2$의 세 근 가운데 하나로 보낼 수 있다. 하나는 실수이고 둘은 켤레복소수다.
+:::
+
+$\sqrt2$와 $-\sqrt2$는 유리수의 관점에서는 구별되지 않습니다. 둘 다 “제곱해서 $2$가 되는 수”입니다. 매장은 이런 **똑같이 자격 있는 해석**을 모두 모은 것입니다.
+
+::: {#thm-embed}
+## 매장의 개수
+차수가 $n$인 수체의 매장은 꼭 $n$개다.
+:::
+
+::: {.proof}
+수체는 원소 하나로 생성된다는 원시원소 정리를 쓴다. $K=\mathbb Q(\theta)$라 하고, $\theta$를 근으로 하는 가장 낮은 차수의 유리수 계수 다항식을 $m(x)$라 하자. 현대대수학 [예 1.9.1](../abstract-algebra/01-quotient-rings.qmd#sqrt2-exm)과 같은 방법으로 $K\cong\mathbb Q[x]/(m)$이고, $m$의 차수가 $n$이다.
+
+매장은 $\theta$가 가는 곳으로 정해지고, 그곳은 $m$의 근이어야 한다. 거꾸로 $m$의 어떤 근으로 보내도 매장이 된다.
+
+$m$에는 중근이 없다. 중근이 있다면 $m$과 도함수 $m'$에 공통근이 있어 둘의 최대공약수가 상수가 아니다. 그런데 $m$은 더 낮은 차수의 다항식으로 인수분해되지 않으므로 그 최대공약수는 $m$이어야 하고, 차수가 더 낮은 $m'\ne0$을 나눌 수 없다. 따라서 근은 $n$개다. $\square$
+:::
+
+실수로 가는 매장의 수를 $r_1$, 켤레끼리 짝지은 복소수 매장의 쌍의 수를 $r_2$라 하면 $r_1+2r_2=n$입니다.
+
+## 노름과 대각합
+
+::: {#def-norm}
+## 노름과 대각합
+$\alpha\in K$를 곱하는 것은 $\mathbb Q$ 위의 $n$차원 벡터공간 $K$의 선형변환이다. 이 선형변환의 행렬식을 $\alpha$의 **노름** $N(\alpha)$, 대각합을 $\alpha$의 **대각합** $\operatorname{Tr}(\alpha)$라 한다. 둘 다 유리수다.
+:::
+
+::: {#thm-norm}
+## 모든 매장을 곱하고 더하기
+$K$의 매장이 $\sigma_1,\dots,\sigma_n$이면
+$$N(\alpha)=\prod_i\sigma_i(\alpha),\qquad\operatorname{Tr}(\alpha)=\sum_i\sigma_i(\alpha).$$
+:::
+
+::: {.proof}
+$K=\mathbb Q(\theta)$의 기저 $1,\theta,\dots,\theta^{n-1}$에서 $\alpha$를 곱하는 변환의 행렬을 $M$이라 하자. 즉 $\alpha\theta^{j}=\sum_kM_{kj}\theta^{k}$다. 양변에 $\sigma_i$를 취하면
+$$\sigma_i(\alpha)\,\sigma_i(\theta)^{j}=\sum_k\sigma_i(\theta)^{k}M_{kj}.$$
+
+$W_{ij}=\sigma_i(\theta)^j$이고 $D$가 $\sigma_i(\alpha)$를 대각성분으로 하는 대각행렬이면, 이 식은 $DW=WM$이다.
+
+$W$는 가역이다. $W\mathbf c=\mathbf0$이면 $n$차보다 낮은 다항식 $\sum c_jx^j$가 서로 다른 $n$개의 수 $\sigma_i(\theta)$에서 $0$이 되므로 $\mathbf c=\mathbf0$이다.
+
+그러므로 $M=W^{-1}DW$는 $D$와 닮았고, 행렬식과 대각합이 같다. $\square$
+:::
+
+::: {#exm-norm}
+## 이차체의 노름
+$\mathbb Q(\sqrt2)$에서 $N(a+b\sqrt2)=(a+b\sqrt2)(a-b\sqrt2)=a^2-2b^2$이고 $\operatorname{Tr}(a+b\sqrt2)=2a$다. $\mathbb Q(i)$에서 $N(a+bi)=a^2+b^2$이다.
+:::
+
+## 대수적 정수
+
+수체에서 정수의 역할을 하는 수는 무엇일까요?
+
+::: {#def-algint}
+## 대수적 정수
+최고차항의 계수가 $1$인 정수 계수 다항식의 근이 되는 복소수를 **대수적 정수**라 한다. 수체 $K$에 속하는 대수적 정수 전체를 $K$의 **정수환** $\mathcal O_K$라 한다.
+:::
+
+$\sqrt2$는 $x^2-2$의 근이고 $i$는 $x^2+1$의 근이므로 대수적 정수입니다. $\frac{1+\sqrt5}2$도 $x^2-x-1$의 근이므로 대수적 정수입니다.
+
+::: {#prp-rational}
+## 유리수인 대수적 정수
+대수적 정수가 유리수이면 정수다.
+:::
+
+::: {.proof}
+기약분수 $\frac ab$가 $x^m+c_{m-1}x^{m-1}+\cdots+c_0$의 근이라 하자. $b^m$을 곱하면 $a^m=-b(c_{m-1}a^{m-1}+\cdots+c_0b^{m-1})$이므로 $b$가 $a^m$을 나눈다. $a$와 $b$가 서로소이므로 $b=\pm1$이다. $\square$
+:::
+
+::: {#thm-ring}
+## 대수적 정수의 합과 곱
+대수적 정수의 합, 차, 곱은 대수적 정수다. 따라서 $\mathcal O_K$는 환이다.
+:::
+
+::: {.proof}
+대수적 정수는 정수행렬의 고윳값이다
+
+:   $\alpha^m=-c_0-c_1\alpha-\cdots-c_{m-1}\alpha^{m-1}$이라 하고 $\mathbf v=(1,\alpha,\dots,\alpha^{m-1})$이라 하자. $\alpha\mathbf v$의 각 성분은 $\mathbf v$의 성분들의 정수 계수 결합이다. 즉 $A\mathbf v=\alpha\mathbf v$인 정수행렬 $A$가 있다.
+
+    거꾸로 정수행렬의 고윳값은 특성다항식(선형대수학 [정의 8.3](../linear-algebra/08-eigenvalues.qmd#charpoly-def))의 근이고, 이것은 최고차항의 계수가 $1$인 정수 계수 다항식이다($\det(\lambda I-A)$로 쓸 때).
+
+두 행렬을 합치기
+
+:   $A\mathbf v=\alpha\mathbf v$, $B\mathbf w=\beta\mathbf w$라 하자. 성분이 $u_{ij}=v_iw_j$인 벡터 $\mathbf u\ne\mathbf0$을 생각하면
+    $$\alpha\beta\,u_{ij}=\sum_{k,l}A_{ik}B_{jl}\,u_{kl},\qquad(\alpha\pm\beta)\,u_{ij}=\sum_kA_{ik}u_{kj}\pm\sum_lB_{jl}u_{il}.$$
+    오른쪽은 모두 $\mathbf u$에 정수행렬을 곱한 것이다. 그러므로 $\alpha\beta$와 $\alpha\pm\beta$도 정수행렬의 고윳값이다. $\square$
+:::
+
+이제 처음의 원리를 넓힐 수 있습니다.
+
+::: {#thm-big}
+## 켤레가 모두 작을 수는 없다
+$\alpha\in\mathcal O_K$이면 $N(\alpha)$와 $\operatorname{Tr}(\alpha)$는 정수다. 특히 $\alpha\ne0$이면
+$$\prod_i|\sigma_i(\alpha)|\ge1$$
+이고, $|\sigma_i(\alpha)|\ge1$인 매장 $\sigma_i$가 적어도 하나 있다.
+:::
+
+::: {.proof}
+매장은 정수 계수 다항식을 그대로 두므로 $\sigma_i(\alpha)$도 같은 다항식의 근이고, 대수적 정수다. [@thm-ring]에 의해 이들의 곱과 합인 $N(\alpha)$와 $\operatorname{Tr}(\alpha)$도 대수적 정수다. 둘 다 유리수이므로 [@prp-rational]에 의해 정수다.
+
+$\alpha\ne0$이면 $\sigma_i(\alpha)\ne0$이므로 $N(\alpha)$는 $0$이 아닌 정수이고, 크기가 $1$ 이상이다. $\square$
+:::
+
+예를 들어 $\sqrt2-1\approx0.414$는 작지만, 켤레 $-\sqrt2-1\approx-2.414$는 큽니다. 둘을 곱하면 크기가 정확히 $1$입니다.
+
+```{python}
+#| label: fig-lattice
+#| fig-cap: "$a+b\\sqrt2$를 점 $(a+b\\sqrt2,\\ a-b\\sqrt2)$에 찍은 것. 대수적 정수들은 격자를 이룬다. 회색 영역은 두 좌표의 곱의 크기가 $1$보다 작은 곳이고, 원점 말고는 그 안에 점이 없다. 붉은 점은 곱의 크기가 정확히 $1$인 수다."
+#| fig-alt: "기울어진 격자점과 쌍곡선으로 둘러싸인 영역. 영역 안에는 원점만 있다"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+L = 6.4
+fig, ax = plt.subplots(figsize=(5.6, 5.6)); plane(ax, (-L, L), (-L, L))
+g = np.linspace(-L, L, 801); X, Y = np.meshgrid(g, g)
+ax.contourf(X, Y, abs(X * Y), levels=[0, 1], colors=[GRAY], alpha=.2)
+ax.contour(X, Y, abs(X * Y), levels=[1], colors=[GRAY], linewidths=1.2)
+r = 2**.5
+for a in range(-9, 10):
+    for b in range(-9, 10):
+        x, y = a + b * r, a - b * r
+        if abs(x) < L and abs(y) < L:
+            u = abs(a * a - 2 * b * b) == 1
+            ax.plot(x, y, "o", color=RED if u else "black", ms=7 if u else 5)
+for x, y, s, dx, dy in ((1, 1, "$1$", .25, .25), (1 + r, 1 - r, r"$1+\sqrt{2}$", .25, -.55), (r - 1, -r - 1, r"$\sqrt{2}-1$", .3, -.35), (0, 0, "$0$", .2, .22)):
+    ax.text(x + dx, y + dy, s, fontsize=14, bbox=dict(facecolor="white", edgecolor="none", pad=1, alpha=.85))
+plt.tight_layout(); plt.show()
+```
+
+## 아이디얼로 하는 소인수분해
+
+정수환에서는 소인수분해가 하나로 정해지지 않을 수 있습니다.
+
+::: {#exm-six}
+## 6의 두 가지 분해
+$\mathbb Z[\sqrt{-5}]$에서
+$$6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$$
+이다. 네 수의 노름은 $4,9,6,6$이다. 이 가운데 하나가 더 쪼개진다면 노름이 $2$나 $3$인 원소가 있어야 하는데, $a^2+5b^2$은 $2$도 $3$도 될 수 없다. 서로 다른 두 분해다.
+:::
+
+수 대신 아이디얼을 쓰면 문제가 사라집니다. 아이디얼 $\mathfrak a$, $\mathfrak b$의 곱 $\mathfrak{ab}$는 $ab$ 꼴의 원소들을 유한개 더한 것 전체입니다.
+
+::: {#thm-dedekind}
+## 아이디얼의 소인수분해
+수체 $K$의 $\mathcal O_K$에서 $0$이 아닌 모든 아이디얼은 극대 아이디얼들의 곱으로 쓸 수 있고, 순서를 빼면 그 방법은 하나뿐이다. 또 $N\mathfrak a=|\mathcal O_K/\mathfrak a|$는 유한하고 $N(\mathfrak{ab})=N\mathfrak a\cdot N\mathfrak b$다.
+:::
+
+이 정리는 대수적 정수론의 기본 정리입니다. 증명은 길어서 여기서는 생략하고 결과만 쓰겠습니다. [@exm-six]에서는 $\mathfrak p=(2,1+\sqrt{-5})$, $\mathfrak q=(3,1+\sqrt{-5})$, $\mathfrak q'=(3,1-\sqrt{-5})$로 두면 $(6)=\mathfrak p^2\mathfrak{qq}'$ 하나입니다. $(2)=\mathfrak p^2$, $(3)=\mathfrak{qq}'$, $(1+\sqrt{-5})=\mathfrak{pq}$, $(1-\sqrt{-5})=\mathfrak{pq}'$이고, 앞의 두 분해는 이것을 다르게 묶은 것입니다.
+
+보통의 소수는 수체로 올라가면 이렇게 갈라지기도 합니다. $\mathbb Q(i)$에서는 세 가지가 모두 일어납니다.
+
+| 소수 | $\mathbb Z[i]$에서 | 부르는 말 |
+|---|---|---|
+| $5=(2+i)(2-i)$ | 서로 다른 둘의 곱 | 갈라진다 |
+| $3$ | 그대로 | 관성이다 |
+| $2=-i(1+i)^2$ | 같은 것의 제곱 | 분기한다 |
+
+## 자리와 곱 공식
+
+이제 수체의 크기를 재는 방법을 모두 모읍시다.
+
+::: {#def-place}
+## 자리와 절댓값
+수체 $K$의 **자리** $v$는 다음 세 가지이고, 자리마다 $x\ne0$의 크기 $|x|_v$를 정한다.
+
+- 극대 아이디얼 $\mathfrak p$: $(x)$의 분해에 나오는 $\mathfrak p$의 지수를 $v_{\mathfrak p}(x)$라 하고, $|x|_{\mathfrak p}=(N\mathfrak p)^{-v_{\mathfrak p}(x)}$로 정한다.
+- 실수 매장 $\sigma$: $|x|_\sigma=|\sigma(x)|$
+- 켤레복소수 매장의 쌍 $\sigma,\bar\sigma$: $|x|_\sigma=|\sigma(x)|^2$
+
+앞의 것을 **유한 자리**, 뒤의 둘을 **무한 자리**라 한다. $x=\frac ab$ $(a,b\in\mathcal O_K)$이면 $v_{\mathfrak p}(x)=v_{\mathfrak p}(a)-v_{\mathfrak p}(b)$로 정한다.
+:::
+
+복소수 매장에서 제곱을 하는 것은 켤레 두 개의 몫을 한꺼번에 세기 때문입니다. 제곱한 것은 삼각부등식을 만족하지 않지만, 이렇게 눈금을 잡아야 다음 공식이 깔끔해집니다.
+
+::: {#thm-product}
+## 수체의 곱 공식
+$x\in K$, $x\ne0$이면 유한개를 뺀 모든 자리에서 $|x|_v=1$이고
+$$\prod_v|x|_v=1.$$
+:::
+
+::: {.proof}
+양변이 곱을 보존하고 모든 원소가 $\frac ab$ 꼴이므로 $x\in\mathcal O_K$일 때 보이면 된다.
+
+무한 자리
+
+:   눈금을 정한 방법과 [@thm-norm]에 의해 무한 자리의 곱은 $\prod_i|\sigma_i(x)|=|N(x)|$다.
+
+유한 자리
+
+:   $(x)=\prod\mathfrak p^{v_{\mathfrak p}(x)}$이므로 [@thm-dedekind]에 의해 유한 자리의 곱은 $\prod(N\mathfrak p)^{-v_{\mathfrak p}(x)}=|\mathcal O_K/(x)|^{-1}$이다.
+
+둘은 역수다
+
+:   $\mathcal O_K$는 정수 좌표 $n$개로 나타낼 수 있다(이것도 표준적인 사실이다). $x$를 곱하는 것은 이 좌표에서 정수행렬이고, 그 행렬식이 $N(x)$다. $\mathbb Z^n$을 정수행렬로 보낸 상의 잉여류는 $\mathbb Z^n$ 안에 행렬식의 크기만큼 있으므로 $|\mathcal O_K/(x)|=|N(x)|$다. $\square$
+:::
+
+::: {#exm-product}
+## $2+i$의 크기
+$\mathbb Q(i)$에서 $x=2+i$라 하자. 무한 자리는 하나이고 크기는 $|2+i|^2=5$다. $(2+i)$는 $N\mathfrak p=5$인 극대 아이디얼이고 그 자리의 크기는 $\frac15$이다. 다른 자리에서는 모두 $1$이므로 곱은 $1$이다. $(2-i)$에서는 크기가 $1$이다. **$5$를 나누는 두 자리가 $2+i$를 구별한다.**
+:::
+
+## 산술 텐서 기하학에서는
+
+[@thm-product]은 “한 곳에서 작아지면 다른 곳에서 커진다”는 원리를 수체로 넓힌 것입니다. 아델 비교 정리는 수 $x$ 대신 **텐서**를 넣고, 자리마다 다른 방법으로 크기를 재어 같은 종류의 부등식을 얻습니다. [@thm-big]은 매장마다 얻은 추정을 하나로 모을 때 쓰입니다. 어떤 매장에서는 작고 어떤 매장에서는 크더라도, 모으면 $0$이 아닌 정수가 됩니다.
+
+## 연습문제
+
+::: {.exercise}
+$|\frac{20}{9}|_v$를 $\mathbb Q$의 모든 자리에서 구하고 곱이 $1$임을 확인하라.
+:::
+
+::: {.solution}
+보통의 크기는 $\frac{20}9$이다. $\frac{20}9=2^2\cdot5\cdot3^{-2}$이므로 $2,5,3$에서 $\frac14,\ \frac15,\ 9$이고 나머지 소수에서는 $1$이다. $\frac{20}9\cdot\frac14\cdot\frac15\cdot9=1$이다.
+:::
+
+::: {.exercise}
+$p$진 절댓값으로 재면 모든 삼각형이 이등변삼각형임을 보여라.
+:::
+
+::: {.solution}
+세 점 $x,y,z$에 대해 $x-z=(x-y)+(y-z)$다. $|x-y|_p\ne|y-z|_p$이면 [@prp-ultra]에 의해 $|x-z|_p$는 둘 중 큰 것과 같다. 어느 경우든 두 변의 길이가 같다.
+:::
+
+::: {.exercise}
+$\alpha\in\mathcal O_K$에 대해, $\alpha$의 역원이 $\mathcal O_K$에 있을 필요충분조건은 $N(\alpha)=\pm1$임을 보여라. $\mathbb Z[\sqrt2]$에 그런 수가 무한히 많음을 보여라.
+:::
+
+::: {.solution}
+$\alpha\beta=1$이면 정수 $N(\alpha)N(\beta)=1$이므로 $N(\alpha)=\pm1$이다. 거꾸로 $N(\alpha)=\pm1$이면 $\alpha^{-1}=\pm\prod_{\sigma_i\ne\mathrm{id}}\sigma_i(\alpha)$다. 오른쪽은 대수적 정수들의 곱이고, 왼쪽은 $K$에 속하므로 $\alpha^{-1}\in\mathcal O_K$다.
+
+$N(1+\sqrt2)=-1$이므로 $(1+\sqrt2)^k$의 노름은 모두 $\pm1$이고, 이 수들은 점점 커지므로 서로 다르다.
+:::

@@ -41,9 +41,9 @@ page-navigation: false
 
 ```{=html}
 <ul class="chapters">
-<li><div class="todo"><span class="ch-no">9</span><span class="ch-title">내적과 직교성</span><span class="ch-topics">정사영, 그람–슈미트, 최소제곱법</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">10</span><span class="ch-title">대칭행렬과 스펙트럼 정리</span><span class="ch-topics">직교대각화, 이차형식, 양의 정부호</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">11</span><span class="ch-title">특잇값 분해</span><span class="ch-topics">SVD, 저랭크 근사</span><span class="ch-todo">준비 중</span></div></li>
+<li><a href="09-orthogonality.html"><span class="ch-no">9</span><span class="ch-title">내적과 직교성</span><span class="ch-topics">정사영, 그람–슈미트, 최소제곱법</span></a></li>
+<li><a href="10-spectral.html"><span class="ch-no">10</span><span class="ch-title">대칭행렬과 스펙트럼 정리</span><span class="ch-topics">직교대각화, 이차형식, 양의 정부호</span></a></li>
+<li><a href="11-svd.html"><span class="ch-no">11</span><span class="ch-title">특잇값 분해</span><span class="ch-topics">SVD, 저랭크 근사</span></a></li>
 </ul>
 ```
 
@@ -51,7 +51,7 @@ page-navigation: false
 
 ```{=html}
 <ul class="chapters">
-<li><div class="todo"><span class="ch-no">12</span><span class="ch-title">조르당 표준형</span><span class="ch-topics">케일리–해밀턴, 최소다항식, 일반화 고유벡터</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">13</span><span class="ch-title">쌍대공간과 쌍선형형식</span><span class="ch-topics">선형범함수, 쌍대기저, 쌍선형형식</span><span class="ch-todo">준비 중</span></div></li>
+<li><a href="12-jordan.html"><span class="ch-no">12</span><span class="ch-title">조르당 표준형</span><span class="ch-topics">케일리–해밀턴, 최소다항식, 일반화 고유벡터</span></a></li>
+<li><a href="13-dual.html"><span class="ch-no">13</span><span class="ch-title">쌍대공간과 쌍선형형식</span><span class="ch-topics">선형범함수, 쌍대기저, 쌍선형형식</span></a></li>
 </ul>
 ```

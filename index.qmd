@@ -17,7 +17,7 @@ page-navigation: false
       <img src="assets/linear-algebra.svg" alt="">
       <h2>선형대수학</h2>
       <p>연립방정식에서 벡터공간, 고윳값, 특잇값 분해까지</p>
-      <span class="state">1–8장 작성</span>
+      <span class="state">전체 13장</span>
     </a>
     <a class="card-subject" href="analysis/index.html">
       <img src="assets/analysis.svg" alt="">

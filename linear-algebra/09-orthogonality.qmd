@@ -1,0 +1,328 @@
+---
+title: "[9장]{.chapter-no} 내적과 직교성"
+pagetitle: "9장 내적과 직교성"
+chapter: 9
+jupyter: python3
+---
+
+지금까지의 벡터공간에는 길이도 각도도 없었습니다. 더하고 늘일 수만 있었죠. 이 장에서는 **내적**을 도입해 길이와 직각을 잽니다. 그러면 "해가 없는 연립방정식의 가장 그럴듯한 답"처럼 가까움을 따지는 문제를 풀 수 있습니다.
+
+## 내적과 길이
+
+::: {#def-dot}
+## 내적과 길이
+$\mathbf x,\mathbf y\in\mathbb R^n$에 대해
+$$\mathbf x\cdot\mathbf y=\mathbf x^{\mathsf T}\mathbf y=x_1y_1+\cdots+x_ny_n$$
+을 **내적**이라 하고, $\|\mathbf x\|=\sqrt{\mathbf x\cdot\mathbf x}$를 $\mathbf x$의 **길이**라 한다. 길이가 $1$인 벡터를 **단위벡터**라 한다.
+:::
+
+::: {#prp-dotprops}
+## 내적의 성질
+(가) $\mathbf x\cdot\mathbf y=\mathbf y\cdot\mathbf x$
+
+(나) $(a\mathbf x+b\mathbf y)\cdot\mathbf z=a(\mathbf x\cdot\mathbf z)+b(\mathbf y\cdot\mathbf z)$
+
+(다) $\mathbf x\cdot\mathbf x\ge0$이고, $\mathbf x\cdot\mathbf x=0$이면 $\mathbf x=\mathbf 0$이다.
+:::
+
+::: {.proof}
+(가)와 (나)는 식을 성분으로 풀어 쓰면 바로 나온다. (다)는 $\mathbf x\cdot\mathbf x=x_1^2+\cdots+x_n^2$에서 나온다. 제곱의 합이 $0$이면 모든 $x_i=0$이다. $\square$
+:::
+
+::: {#thm-cs}
+## 코시–슈바르츠 부등식
+모든 $\mathbf x,\mathbf y$에 대해 $|\mathbf x\cdot\mathbf y|\le\|\mathbf x\|\,\|\mathbf y\|$다.
+:::
+
+::: {.proof}
+$\mathbf y=\mathbf 0$이면 양변이 $0$이다. $\mathbf y\neq\mathbf 0$이라 하자. 모든 실수 $t$에 대해
+$$0\le\|\mathbf x-t\mathbf y\|^2=\|\mathbf x\|^2-2t(\mathbf x\cdot\mathbf y)+t^2\|\mathbf y\|^2$$
+이다. $t=\dfrac{\mathbf x\cdot\mathbf y}{\|\mathbf y\|^2}$를 넣으면
+$$0\le\|\mathbf x\|^2-\frac{(\mathbf x\cdot\mathbf y)^2}{\|\mathbf y\|^2}$$
+이고, 정리해서 제곱근을 취하면 된다. $\square$
+:::
+
+그래서 $\mathbf x,\mathbf y\ne\mathbf 0$이면 $\dfrac{\mathbf x\cdot\mathbf y}{\|\mathbf x\|\|\mathbf y\|}$는 항상 $-1$과 $1$ 사이에 있고, 이 값을 $\cos\theta$로 하는 $\theta$를 두 벡터의 **각**으로 정할 수 있습니다. 100차원에서도 각도를 말할 수 있는 이유입니다.
+
+::: {#cor-triangle}
+## 삼각부등식
+$\|\mathbf x+\mathbf y\|\le\|\mathbf x\|+\|\mathbf y\|$
+:::
+
+::: {.proof}
+$\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+2\,\mathbf x\cdot\mathbf y+\|\mathbf y\|^2\le\|\mathbf x\|^2+2\|\mathbf x\|\|\mathbf y\|+\|\mathbf y\|^2=(\|\mathbf x\|+\|\mathbf y\|)^2$ $\square$
+:::
+
+## 직교
+
+::: {#def-orth}
+## 직교와 정규직교
+
+- $\mathbf x\cdot\mathbf y=0$이면 $\mathbf x$와 $\mathbf y$는 **직교한다**고 하고 $\mathbf x\perp\mathbf y$로 쓴다.
+- 서로 다른 두 벡터가 항상 직교하는 벡터들을 **직교집합**이라 한다.
+- 직교집합이면서 모두 단위벡터이면 **정규직교집합**이라 한다. 정규직교집합인 기저를 **정규직교기저**라 한다.
+:::
+
+::: {#prp-orthindep}
+## 직교하면 독립이고, 좌표가 쉽다
+$\mathbf u_1,\dots,\mathbf u_k$가 $\mathbf 0$이 아닌 벡터들의 직교집합이라 하자.
+
+(가) $\mathbf u_1,\dots,\mathbf u_k$는 선형독립이다.
+
+(나) $\mathbf v=c_1\mathbf u_1+\cdots+c_k\mathbf u_k$이면 $c_i=\dfrac{\mathbf v\cdot\mathbf u_i}{\mathbf u_i\cdot\mathbf u_i}$다.
+:::
+
+::: {.proof}
+(나)
+
+:   $\mathbf v=\sum c_j\mathbf u_j$의 양변에 $\mathbf u_i$를 내적하면 $j\neq i$인 항은 모두 사라져 $\mathbf v\cdot\mathbf u_i=c_i(\mathbf u_i\cdot\mathbf u_i)$다.
+
+(가)
+
+:   (나)에 $\mathbf v=\mathbf 0$을 넣으면 모든 $c_i=0$이다. $\square$
+:::
+
+보통의 기저에서 좌표를 구하려면 연립방정식을 풀어야 하지만, 직교기저에서는 내적 한 번이면 됩니다.
+
+::: {#def-perp}
+## 직교여공간
+$\mathbb R^n$의 부분공간 $U$에 대해
+$$U^\perp=\{\mathbf x\in\mathbb R^n : \text{모든 }\mathbf u\in U\text{에 대해 }\mathbf x\cdot\mathbf u=0\}$$
+을 $U$의 **직교여공간**이라 한다.
+:::
+
+$U^\perp$도 부분공간입니다. 이제 5장의 그림에서 두 직선이 직각으로 만난 이유를 말할 수 있습니다.
+
+::: {#thm-fourperp}
+## 네 부분공간의 직교
+모든 행렬 $A$에 대해 $N(A)=C(A^{\mathsf T})^\perp$이고 $N(A^{\mathsf T})=C(A)^\perp$다.
+:::
+
+::: {.proof}
+$A\mathbf x$의 $i$번째 성분은 ($A$의 $i$행)$\,\cdot\,\mathbf x$다. 따라서 $A\mathbf x=\mathbf 0$은 $\mathbf x$가 모든 행과 직교한다는 뜻이고, 내적의 선형성에 의해 이는 행들의 모든 선형결합과 직교한다는 것과 같다. 이것이 첫째 식이다. 둘째 식은 $A$ 대신 $A^{\mathsf T}$를 넣은 것이다. $\square$
+:::
+
+::: {#thm-decomp}
+## 직교분해
+$U$가 $\mathbb R^n$의 부분공간이면
+
+(가) $\dim U+\dim U^\perp=n$
+
+(나) 모든 $\mathbf x\in\mathbb R^n$은 $\mathbf x=\mathbf u+\mathbf w$ ($\mathbf u\in U$, $\mathbf w\in U^\perp$) 꼴로 꼭 한 가지 방법으로 쓸 수 있다.
+
+(다) $(U^\perp)^\perp=U$
+:::
+
+::: {.proof}
+(가)
+
+:   $U$의 기저를 행으로 하는 행렬을 $A$라 하자. $C(A^{\mathsf T})=U$이므로 $U^\perp=N(A)$이고, [정리 5.7](05-rank.qmd#ranknull-thm)에 의해 차원의 합은 $n$이다.
+
+(나)
+
+:   $\mathbf v\in U\cap U^\perp$이면 $\mathbf v\cdot\mathbf v=0$이므로 $\mathbf v=\mathbf 0$이다. 즉 $U\cap U^\perp=\{\mathbf 0\}$이다. [정리 4.10](04-basis-dimension.qmd#dimsum-thm)에 의해 $\dim(U+U^\perp)=n$이므로 $U+U^\perp=\mathbb R^n$이고, 분해가 존재한다.
+
+    $\mathbf u+\mathbf w=\mathbf u'+\mathbf w'$이면 $\mathbf u-\mathbf u'=\mathbf w'-\mathbf w$는 $U\cap U^\perp$에 속하므로 $\mathbf 0$이다. 따라서 분해는 하나뿐이다.
+
+(다)
+
+:   $U\subseteq(U^\perp)^\perp$는 정의에서 분명하다. (가)를 두 번 쓰면 $\dim(U^\perp)^\perp=n-(n-\dim U)=\dim U$이므로 둘은 같다. $\square$
+:::
+
+## 정사영
+
+::: {#def-proj}
+## 정사영
+$\mathbf x=\mathbf u+\mathbf w$ ($\mathbf u\in U$, $\mathbf w\in U^\perp$)일 때 $\mathbf u$를 $\mathbf x$의 $U$ 위로의 **정사영**이라 하고 $\operatorname{proj}_U\mathbf x$로 쓴다.
+:::
+
+```{python}
+#| label: fig-proj
+#| fig-cap: "정사영은 $\\mathbf{x}$에서 $U$에 내린 수선의 발이다. $U$의 다른 점까지의 거리(점선)는 항상 더 길다."
+#| fig-alt: "직선 U 밖의 벡터 x에서 U로 내린 수선과 그 발"
+from _fig import *
+fig, ax = plt.subplots(figsize=(5.8, 3.5)); plane(ax, (-1, 5.2), (-.7, 3.4))
+d = np.array([2, 1]) / 5**.5; x = np.array([1.8, 3]); u = (x @ d) * d; z = 4.4 * d
+ax.plot(*np.outer([-2, 7], d).T, color=GRAY, lw=2); ax.text(4.75, 2, "$U$", fontsize=16, color="#555")
+ax.plot(*np.array([x, z]).T, color=GRAY, ls="--", lw=1.3); ax.plot(*z, "o", color=GRAY, ms=5)
+arrow(ax, (0, 0), x, "black"); arrow(ax, (0, 0), u, BLUE); arrow(ax, u, x, RED)
+n = np.array([-d[1], d[0]]); k = .2
+ax.plot(*np.array([u + k * d, u + k * d + k * n, u + k * n]).T, color="black", lw=1)
+ax.text(.55, 1.6, r"$\mathbf{x}$", fontsize=16); ax.text(1.5, .28, r"$\mathbf{u}$", fontsize=16, color=BLUE); ax.text(2.35, 2.4, r"$\mathbf{w}$", fontsize=16, color=RED)
+plt.tight_layout(); plt.show()
+```
+
+::: {#thm-closest}
+## 정사영은 가장 가까운 점이다
+$\mathbf u=\operatorname{proj}_U\mathbf x$이면, $U$의 다른 모든 벡터 $\mathbf z$에 대해 $\|\mathbf x-\mathbf u\|<\|\mathbf x-\mathbf z\|$다.
+:::
+
+::: {.proof}
+$\mathbf x-\mathbf z=(\mathbf x-\mathbf u)+(\mathbf u-\mathbf z)$이다. $\mathbf x-\mathbf u\in U^\perp$이고 $\mathbf u-\mathbf z\in U$이므로 둘은 직교한다. 직교하면 제곱을 전개할 때 가운데 항이 사라지므로
+$$\|\mathbf x-\mathbf z\|^2=\|\mathbf x-\mathbf u\|^2+\|\mathbf u-\mathbf z\|^2>\|\mathbf x-\mathbf u\|^2$$
+이다. $\square$
+:::
+
+::: {#prp-projformula}
+## 정사영 공식
+$\mathbf u_1,\dots,\mathbf u_k$가 $U$의 직교기저이면
+$$\operatorname{proj}_U\mathbf x=\frac{\mathbf x\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1+\cdots+\frac{\mathbf x\cdot\mathbf u_k}{\mathbf u_k\cdot\mathbf u_k}\mathbf u_k.$$
+:::
+
+::: {.proof}
+$\operatorname{proj}_U\mathbf x=\sum c_i\mathbf u_i$라 하자. $\mathbf x-\sum c_j\mathbf u_j$는 모든 $\mathbf u_i$와 직교하므로 $\mathbf x\cdot\mathbf u_i-c_i(\mathbf u_i\cdot\mathbf u_i)=0$이다. $\square$
+:::
+
+## 그람–슈미트 과정
+
+직교기저가 편하다는 것은 알았습니다. 그런데 항상 있을까요? 아무 기저에서나 만들 수 있습니다. 벡터를 하나씩 가져와 **앞의 벡터들과 겹치는 부분을 빼면** 됩니다.
+
+::: {#thm-gs}
+## 그람–슈미트 과정
+$\mathbf v_1,\dots,\mathbf v_k$가 $U$의 기저일 때, $\mathbf u_1=\mathbf v_1$로 두고 차례로
+$$\mathbf u_j=\mathbf v_j-\sum_{i<j}\frac{\mathbf v_j\cdot\mathbf u_i}{\mathbf u_i\cdot\mathbf u_i}\mathbf u_i$$
+라 하면 $\mathbf u_1,\dots,\mathbf u_k$는 $U$의 직교기저다. 따라서 $\mathbb R^n$의 모든 부분공간에는 정규직교기저가 있다.
+:::
+
+::: {.proof}
+$\mathbf u_1,\dots,\mathbf u_{j}$가 $\operatorname{span}(\mathbf v_1,\dots,\mathbf v_{j})$의 직교기저임을 $j$에 대한 귀납법으로 보인다. $j=1$은 분명하다. $j-1$일 때 성립한다고 하고 $U_{j-1}=\operatorname{span}(\mathbf v_1,\dots,\mathbf v_{j-1})$이라 하자.
+
+직교한다
+
+:   $\mathbf u_j=\mathbf v_j-\operatorname{proj}_{U_{j-1}}\mathbf v_j$이므로 $U_{j-1}$의 모든 벡터와 직교한다.
+
+$\mathbf 0$이 아니다
+
+:   $\mathbf u_j=\mathbf 0$이면 $\mathbf v_j\in U_{j-1}$이 되어 독립이라는 가정에 어긋난다.
+
+기저다
+
+:   직교하고 $\mathbf 0$이 아니므로 $\mathbf u_1,\dots,\mathbf u_j$는 독립이다. 모두 $j$차원 공간 $\operatorname{span}(\mathbf v_1,\dots,\mathbf v_j)$에 속하므로 그 기저다.
+
+각 $\mathbf u_i$를 길이로 나누면 정규직교기저가 된다. $U=\{\mathbf 0\}$이면 기저가 비어 있으므로 할 일이 없다. $\square$
+:::
+
+::: {#exm-gs}
+## 그람–슈미트 계산
+$\mathbf v_1=(1,1,0)$, $\mathbf v_2=(1,0,1)$, $\mathbf v_3=(0,1,1)$에서 시작한다.
+
+- $\mathbf u_1=(1,1,0)$
+- $\mathbf u_2=\mathbf v_2-\frac12\mathbf u_1=(\frac12,-\frac12,1)$
+- $\mathbf u_3=\mathbf v_3-\frac12\mathbf u_1-\frac13\mathbf u_2=(-\frac23,\frac23,\frac23)$
+:::
+
+::: {#def-orthmat}
+## 직교행렬
+$Q^{\mathsf T}Q=I$인 $n\times n$ 행렬 $Q$를 **직교행렬**이라 한다. 열들이 $\mathbb R^n$의 정규직교기저라는 뜻이고, $Q^{-1}=Q^{\mathsf T}$이다.
+:::
+
+::: {#prp-orthmat}
+## 직교행렬은 길이와 각을 지킨다
+$Q$가 직교행렬이면 $(Q\mathbf x)\cdot(Q\mathbf y)=\mathbf x\cdot\mathbf y$이고 $\|Q\mathbf x\|=\|\mathbf x\|$이다. 또 $\det Q=\pm1$이다.
+:::
+
+::: {.proof}
+$(Q\mathbf x)^{\mathsf T}(Q\mathbf y)=\mathbf x^{\mathsf T}Q^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}\mathbf y$다. $\mathbf y=\mathbf x$로 두면 길이도 같다. $1=\det(Q^{\mathsf T}Q)=(\det Q)^2$이므로 $\det Q=\pm1$이다. $\square$
+:::
+
+회전과 대칭이동이 직교행렬입니다.
+
+::: {#thm-qr}
+## QR 분해
+열이 선형독립인 $m\times n$ 행렬 $A$는 $A=QR$로 쓸 수 있다. 여기서 $Q$는 열이 정규직교인 $m\times n$ 행렬이고 $R$은 대각성분이 양수인 위삼각행렬이다.
+:::
+
+::: {.proof}
+$A$의 열 $\mathbf a_1,\dots,\mathbf a_n$에 그람–슈미트 과정을 쓰고 길이로 나눈 것을 $\mathbf q_1,\dots,\mathbf q_n$이라 하자. $\mathbf a_j$는 $\operatorname{span}(\mathbf q_1,\dots,\mathbf q_j)$에 속하므로
+$$\mathbf a_j=(\mathbf a_j\cdot\mathbf q_1)\mathbf q_1+\cdots+(\mathbf a_j\cdot\mathbf q_j)\mathbf q_j$$
+이다. $R$의 $(i,j)$ 성분을 $i\le j$이면 $\mathbf a_j\cdot\mathbf q_i$, 아니면 $0$으로 두면 $A=QR$이다. 대각성분 $\mathbf a_j\cdot\mathbf q_j$는 $\|\mathbf u_j\|>0$이다. $\square$
+:::
+
+## 최소제곱법
+
+측정값에는 오차가 있어서 $A\mathbf x=\mathbf b$에 해가 없는 일이 흔합니다. 이때는 오차 $\|\mathbf b-A\mathbf x\|$를 가장 작게 하는 $\mathbf x$를 찾습니다.
+
+::: {#def-ls}
+## 최소제곱해
+$\|\mathbf b-A\mathbf x\|$를 가장 작게 하는 $\hat{\mathbf x}$를 $A\mathbf x=\mathbf b$의 **최소제곱해**라 한다.
+:::
+
+::: {#thm-normal}
+## 정규방정식
+(가) $\hat{\mathbf x}$가 최소제곱해라는 것은 $A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b$라는 것과 같다. 이 방정식은 항상 해가 있다.
+
+(나) $A$의 열이 선형독립이면 $A^{\mathsf T}A$는 가역이고 $\hat{\mathbf x}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf b$ 하나뿐이다.
+:::
+
+::: {.proof}
+(가)
+
+:   $A\mathbf x$는 $C(A)$ 전체를 움직인다. 가장 가까운 점은 정사영이므로, $\hat{\mathbf x}$가 최소제곱해라는 것은 $A\hat{\mathbf x}=\operatorname{proj}_{C(A)}\mathbf b$라는 뜻이다. 정사영은 $C(A)$에 속하므로 이런 $\hat{\mathbf x}$는 항상 있다.
+
+    이는 $\mathbf b-A\hat{\mathbf x}\in C(A)^\perp=N(A^{\mathsf T})$, 즉 $A^{\mathsf T}(\mathbf b-A\hat{\mathbf x})=\mathbf 0$과 같다.
+
+(나)
+
+:   $A^{\mathsf T}A\mathbf x=\mathbf 0$이면 $\|A\mathbf x\|^2=\mathbf x^{\mathsf T}A^{\mathsf T}A\mathbf x=0$이므로 $A\mathbf x=\mathbf 0$이다. 열이 독립이므로 $\mathbf x=\mathbf 0$이다. 따라서 $A^{\mathsf T}A$는 가역이다. $\square$
+:::
+
+::: {#exm-fit}
+## 직선 맞추기
+세 점 $(0,1),(1,2),(2,4)$에 가장 잘 맞는 직선 $y=c+dt$를 찾자. 세 점을 모두 지나는 직선은 없다.
+$$A=\begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix},\quad\mathbf b=\begin{bmatrix}1\\2\\4\end{bmatrix},\qquad A^{\mathsf T}A=\begin{bmatrix}3&3\\3&5\end{bmatrix},\quad A^{\mathsf T}\mathbf b=\begin{bmatrix}7\\10\end{bmatrix}$$
+정규방정식을 풀면 $c=\frac56$, $d=\frac32$이므로 $y=\frac56+\frac32t$다.
+:::
+
+```{python}
+#| label: fig-fit
+#| fig-cap: "최소제곱 직선 $y=\\frac{5}{6}+\\frac{3}{2}t$. 빨간 세로 선분들의 길이의 제곱의 합이 가장 작다."
+#| fig-alt: "세 점과 그 사이를 지나는 직선, 각 점에서 직선까지의 세로 오차"
+fig, ax = plt.subplots(figsize=(4.8, 3.6))
+t = np.array([0, 1, 2]); y = np.array([1, 2, 4]); s = np.array([-.3, 2.4])
+ax.plot(s, 5 / 6 + 1.5 * s, color=BLUE, lw=2.2)
+for a, b in zip(t, y): ax.plot([a, a], [b, 5 / 6 + 1.5 * a], color=RED, lw=3)
+ax.plot(t, y, "o", color="black", ms=7)
+ax.set_xticks(t); ax.set_yticks([1, 2, 3, 4]); ax.set_xlabel("$t$"); ax.set_ylabel("$y$", rotation=0)
+for k in ("top", "right"): ax.spines[k].set_visible(False)
+plt.tight_layout(); plt.show()
+```
+
+## 다른 공간의 내적
+
+이 장의 증명은 대부분 [@prp-dotprops]의 세 성질만 썼습니다. 그래서 이 성질을 만족하는 다른 "내적"에도 그대로 통합니다.
+
+::: {#def-ips}
+## 내적공간
+벡터공간 $V$의 두 벡터마다 실수 $\langle\mathbf x,\mathbf y\rangle$를 정하는 함수가 [@prp-dotprops]의 세 성질을 만족하면 이를 $V$의 **내적**이라 하고, 내적이 정해진 벡터공간을 **내적공간**이라 한다.
+:::
+
+::: {#exm-integral}
+## 다항식의 내적
+다항식에서 $\langle f,g\rangle=\int_{-1}^1f(x)g(x)\,dx$는 내적이다. 이 내적에서 $\langle1,x\rangle=0$이므로 $1$과 $x$는 직교한다. $x^2$에서 $1$과 겹치는 부분을 빼면 $x^2-\frac13$이 되고, $1,\ x,\ x^2-\frac13$은 $P_2$의 직교기저다.
+:::
+
+## 연습문제
+
+::: {.exercise}
+$(1,2,3)$을 $\operatorname{span}((1,1,1))$ 위로 정사영하라.
+:::
+
+::: {.solution}
+$\dfrac{1+2+3}{3}(1,1,1)=(2,2,2)$. 성분들의 평균이 나온다.
+:::
+
+::: {.exercise}
+$U=\{(x,y,z):x+y+z=0\}$의 직교여공간을 구하라.
+:::
+
+::: {.solution}
+$U$는 $\begin{bmatrix}1&1&1\end{bmatrix}$의 영공간이므로 $U^\perp$는 그 행공간 $\operatorname{span}((1,1,1))$이다.
+:::
+
+::: {.exercise}
+$\mathbf x\perp\mathbf y$라는 것은 $\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+\|\mathbf y\|^2$이라는 것과 같음을 보여라.
+:::
+
+::: {.solution}
+$\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+2\,\mathbf x\cdot\mathbf y+\|\mathbf y\|^2$이므로 등식은 $\mathbf x\cdot\mathbf y=0$과 같다. 피타고라스 정리다.
+:::

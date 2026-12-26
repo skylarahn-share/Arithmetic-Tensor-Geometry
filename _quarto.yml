@@ -41,10 +41,15 @@ website:
           - text: "8. 고윳값과 대각화"
             href: linear-algebra/08-eigenvalues.qmd
           - text: "9. 내적과 직교성"
+            href: linear-algebra/09-orthogonality.qmd
           - text: "10. 대칭행렬과 스펙트럼 정리"
+            href: linear-algebra/10-spectral.qmd
           - text: "11. 특잇값 분해"
+            href: linear-algebra/11-svd.qmd
           - text: "12. 조르당 표준형"
+            href: linear-algebra/12-jordan.qmd
           - text: "13. 쌍대공간과 쌍선형형식"
+            href: linear-algebra/13-dual.qmd
       - text: "해석학"
         href: analysis/index.qmd
       - text: "정수론"

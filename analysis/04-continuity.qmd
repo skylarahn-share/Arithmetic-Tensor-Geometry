@@ -1,0 +1,281 @@
+---
+title: "[4장]{.chapter-no} 연속함수"
+pagetitle: "4장 연속함수"
+chapter: 4
+jupyter: python3
+---
+
+연속함수를 “그래프가 끊어지지 않은 함수”라고 배웁니다. 그림으로는 충분하지만, 그려 볼 수 없는 함수도 많습니다. 이 장에서는 연속을 **조금 움직이면 조금만 변한다**는 말로 정의합니다. 그런 다음 닫힌구간의 연속함수가 최댓값을 가지고, 중간의 값을 모두 지나고, 한꺼번에 고르게 연속이라는 세 가지 큰 정리를 증명합니다.
+
+## 함수의 극한과 연속
+
+::: {#def-continuous}
+## 연속
+$E$를 실수의 집합, $f:E\to\mathbb R$를 함수라 하고 $a\in E$라 하자. 모든 $\varepsilon>0$에 대해 어떤 $\delta>0$이 있어
+$$x\in E,\ |x-a|<\delta\ \text{이면}\ |f(x)-f(a)|<\varepsilon$$
+이면 $f$가 $a$에서 **연속**이라 한다. $E$의 모든 점에서 연속이면 $E$에서 연속이라 한다.
+:::
+
+여기서도 게임으로 읽습니다. 상대가 결과의 허용 오차 $\varepsilon$을 정하면, 우리는 입력의 허용 오차 $\delta$를 찾습니다. $f(x)=x^2$에서 확인해 보세요. 같은 $\varepsilon$이라도 $a$가 커지면 $\delta$가 작아집니다.
+
+```{=html}
+<div class="lab" id="contlab">
+  <svg viewBox="0 0 520 330" role="img" aria-label="x제곱의 그래프에서 입실론과 델타의 띠"><g id="co-g"></g></svg>
+  <div class="row-ctl"><label for="co-a">점 a</label><input id="co-a" type="range" min="0" max="2.2" step="0.05" value="1"><output id="co-p" style="min-width:3em;font-weight:700"></output></div>
+  <div class="row-ctl"><label for="co-e">오차 ε</label><input id="co-e" type="range" min="0.05" max="1" step="0.05" value="0.5"><output id="co-o" style="min-width:3em;font-weight:700"></output></div>
+  <div class="read" id="co-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),X=v=>60+165*v,Y=v=>300-46*v;
+  function draw(){
+    const a=+$('co-a').value,e=+$('co-e').value,d=Math.sqrt(a*a+e)-a;
+    let c='';for(let i=0;i<=80;i++){const x=-.3+2.95*i/80;c+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(x*x).toFixed(1)}
+    $('co-g').innerHTML=`<rect x="0" width="520" y="${Y(a*a+e)}" height="${Y(a*a-e)-Y(a*a+e)}" fill="#c2513b" fill-opacity=".15"/><rect y="0" height="330" x="${X(a-d)}" width="${X(a+d)-X(a-d)}" fill="#2f6f8f" fill-opacity=".2"/><line x1="0" x2="520" y1="300" y2="300" stroke="#b9bcbe"/><line x1="60" x2="60" y1="0" y2="330" stroke="#b9bcbe"/><path d="${c}" fill="none" stroke="#1b1b1b" stroke-width="2.5"/><circle cx="${X(a)}" cy="${Y(a*a)}" r="6" fill="#1b1b1b"/>`;
+    $('co-p').value=a.toFixed(2);$('co-o').value=e.toFixed(2);
+    $('co-t').textContent=`δ는 ${d.toFixed(3)}까지 잡을 수 있습니다. 파란 띠 안의 그래프는 모두 붉은 띠 안에 있습니다.`;
+  }
+  ['co-a','co-e'].forEach(i=>$(i).addEventListener('input',draw));draw();
+})();
+</script>
+```
+
+연속은 수열로 확인할 수도 있습니다. 증명에서는 이쪽이 더 편할 때가 많습니다.
+
+::: {#prp-seqcont}
+## 수열로 보는 연속
+$f:E\to\mathbb R$가 $a$에서 연속일 필요충분조건은 다음과 같다. $E$의 수열 $x_n$이 $a$로 수렴하면 언제나 $f(x_n)\to f(a)$다.
+:::
+
+::: {.proof}
+연속이면
+
+:   $\varepsilon$에 대한 $\delta$를 잡는다. 큰 $n$에서 $|x_n-a|<\delta$이므로 $|f(x_n)-f(a)|<\varepsilon$이다.
+
+연속이 아니면
+
+:   어떤 $\varepsilon>0$은 어떤 $\delta$로도 막을 수 없다. $\delta=\frac1n$으로 두면 $|x_n-a|<\frac1n$이면서 $|f(x_n)-f(a)|\ge\varepsilon$인 $x_n$이 있다. $x_n\to a$이지만 $f(x_n)$은 $f(a)$로 가지 않는다. $\square$
+:::
+
+::: {#thm-contops}
+## 연속함수의 연산
+$f,g$가 $a$에서 연속이면 $f+g$, $fg$도 연속이고, $g(a)\ne0$이면 $\frac fg$도 연속이다. $f$가 $a$에서 연속이고 $g$가 $f(a)$에서 연속이면 $g(f(x))$도 $a$에서 연속이다.
+:::
+
+::: {.proof}
+$x_n\to a$이면 $f(x_n)\to f(a)$, $g(x_n)\to g(a)$이므로 앞의 문장은 극한의 계산 규칙([정리 2.3](02-sequences.qmd#algebra-thm))에서 나온다. 합성은 $f(x_n)\to f(a)$에 $g$의 연속을 쓰면 된다. $\square$
+:::
+
+그러므로 모든 다항식이 연속이고, 분모가 $0$이 아닌 곳에서 유리함수가 연속입니다.
+
+::: {#exm-discontinuous}
+## 연속이 아닌 함수
+
+- $x<0$에서 $0$, $x\ge0$에서 $1$인 함수는 $0$에서 연속이 아니다. $-\frac1n\to0$이지만 함숫값은 $0$이고 $f(0)=1$이다.
+- 유리수에서 $1$, 무리수에서 $0$인 **디리클레 함수**는 모든 점에서 연속이 아니다. 어떤 점이든 유리수의 수열로도, 무리수의 수열로도 다가갈 수 있기 때문이다.
+:::
+
+::: {#def-funclimit}
+## 함수의 극한
+$a$에 얼마든지 가까운 $a$ 아닌 점이 $E$에 있다고 하자. 모든 $\varepsilon>0$에 대해 $\delta>0$이 있어 $x\in E$, $0<|x-a|<\delta$이면 $|f(x)-L|<\varepsilon$일 때 $\lim_{x\to a}f(x)=L$로 쓴다.
+:::
+
+$x=a$에서의 값은 보지 않습니다. $a\in E$이면 $f$가 $a$에서 연속이라는 것은 $\lim_{x\to a}f(x)=f(a)$라는 말과 같습니다. $x>a$인 쪽만 보면 **우극한** $\lim_{x\to a^+}f(x)$, $x<a$인 쪽만 보면 **좌극한** $\lim_{x\to a^-}f(x)$입니다. 수열의 극한에서 보인 계산 규칙은 모두 그대로 성립합니다.
+
+## 열린집합과 닫힌집합
+
+구간의 끝점이 들어 있는지 아닌지는 큰 차이를 만듭니다. 이 차이를 일반적인 집합으로 넓힙시다.
+
+::: {#def-open}
+## 열린집합과 닫힌집합
+$U\subseteq\mathbb R$의 모든 점 $x$에 대해 $(x-r,x+r)\subseteq U$인 $r>0$이 있으면 $U$를 **열린집합**이라 한다. 여집합이 열린집합인 집합을 **닫힌집합**이라 한다.
+:::
+
+열린집합의 점은 모두 **사방에 여유**가 있습니다. $(0,1)$은 열린집합이고 $[0,1]$은 닫힌집합입니다. $[0,1)$은 어느 쪽도 아니고, $\mathbb R$와 $\varnothing$은 둘 다입니다. 열림과 닫힘은 서로 반대말이 아닙니다.
+
+::: {#prp-closedseq}
+## 닫힌집합과 수열
+$F$가 닫힌집합일 필요충분조건은, $F$의 수열이 수렴하면 그 극한도 $F$에 속하는 것이다.
+:::
+
+::: {.proof}
+$F$가 닫혔다고 하고 $x_n\in F$, $x_n\to x$라 하자. $x\notin F$이면 여집합이 열린집합이므로 $(x-r,x+r)$이 $F$와 만나지 않는 $r$이 있다. 그런데 큰 $n$에서 $x_n$이 이 구간에 있으므로 모순이다.
+
+$F$가 닫혀 있지 않으면 여집합의 어떤 점 $x$는 여유가 없다. 즉 모든 $n$에 대해 $(x-\frac1n,x+\frac1n)$에 $F$의 점 $x_n$이 있다. $x_n\to x$이지만 $x\notin F$다. $\square$
+:::
+
+::: {#prp-unions}
+## 합집합과 교집합
+열린집합을 몇 개든 모은 합집합은 열린집합이고, 유한개의 교집합도 열린집합이다. 닫힌집합은 교집합은 몇 개든, 합집합은 유한개까지 닫힌집합이다.
+:::
+
+::: {.proof}
+$x$가 합집합에 속하면 그 가운데 한 $U$에 속하고, $U$ 안의 여유가 합집합 안의 여유다. $x$가 $U_1\cap\cdots\cap U_n$에 속하면 각각의 여유 $r_1,\dots,r_n$ 가운데 가장 작은 것을 쓰면 된다. 닫힌집합은 여집합을 취하면 나온다. $\square$
+:::
+
+무한개의 교집합은 안 될 수 있습니다. $\bigcap_n(-\frac1n,\frac1n)=\{0\}$은 열린집합이 아닙니다. 가장 작은 여유가 $0$이 되기 때문입니다.
+
+## 콤팩트 집합
+
+닫힌구간 $[a,b]$에서 여러 가지 일이 잘되는 이유는 **콤팩트성**이라는 한 단어로 모을 수 있습니다. 무한을 유한처럼 다룰 수 있게 해 주는 성질입니다.
+
+::: {#def-compact}
+## 콤팩트 집합
+열린집합들을 모아 $K$를 덮은 것, 즉 $K\subseteq\bigcup_iU_i$를 $K$의 **열린 덮개**라 한다. 어떤 열린 덮개를 주더라도 그 가운데 **유한개만으로** $K$를 덮을 수 있으면 $K$를 **콤팩트**하다고 한다.
+:::
+
+::: {#exm-notcompact}
+## 콤팩트하지 않은 예
+
+- $(0,1)$은 $(\frac1n,1)$ $(n=2,3,\dots)$들로 덮인다. 유한개만 고르면 가장 큰 $n$에 대해 $(0,\frac1n]$이 남는다.
+- $\mathbb R$는 $(-n,n)$들로 덮인다. 유한개로는 덮을 수 없다.
+:::
+
+첫째 예는 끝점이 빠져서, 둘째 예는 끝없이 뻗어서 실패합니다. 실패의 원인은 이 두 가지뿐입니다.
+
+::: {#thm-heineborel}
+## 하이네–보렐 정리
+$K\subseteq\mathbb R$에 대해 다음은 서로 같은 말이다.
+
+(가) $K$는 콤팩트하다.
+
+(나) $K$는 닫혀 있고 유계다.
+
+(다) $K$의 모든 수열에는 $K$의 점으로 수렴하는 부분수열이 있다.
+:::
+
+::: {.proof}
+(가)이면 (나)
+
+:   $(-n,n)$들로 $K$를 덮으면 유한개로 충분하므로 $K$는 유계다. $x\notin K$라 하자. $U_n=\{y:|y-x|>\frac1n\}$은 열린집합이고 모두 모으면 $x$ 말고는 다 덮으므로 $K$를 덮는다. 유한개로 충분하므로 어떤 $n$에 대해 $K\subseteq U_n$이고, $(x-\frac1n,x+\frac1n)$은 $K$와 만나지 않는다. 그러므로 여집합이 열려 있다.
+
+(나)이면 (다)
+
+:   유계이므로 볼차노–바이어슈트라스 정리([정리 2.6](02-sequences.qmd#bw-thm))에 의해 수렴하는 부분수열이 있다. 닫혀 있으므로 [@prp-closedseq]에 의해 극한이 $K$에 속한다.
+
+(다)이면 (나)
+
+:   유계가 아니면 $|x_n|>n$인 $x_n\in K$가 있고, 어떤 부분수열도 유계가 아니라 수렴할 수 없다. 닫혀 있지 않으면 $K$ 밖의 점 $x$로 수렴하는 $K$의 수열이 있고, 부분수열도 모두 $x$로 간다.
+
+(나)이면 (가)
+
+:   $K\subseteq[-M,M]$이라 하고, 어떤 열린 덮개의 유한개로는 $K$를 덮을 수 없다고 가정하자. $[-M,M]$을 반으로 나누면 적어도 한쪽 $I$에서 $K\cap I$를 유한개로 덮을 수 없다. 반으로 나누기를 되풀이하면 길이가 $0$으로 가는 닫힌구간 $I_1\supseteq I_2\supseteq\cdots$을 얻고, 모든 $K\cap I_n$을 유한개로 덮을 수 없다. 축소구간 정리([정리 1.9](01-real-numbers.qmd#nested-thm))의 점을 $x$라 하자. $K\cap I_n$은 비어 있지 않으므로 $K$의 점이 $x$로 다가가고, $K$가 닫혀 있으므로 $x\in K$다. $x$를 덮는 열린집합 $U$에는 여유가 있으므로 큰 $n$에서 $I_n\subseteq U$다. 그러면 $K\cap I_n$이 $U$ 하나로 덮이므로 모순이다. $\square$
+:::
+
+## 닫힌구간의 연속함수
+
+::: {#thm-image}
+## 콤팩트 집합의 상
+$K$가 콤팩트하고 $f:K\to\mathbb R$가 연속이면 $f(K)=\{f(x):x\in K\}$도 콤팩트하다.
+:::
+
+::: {.proof}
+$f(K)$의 수열 $y_n=f(x_n)$을 잡는다. $x_n$에는 $K$의 점 $x$로 수렴하는 부분수열 $x_{n_k}$가 있다. 연속이므로 $y_{n_k}=f(x_{n_k})\to f(x)\in f(K)$다. [@thm-heineborel] (다)에 의해 $f(K)$는 콤팩트하다. $\square$
+:::
+
+::: {#cor-extreme}
+## 최대·최소 정리
+공집합이 아닌 콤팩트 집합 위의 연속함수는 최댓값과 최솟값을 가진다. 특히 $[a,b]$ 위의 연속함수가 그렇다.
+:::
+
+::: {.proof}
+$f(K)$는 유계이므로 $s=\sup f(K)$가 있다. $s$로 수렴하는 $f(K)$의 수열이 있고 $f(K)$는 닫혀 있으므로 $s\in f(K)$다. 즉 $f(x)=s$인 $x\in K$가 있다. 최솟값도 같다. $\square$
+:::
+
+조건은 모두 필요합니다. $(0,1)$에서 $f(x)=x$는 최댓값이 없고, $[0,\infty)$에서 $f(x)=\frac1{1+x}$은 최솟값이 없습니다.
+
+::: {#thm-ivt}
+## 중간값 정리
+$f:[a,b]\to\mathbb R$가 연속이고 $y$가 $f(a)$와 $f(b)$ 사이의 값이면 $f(c)=y$인 $c\in[a,b]$가 있다.
+:::
+
+::: {.proof}
+$f(a)\le y\le f(b)$라 하자(반대의 경우는 $-f$를 보면 된다). $I_1=[a,b]$에서 시작해 가운데 점 $m$에서 $f(m)\le y$이면 오른쪽 절반을, $f(m)>y$이면 왼쪽 절반을 고른다. 그러면 $I_n=[a_n,b_n]$에서 언제나 $f(a_n)\le y\le f(b_n)$이다. 축소구간 정리의 점을 $c$라 하면 $a_n\to c$, $b_n\to c$이고, 연속이므로 $f(c)\le y\le f(c)$다. $\square$
+:::
+
+::: {#exm-ivt}
+## 중간값 정리의 쓰임
+
+- 차수가 홀수인 다항식에는 실근이 있다. 최고차항의 계수가 양수이면 $x\to\infty$에서 양수, $x\to-\infty$에서 음수가 되기 때문이다.
+- $f:[0,1]\to[0,1]$이 연속이면 $f(c)=c$인 $c$가 있다. $g(x)=f(x)-x$는 $g(0)\ge0$, $g(1)\le0$이다.
+:::
+
+## 균등연속
+
+연속의 정의에서 $\delta$는 $\varepsilon$뿐 아니라 점 $a$에도 달려 있었습니다. 모든 점에 **같은 $\delta$**를 쓸 수 있을까요?
+
+::: {#def-uniform}
+## 균등연속
+$f:E\to\mathbb R$에 대해, 모든 $\varepsilon>0$에 어떤 $\delta>0$이 있어
+$$x,y\in E,\ |x-y|<\delta\ \text{이면}\ |f(x)-f(y)|<\varepsilon$$
+이면 $f$가 $E$에서 **균등연속**이라 한다.
+:::
+
+::: {#exm-notuniform}
+## 연속이지만 균등연속이 아닌 함수
+
+- $\mathbb R$에서 $f(x)=x^2$: $x=n$, $y=n+\frac1n$은 점점 가까워지지만 $f(y)-f(x)=2+\frac1{n^2}>2$다.
+- $(0,1)$에서 $f(x)=\frac1x$: $x=\frac1n$, $y=\frac1{n+1}$은 점점 가까워지지만 함숫값의 차이는 언제나 $1$이다.
+:::
+
+::: {#thm-uniform}
+## 하이네–칸토어 정리
+콤팩트 집합 위의 연속함수는 균등연속이다.
+:::
+
+::: {.proof}
+균등연속이 아니라고 하자. 그러면 어떤 $\varepsilon>0$과 모든 $n$에 대해 $|x_n-y_n|<\frac1n$이면서 $|f(x_n)-f(y_n)|\ge\varepsilon$인 $x_n,y_n\in K$가 있다. $x_n$에는 $x\in K$로 수렴하는 부분수열 $x_{n_k}$가 있고, $|x_{n_k}-y_{n_k}|\to0$이므로 $y_{n_k}\to x$다. $f$가 $x$에서 연속이므로 $f(x_{n_k})-f(y_{n_k})\to f(x)-f(x)=0$이 되어 모순이다. $\square$
+:::
+
+```{python}
+#| label: fig-uniform
+#| fig-cap: "왼쪽: $(0,1)$의 $\\frac{1}{x}$에서는 $0$에 가까울수록 같은 폭의 띠 안에서 함숫값이 더 크게 변한다. 오른쪽: $[0,1]$의 연속함수에서는 어디에 띠를 놓아도 변화가 일정한 크기를 넘지 않는다."
+#| fig-alt: "왼쪽은 0 근처에서 치솟는 그래프, 오른쪽은 완만한 그래프. 같은 폭의 세로 띠가 두 개씩 있다"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+fig, axs = plt.subplots(1, 2, figsize=(8.2, 3.2))
+for ax, f, top in zip(axs, (lambda x: 1 / x, lambda x: .55 + .35 * np.sin(5 * x)), (12, 1.2)):
+    x = np.linspace(.03 if top > 2 else 0, 1, 500)
+    for a, c in ((.09, RED), (.62, BLUE)):
+        t = np.linspace(a, a + .07, 30); lo, hi = f(t).min(), min(f(t).max(), top)
+        ax.fill_between([a, a + .07], 0, top, color=c, alpha=.13, lw=0); ax.fill_betweenx([lo, hi], 0, a + .07, color=c, alpha=.25, lw=0)
+    ax.plot(x, f(x), color="black", lw=2); ax.set_xlim(0, 1); ax.set_ylim(0, top); ax.set_xticks([0, 1]); ax.set_yticks([])
+    for s in ("top", "right"): ax.spines[s].set_visible(False)
+plt.tight_layout(); plt.show()
+```
+
+이 정리는 7장에서 연속함수의 적분이 존재함을 보일 때 결정적으로 쓰입니다.
+
+## 연습문제
+
+::: {.exercise}
+$f(x)=\sqrt x$가 $[0,\infty)$에서 균등연속임을 보여라.
+:::
+
+::: {.solution}
+$x\ge y\ge0$이면 $(\sqrt x-\sqrt y)^2\le(\sqrt x-\sqrt y)(\sqrt x+\sqrt y)=x-y$이므로 $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$다. $\delta=\varepsilon^2$으로 두면 된다.
+:::
+
+::: {.exercise}
+$f,g:\mathbb R\to\mathbb R$가 연속이고 모든 유리수에서 값이 같으면 $f=g$임을 보여라.
+:::
+
+::: {.solution}
+실수 $x$로 수렴하는 유리수의 수열 $r_n$을 잡으면 $f(x)=\lim f(r_n)=\lim g(r_n)=g(x)$다.
+:::
+
+::: {.exercise}
+$f:\mathbb R\to\mathbb R$가 연속이고 $x\to\pm\infty$에서 $f(x)\to\infty$이면 최솟값을 가짐을 보여라.
+:::
+
+::: {.solution}
+$|x|>M$이면 $f(x)>f(0)$인 $M>0$을 잡는다. $[-M,M]$에서 최솟값 $m=f(c)$가 있고 $m\le f(0)$이다. 바깥에서는 $f(x)>f(0)\ge m$이므로 $m$이 전체의 최솟값이다.
+:::
+
+::: {.exercise}
+콤팩트 집합의 닫힌 부분집합은 콤팩트함을 열린 덮개의 정의만으로 보여라.
+:::
+
+::: {.solution}
+$F\subseteq K$가 닫혔다고 하고 $F$의 열린 덮개를 잡는다. 여기에 열린집합 $\mathbb R\setminus F$를 더하면 $K$의 열린 덮개다. 유한개로 $K$를 덮을 수 있고, 그 가운데 $\mathbb R\setminus F$를 빼도 $F$는 덮인다.
+:::

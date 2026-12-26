@@ -1,0 +1,246 @@
+---
+title: "[7장]{.chapter-no} 리만 적분"
+pagetitle: "7장 리만 적분"
+chapter: 7
+---
+
+곡선 아래의 넓이를 직사각형으로 채워 구하는 방법을 정확하게 만든 것이 **리만 적분**입니다. 아래에서 채운 넓이와 위에서 덮은 넓이가 만나면 그 값을 적분이라 합니다. 이 장에서는 어떤 함수에서 두 값이 만나는지 살펴보고, 적분과 미분이 서로 반대라는 **미적분학의 기본정리**를 증명합니다.
+
+## 아래에서 채우고 위에서 덮기
+
+이 장에서 $f$는 닫힌구간 $[a,b]$에서 정의된 **유계**함수입니다.
+
+::: {#def-riemann}
+## 상합, 하합, 적분
+$a=x_0<x_1<\cdots<x_n=b$를 $[a,b]$의 **분할** $P$라 한다. $\Delta x_i=x_i-x_{i-1}$이라 하고, $[x_{i-1},x_i]$에서 $f$의 상한을 $M_i$, 하한을 $m_i$라 하자.
+$$U(P)=\sum_iM_i\Delta x_i,\qquad L(P)=\sum_im_i\Delta x_i$$
+를 각각 **상합**, **하합**이라 한다. $\inf_PU(P)=\sup_PL(P)$이면 $f$가 **적분가능**하다고 하고, 이 값을 $\int_a^bf(x)\,dx$로 쓴다.
+:::
+
+::: {#lem-refine}
+## 분할을 잘게 나누면
+$P$에 점을 더한 분할을 $P'$이라 하면 $L(P)\le L(P')\le U(P')\le U(P)$다. 따라서 어떤 두 분할 $P,Q$에 대해서도 $L(P)\le U(Q)$다.
+:::
+
+::: {.proof}
+구간 하나를 둘로 나누면 각 조각의 상한은 원래의 상한 이하, 하한은 원래의 하한 이상이다. 그러므로 상합은 늘지 않고 하합은 줄지 않는다. 점을 하나씩 더하면 첫 문장이 나온다. $P$와 $Q$의 점을 모두 모은 분할을 $R$이라 하면 $L(P)\le L(R)\le U(R)\le U(Q)$다. $\square$
+:::
+
+그러므로 언제나 $\sup L\le\inf U$이고, 문제는 틈이 남는지입니다. 나누는 수를 늘리며 틈이 줄어드는 것을 보세요.
+
+```{=html}
+<div class="lab" id="riemlab">
+  <svg viewBox="0 0 520 280" role="img" aria-label="상합과 하합의 직사각형"><g id="ri-g"></g></svg>
+  <div class="row-ctl"><label for="ri-n">나누는 수</label><input id="ri-n" type="range" min="2" max="60" value="8"><output id="ri-o" style="min-width:2em;font-weight:700"></output></div>
+  <div class="read" id="ri-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),f=x=>.9+.55*Math.sin(2.1*x)+.28*x,A=0,B=4,X=x=>20+120*x,Y=y=>262-95*y;
+  const F=x=>.9*x-.55/2.1*Math.cos(2.1*x)+.14*x*x;
+  function draw(){
+    const n=+$('ri-n').value,h=(B-A)/n;let s='',U=0,L=0;
+    for(let i=0;i<n;i++){let M=-9,m=9;for(let k=0;k<=80;k++){const v=f(A+h*(i+k/80));M=Math.max(M,v);m=Math.min(m,v)}U+=M*h;L+=m*h;const x=X(A+i*h),w=120*h;
+      s+=`<rect x="${x}" width="${w}" y="${Y(m)}" height="${Y(0)-Y(m)}" fill="#2f6f8f" fill-opacity=".35" stroke="#2f6f8f" stroke-width=".6"/><rect x="${x}" width="${w}" y="${Y(M)}" height="${Y(m)-Y(M)}" fill="#c2513b" fill-opacity=".4" stroke="#c2513b" stroke-width=".6"/>`}
+    let d='';for(let i=0;i<=200;i++){const x=A+(B-A)*i/200;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}
+    $('ri-g').innerHTML=s+`<path d="${d}" fill="none" stroke="#1b1b1b" stroke-width="2.5"/><line x1="0" x2="520" y1="262" y2="262" stroke="#1b1b1b"/>`;
+    $('ri-o').value=n;$('ri-t').textContent=`하합 ${L.toFixed(3)}, 상합 ${U.toFixed(3)}, 틈 ${(U-L).toFixed(3)}. 적분의 값은 ${(F(B)-F(A)).toFixed(3)}입니다.`;
+  }
+  $('ri-n').addEventListener('input',draw);draw();
+})();
+</script>
+```
+
+::: {#prp-criterion}
+## 적분가능의 판정법
+$f$가 적분가능할 필요충분조건은, 모든 $\varepsilon>0$에 대해 $U(P)-L(P)<\varepsilon$인 분할 $P$가 있는 것이다.
+:::
+
+::: {.proof}
+그런 $P$가 있으면 $0\le\inf U-\sup L\le U(P)-L(P)<\varepsilon$이고, $\varepsilon$이 임의이므로 $\inf U=\sup L$이다.
+
+거꾸로 적분가능하면 $U(P_1)<\int f+\frac\varepsilon2$, $L(P_2)>\int f-\frac\varepsilon2$인 분할이 있다. 두 분할의 점을 모두 모은 $P$에서 $U(P)-L(P)\le U(P_1)-L(P_2)<\varepsilon$이다. $\square$
+:::
+
+## 어떤 함수가 적분가능한가
+
+::: {#thm-integrable}
+## 적분가능한 함수들
+$[a,b]$에서 다음 함수는 적분가능하다.
+
+(가) 연속함수
+
+(나) 감소하지 않는 함수와 증가하지 않는 함수
+
+(다) 유한개의 점을 뺀 모든 점에서 연속인 유계함수
+:::
+
+::: {.proof}
+(가)
+
+:   $\varepsilon>0$이라 하자. 하이네–칸토어 정리([정리 4.13](04-continuity.qmd#uniform-thm))에 의해 $|x-y|<\delta$이면 $|f(x)-f(y)|<\frac\varepsilon{b-a}$인 $\delta$가 있다. 모든 $\Delta x_i<\delta$인 분할에서는 $M_i-m_i<\frac\varepsilon{b-a}$이다. 상한과 하한이 실제 함숫값이기 때문이다. 그러므로 $U(P)-L(P)<\frac\varepsilon{b-a}\sum\Delta x_i=\varepsilon$이다.
+
+(나)
+
+:   감소하지 않는다고 하고 $n$등분하자. $M_i=f(x_i)$, $m_i=f(x_{i-1})$이므로 $U(P)-L(P)=\frac{b-a}n\sum(f(x_i)-f(x_{i-1}))=\frac{b-a}n(f(b)-f(a))$이고, $n$이 크면 얼마든지 작다.
+
+(다)
+
+:   $|f|\le C$라 하고 불연속점이 $k$개라 하자. 불연속점을 길이가 $\eta$인 작은 구간으로 하나씩 둘러싸면 이 구간들이 $U-L$에 주는 몫은 $2Ck\eta$ 이하다. $\eta$를 작게 잡아 $\frac\varepsilon2$보다 작게 한다. 남은 닫힌구간들에서는 연속이므로 (가)에 의해 몫의 합을 $\frac\varepsilon2$보다 작게 할 수 있다. $\square$
+:::
+
+(가)에서 균등연속이 꼭 필요했습니다. 점마다 다른 $\delta$를 쓰면 분할 하나로 모든 구간을 다룰 수 없습니다.
+
+::: {#exm-dirichlet}
+## 적분가능하지 않은 함수
+$[0,1]$의 디리클레 함수(유리수에서 $1$, 무리수에서 $0$)는 어떤 구간에서도 상한이 $1$, 하한이 $0$이다. 그래서 언제나 $U(P)=1$, $L(P)=0$이고 적분가능하지 않다.
+:::
+
+유리수는 셀 수 있을 만큼 적으므로 이 함수의 적분은 $0$이라고 하고 싶습니다. 리만 적분은 그렇게 하지 못합니다. 이것이 3부에서 르베그 적분을 새로 만드는 이유 가운데 하나입니다.
+
+## 적분의 성질
+
+::: {#thm-properties}
+## 적분의 성질
+$f,g$가 $[a,b]$에서 적분가능하면 다음이 성립한다.
+
+(가) $\int_a^b(f+g)=\int_a^bf+\int_a^bg$, $\ \int_a^bcf=c\int_a^bf$
+
+(나) $f\le g$이면 $\int_a^bf\le\int_a^bg$
+
+(다) $|f|$도 적분가능하고 $\bigl|\int_a^bf\bigr|\le\int_a^b|f|$
+
+(라) $a<c<b$이면 $\int_a^bf=\int_a^cf+\int_c^bf$
+
+(마) $fg$도 적분가능하다.
+:::
+
+::: {.proof}
+(가)
+
+:   구간마다 $f+g$의 상한은 $f$의 상한과 $g$의 상한의 합 이하이고, 하한은 하한의 합 이상이다. 그래서 $L_f+L_g\le L_{f+g}\le U_{f+g}\le U_f+U_g$다. 양 끝의 차이를 얼마든지 작게 할 수 있으므로 적분가능하고, 값은 $\int f+\int g$다. 상수배는 $c\ge0$이면 분명하고, $c<0$이면 상합과 하합이 바뀐다.
+
+(나)
+
+:   $g-f\ge0$이면 모든 하합이 $0$ 이상이다.
+
+(다)
+
+:   $\bigl||f(x)|-|f(y)|\bigr|\le|f(x)-f(y)|$이므로 구간마다 $|f|$의 상한과 하한의 차이는 $f$의 것 이하다. 판정법에 의해 $|f|$가 적분가능하다. $-|f|\le f\le|f|$에 (나)를 쓴다.
+
+(라)
+
+:   $c$를 점으로 가지는 분할만 보아도 되고, 이런 분할에서 상합과 하합은 두 구간의 것의 합이다.
+
+(마)
+
+:   $|f|\le C$이면 $|f(x)^2-f(y)^2|\le2C|f(x)-f(y)|$이므로 $f^2$이 적분가능하다. $fg=\frac14\bigl[(f+g)^2-(f-g)^2\bigr]$이다. $\square$
+:::
+
+$a>b$이면 $\int_a^bf=-\int_b^af$로 정합니다.
+
+## 미적분학의 기본정리
+
+::: {#thm-ftc}
+## 미적분학의 기본정리
+(가) $f$가 $[a,b]$에서 적분가능하면 $F(x)=\int_a^xf(t)\,dt$는 연속이다. $f$가 $c$에서 연속이면 $F'(c)=f(c)$다.
+
+(나) $G$가 $[a,b]$에서 미분가능하고 $G'=f$가 적분가능하면 $\int_a^bf(x)\,dx=G(b)-G(a)$다.
+:::
+
+::: {.proof}
+(가)
+
+:   $|f|\le C$이면 $|F(x)-F(y)|=\bigl|\int_y^xf\bigr|\le C|x-y|$이므로 연속이다. $f$가 $c$에서 연속이면, $\varepsilon>0$에 대해 $|t-c|<\delta$에서 $|f(t)-f(c)|<\varepsilon$인 $\delta$가 있다. $0<|x-c|<\delta$이면
+    $$\Bigl|\frac{F(x)-F(c)}{x-c}-f(c)\Bigr|=\Bigl|\frac1{x-c}\int_c^x(f(t)-f(c))\,dt\Bigr|\le\varepsilon.$$
+
+(나)
+
+:   분할 $P$를 잡는다. 구간마다 평균값 정리([정리 5.6](05-derivative.qmd#mvt-thm))에 의해 $G(x_i)-G(x_{i-1})=f(t_i)\Delta x_i$인 $t_i$가 있다. 모두 더하면 $G(b)-G(a)=\sum f(t_i)\Delta x_i$이고, 이 값은 $L(P)$와 $U(P)$ 사이에 있다. 모든 $P$에서 그러하므로 적분의 값과 같다. $\square$
+:::
+
+(가)는 **적분한 것을 미분하면** 돌아온다는 뜻이고, (나)는 **미분한 것을 적분하면** 돌아온다는 뜻입니다. 이제 미분의 공식이 모두 적분의 공식이 됩니다. 이 장에서 $f$의 도함수가 연속이면 $f$를 **연속적으로 미분가능하다**고 하겠습니다.
+
+::: {#cor-parts}
+## 부분적분과 치환적분
+(가) $f,g$가 $[a,b]$에서 연속적으로 미분가능하면 $\int_a^bf'g=f(b)g(b)-f(a)g(a)-\int_a^bfg'$이다.
+
+(나) $\varphi$가 $[a,b]$에서 연속적으로 미분가능하고 $f$가 $\varphi$의 값들을 포함하는 구간에서 연속이면 $\int_{\varphi(a)}^{\varphi(b)}f(u)\,du=\int_a^bf(\varphi(x))\varphi'(x)\,dx$다.
+:::
+
+::: {.proof}
+(가)는 $(fg)'=f'g+fg'$을 적분한 것이다. (나)는 $F'=f$인 $F$를 잡으면 $(F\circ\varphi)'=(f\circ\varphi)\varphi'$이므로 양변이 모두 $F(\varphi(b))-F(\varphi(a))$다. $\square$
+:::
+
+::: {#cor-meanint}
+## 적분의 평균값 정리
+$f$가 $[a,b]$에서 연속이면 $\int_a^bf(x)\,dx=f(c)(b-a)$인 $c$가 있다.
+:::
+
+::: {.proof}
+$F(x)=\int_a^xf$에 평균값 정리를 쓴다. $\square$
+:::
+
+## 끝없는 구간의 적분
+
+::: {#def-improper}
+## 이상적분
+$\int_a^\infty f(x)\,dx=\lim_{R\to\infty}\int_a^Rf(x)\,dx$로 정한다. 끝점 $a$ 근처에서 유계가 아니면 $\int_a^bf(x)\,dx=\lim_{c\to a^+}\int_c^bf(x)\,dx$로 정한다. 극한이 있으면 **수렴한다**고 한다.
+:::
+
+::: {#exm-improper}
+## $x^{-p}$의 적분
+$p\ne1$이면 $\int_1^Rx^{-p}\,dx=\frac{R^{1-p}-1}{1-p}$이므로 $\int_1^\infty x^{-p}\,dx$는 $p>1$일 때만 수렴하고 값은 $\frac1{p-1}$이다($p=1$이면 $\ln R\to\infty$). 반대로 $\int_0^1x^{-p}\,dx$는 $p<1$일 때만 수렴한다.
+:::
+
+::: {#thm-inttest}
+## 적분판정법
+$f$가 $[1,\infty)$에서 음이 아니고 증가하지 않으면
+$$\int_1^{n+1}f(x)\,dx\le\sum_{k=1}^nf(k)\le f(1)+\int_1^nf(x)\,dx$$
+이다. 따라서 $\sum f(k)$와 $\int_1^\infty f(x)\,dx$는 함께 수렴하거나 함께 발산한다.
+:::
+
+::: {.proof}
+$[k,k+1]$에서 $f(k+1)\le f(x)\le f(k)$이므로 $f(k+1)\le\int_k^{k+1}f\le f(k)$다. $k$에 대해 더하면 된다. $\square$
+:::
+
+::: {#exm-stirling}
+## 팩토리얼의 크기
+$\ln n!=\ln1+\ln2+\cdots+\ln n$이고 $\ln x$는 증가하므로 같은 방법으로
+$$\int_1^n\ln x\,dx\le\ln n!\le\int_1^n\ln x\,dx+\ln n$$
+이다. $\int_1^n\ln x\,dx=n\ln n-n+1$이므로 $n!$은 $\bigl(\frac ne\bigr)^n$과 비슷하고, 로그의 오차는 $\ln n+1$ 이하다.
+:::
+
+## 연습문제
+
+::: {.exercise}
+$\displaystyle\lim_{n\to\infty}\Bigl(\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{2n}\Bigr)$을 구하라.
+:::
+
+::: {.solution}
+$\frac1n\sum_{k=1}^n\frac1{1+k/n}$은 $[0,1]$을 $n$등분한 $\frac1{1+x}$의 하합이다. 증가하지 않는 함수이므로 상합과의 차이는 $\frac1{2n}\to0$이고, 극한은 $\int_0^1\frac{dx}{1+x}=\ln2$다.
+:::
+
+::: {.exercise}
+$f$가 $[a,b]$에서 연속이고 $f\ge0$, $\int_a^bf=0$이면 $f=0$임을 보여라. 연속이라는 조건이 없으면 어떤가?
+:::
+
+::: {.solution}
+$f(c)>0$이면 $c$를 포함하는 길이 $\ell>0$인 구간에서 $f>\frac{f(c)}2$이므로 $\int f\ge\frac{\ell f(c)}2>0$이 되어 모순이다. 연속이 아니면 한 점에서만 $1$이고 나머지에서 $0$인 함수가 반례다.
+:::
+
+::: {.exercise}
+$I_n=\int_0^{\pi/2}\sin^nx\,dx$일 때 $I_n=\frac{n-1}nI_{n-2}$ $(n\ge2)$임을 보여라.
+:::
+
+::: {.solution}
+$\sin^nx=\sin^{n-1}x\cdot\sin x$로 보고 부분적분하면 $I_n=(n-1)\int\sin^{n-2}x\cos^2x=(n-1)(I_{n-2}-I_n)$이다.
+:::
+
+::: {.exercise}
+$\displaystyle\int_0^\infty e^{-x}x^n\,dx=n!$임을 보여라.
+:::
+
+::: {.solution}
+$J_n$이라 하면 $J_0=1$이고, 부분적분에 의해 $J_n=\bigl[-e^{-x}x^n\bigr]_0^\infty+nJ_{n-1}=nJ_{n-1}$이다. $e^{-x}x^n\to0$은 $e^x\ge\frac{x^{n+1}}{(n+1)!}$에서 나온다.
+:::

@@ -26,10 +26,10 @@ page-navigation: false
 
 ```{=html}
 <ul class="chapters">
-<li><div class="todo"><span class="ch-no">4</span><span class="ch-title">텐서를 점 위에 놓기</span><span class="ch-topics">배치, 제한, 공유 라벨과 전선</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">5</span><span class="ch-title">랭크만으로는 부족하다</span><span class="ch-topics">어디를 잘라도 랭크가 같지만 비용은 다른 두 텐서</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">6</span><span class="ch-title">스펙트럼 점</span><span class="ch-topics">곱에서 곱해지고 합에서 더해지는 크기, 점근 스펙트럼</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">7</span><span class="ch-title">첫 응용</span><span class="ch-topics">행렬의 곱셈에 필요한 곱셈 횟수</span><span class="ch-todo">준비 중</span></div></li>
+<li><a href="04-tensors.html"><span class="ch-no">4</span><span class="ch-title">텐서를 점 위에 놓기</span><span class="ch-topics">배치, 제한, 공유 라벨과 전선</span></a></li>
+<li><a href="05-beyond-rank.html"><span class="ch-no">5</span><span class="ch-title">랭크만으로는 부족하다</span><span class="ch-topics">어디를 잘라도 랭크가 같지만 비용은 다른 두 텐서</span></a></li>
+<li><a href="06-spectral-points.html"><span class="ch-no">6</span><span class="ch-title">스펙트럼 점</span><span class="ch-topics">곱에서 곱해지고 합에서 더해지는 크기, 점근 스펙트럼</span></a></li>
+<li><a href="07-matrix-multiplication.html"><span class="ch-no">7</span><span class="ch-title">첫 응용: 행렬의 곱셈</span><span class="ch-topics">곱셈 횟수, 텐서 랭크, 행렬곱 지수</span></a></li>
 </ul>
 ```
 

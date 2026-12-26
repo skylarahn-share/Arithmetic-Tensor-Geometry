@@ -1,0 +1,199 @@
+---
+title: "[7장]{.chapter-no} 첫 응용: 행렬의 곱셈"
+pagetitle: "7장 첫 응용: 행렬의 곱셈"
+chapter: 7
+jupyter: python3
+---
+
+$s\times s$ 행렬 두 개를 곱하려면 수의 곱셈이 몇 번 필요할까요? 정의대로 하면 $s^3$번입니다. 1969년 슈트라센은 $2\times2$ 행렬을 $8$번이 아니라 **$7$번**의 곱셈으로 곱할 수 있음을 보였습니다. 얼마나 더 줄일 수 있는지는 반세기 넘게 열린 문제였습니다.
+
+점근 스펙트럼은 바로 이 문제를 위해 만들어졌습니다. 이 장에서는 행렬의 곱셈이 **삼각형의 세 변에 놓인 전선**임을 보고, 지금까지의 도구로 어디까지 말할 수 있는지 알아봅니다.
+
+## 행렬의 곱셈은 삼각형이다
+
+행렬 $X=[X_{ij}]$, $Y=[Y_{jk}]$의 곱은 $(XY)_{ik}=\sum_jX_{ij}Y_{jk}$입니다. 입력 $X$, 입력 $Y$, 출력을 세 점에 놓습니다.
+
+::: {#def-mm}
+## 행렬곱 텐서
+세 점에 배치된 텐서
+$$\langle s\rangle=\sum_{i,j,k=1}^se_{ij}\otimes e_{jk}\otimes e_{ki}$$
+를 $s\times s$ **행렬곱 텐서**라 한다. 첫째 점의 $e_{ij}$는 $X_{ij}$, 둘째 점의 $e_{jk}$는 $Y_{jk}$, 셋째 점의 $e_{ki}$는 출력 $(XY)_{ik}$에 해당한다.
+:::
+
+```{python}
+#| label: fig-mm
+#| fig-cap: "행렬곱 텐서는 세 변에 전선이 하나씩 놓인 삼각형이다. $X$와 $Y$는 $j$를, $Y$와 출력은 $k$를, 출력과 $X$는 $i$를 나누어 갖는다."
+#| fig-alt: "꼭짓점이 X, Y, XY이고 변에 i, j, k가 적힌 삼각형"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+T = np.array([[0, 0], [1, 0], [.5, 3**.5 / 2]]); O = T.mean(0)
+fig, ax = plt.subplots(figsize=(4.4, 3.3)); ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-.45, 1.45); ax.set_ylim(-.28, 1.12)
+for a, b, n, c in ((0, 1, "j", RED), (1, 2, "k", BLUE), (2, 0, "i", GREEN)):
+    ax.plot(*T[[a, b]].T, color=c, lw=5, zorder=1); m = T[[a, b]].mean(0); m = m + (m - O) * .42; ax.text(*m, f"${n}$", fontsize=18, color=c, ha="center", va="center")
+ax.plot(*T.T, "o", color="black", ms=11, zorder=3)
+ax.text(-.13, -.02, "$X$", fontsize=17, ha="right", va="center"); ax.text(1.13, -.02, "$Y$", fontsize=17, va="center"); ax.text(.5, 1.0, "$XY$", fontsize=17, ha="center", va="center")
+plt.tight_layout(); plt.show()
+```
+
+::: {#prp-mmwires status="standard"}
+## 행렬곱은 전선 세 개다
+$\langle s\rangle$은 삼각형의 세 변에 놓은 전선 $E(s)$ 세 개의 텐서곱이다. 따라서 $\langle s\rangle\otimes\langle t\rangle=\langle st\rangle$이다.
+:::
+
+::: {.proof}
+세 전선의 라벨을 $i,j,k$라 하면 텐서곱은 $\sum_{i,j,k}$이고, 첫째 점에는 $i,j$가, 둘째 점에는 $j,k$가, 셋째 점에는 $k,i$가 모인다. 이것이 $\langle s\rangle$이다. 전선끼리 $E(s)\otimes E(t)=E(st)$이므로 둘째 식도 나온다. $\square$
+:::
+
+큰 행렬을 블록으로 나누어 곱할 수 있다는 사실이 둘째 식에 담겨 있습니다.
+
+## 곱셈 횟수는 텐서 랭크다
+
+허용되는 계산은 이렇습니다. $X$의 성분들의 일차식 하나와 $Y$의 성분들의 일차식 하나를 곱합니다. 이런 곱을 $R$개 구한 다음, 그것들의 일차식으로 출력을 만듭니다. 일차식을 만드는 덧셈과 상수배는 세지 않습니다.
+
+::: {#prp-mults status="standard"}
+## 곱셈 횟수와 텐서 랭크
+$s\times s$ 행렬을 위와 같은 방법으로 곱하는 데 필요한 곱셈의 최소 횟수는 $\mathbf R(\langle s\rangle)$이다.
+:::
+
+::: {.proof}
+$r$번째 곱셈이 $X$의 일차식 $a_r$과 $Y$의 일차식 $b_r$의 곱이고, 출력 $(XY)_{ik}$를 만들 때 그 계수가 $c_{r,ki}$라 하자. 그러면
+$$\sum_jX_{ij}Y_{jk}=\sum_{r=1}^Rc_{r,ki}\,a_r(X)\,b_r(Y)$$
+가 모든 $i,k$에 대해 성립한다. 양변에서 $X_{ij}Y_{jk}$들의 계수를 비교하면 이 식은 정확히
+$$\langle s\rangle=\sum_{r=1}^Ra_r\otimes b_r\otimes c_r$$
+이라는 뜻이다. 즉 $R$번의 곱셈은 단순텐서 $R$개의 합과 같다. $\square$
+:::
+
+::: {#exm-strassen status="standard"}
+## 슈트라센의 일곱 번
+$X=\begin{bmatrix}a&b\\c&d\end{bmatrix}$, $Y=\begin{bmatrix}e&f\\g&h\end{bmatrix}$일 때 다음 일곱 개의 곱을 구한다.
+$$\begin{aligned}
+m_1&=(a+d)(e+h)&m_2&=(c+d)e&m_3&=a(f-h)\\
+m_4&=d(g-e)&m_5&=(a+b)h&m_6&=(c-a)(e+f)\\
+m_7&=(b-d)(g+h)
+\end{aligned}$$
+그러면
+$$XY=\begin{bmatrix}m_1+m_4-m_5+m_7&m_3+m_5\\m_2+m_4&m_1-m_2+m_3+m_6\end{bmatrix}$$
+이다. 따라서 $\mathbf R(\langle2\rangle)\le7$이다.
+:::
+
+## 적어도 $s^2$번
+
+::: {#thm-ssquare status="standard"}
+## 간단한 하한
+$\mathbf R(\langle s\rangle)\ge s^2$이다. 사실 $\widetilde{\mathbf R}(\langle s\rangle)\ge s^2$이다.
+:::
+
+두 가지로 증명해 보겠습니다. 결과는 같지만 둘째 방법이 산술 텐서 기하학의 방식입니다.
+
+::: {.proof}
+첫째 방법. 한 점을 떼어 자르기
+
+:   첫째 점과 나머지로 자르면 끊어지는 전선은 둘이다. 펼침 랭크는 $s\cdot s=s^2$이고, 펼침 랭크는 스펙트럼 점이므로 점근 랭크 이하다.
+
+둘째 방법. 가격 비교하기
+
+:   세 점을 한 변이 $1$인 정삼각형에 놓자(수는 복소수라 하자). [정리 6.11](06-spectral-points.qmd#triangle-thm)의 스펙트럼 점으로 가격을 매기면
+    $$H(\langle s\rangle)=3\log_2s,\qquad H(D_S(R))=\tfrac32\log_2R$$
+    이다. $R$번의 곱셈으로 된다면 $\langle s\rangle\le D_S(R)$이므로 $3\log_2s\le\frac32\log_2R$, 즉 $R\ge s^2$이다. $\square$
+:::
+
+둘째 방법을 말로 풀면 이렇습니다. 행렬의 곱셈은 **세 쌍이 따로따로** 나누는 정보이고, $R$번의 곱셈은 **셋이 함께** 나누는 정보입니다. 셋이 함께 나누는 $R$가지 정보의 가격으로 세 쌍의 정보를 살 수 있으려면 $R$이 충분히 커야 합니다.
+
+## 지수 $\omega$
+
+::: {#def-omega}
+## 행렬곱 지수
+어떤 상수 $C$가 있어 모든 $n$에 대해 $\mathbf R(\langle n\rangle)\le Cn^\tau$가 되는 $\tau$들의 하한을 $\omega$로 쓰고 **행렬곱 지수**라 한다.
+:::
+
+정의대로 곱하면 $\omega\le3$이고, 위의 하한에서 $\omega\ge2$입니다. 덧셈까지 세어도 지수는 같다고 알려져 있습니다.
+
+::: {#prp-recursion status="standard"}
+## 작은 경우에서 지수 얻기
+$s\ge2$이고 $\mathbf R(\langle s\rangle)\le r$이면 $\omega\le\log_sr$이다. 특히 슈트라센의 방법에서 $\omega\le\log_27<2.81$이다.
+:::
+
+::: {.proof}
+$\langle s\rangle^{\otimes k}=\langle s^k\rangle$이고 텐서 랭크는 곱에서 많아야 곱해지므로 $\mathbf R(\langle s^k\rangle)\le r^k$이다. $n$이 주어지면 $s^{k-1}<n\le s^k$인 $k$를 고른다. 빈자리를 $0$으로 채우면
+$$\mathbf R(\langle n\rangle)\le r^k=r\cdot(s^{k-1})^{\log_sr}\le r\,n^{\log_sr}$$
+이다. $\square$
+:::
+
+::: {#thm-omega status="standard"}
+## 지수는 전선의 지수의 합이다
+세 점의 스펙트럼 점 $\varphi$에서 세 변의 전선의 지수를 $a,b,c$라 하자. 그러면
+$$\omega=\max_\varphi\,(a+b+c).$$
+:::
+
+::: {.proof}
+지수와 점근 랭크
+
+:   $\langle2\rangle^{\otimes k}=\langle2^k\rangle$이므로 $\widetilde{\mathbf R}(\langle2\rangle)=\lim_k\mathbf R(\langle2^k\rangle)^{1/k}$이다. [@prp-recursion]과 $\omega$의 정의에서 이 값은 $2^\omega$이다.
+
+쌍대성
+
+:   [따름정리 6.8.1](06-spectral-points.qmd#arank-cor)에 의해 $\widetilde{\mathbf R}(\langle2\rangle)=\max_\varphi\varphi(\langle2\rangle)$이고, $\langle2\rangle$은 전선 세 개의 곱이므로 $\varphi(\langle2\rangle)=2^{a+b+c}$이다. $\square$
+:::
+
+곱셈 횟수라는 계산의 문제가 **세 변의 지수를 얼마나 크게 할 수 있는가**라는 문제로 바뀌었습니다.
+
+## 평평한 삼각형의 한계
+
+::: {#prp-flatlimit status="standard"}
+## 평면의 삼각형은 2까지만 말해 준다
+한 직선 위에 있지 않은 평면의 세 점에 어떻게 놓더라도, 거리에 맞는 스펙트럼 점에서는 $a+b+c=2$다.
+:::
+
+::: {.proof}
+세 변의 길이를 $\ell_1,\ell_2,\ell_3$이라 하면 $w=\frac12(\ell_1+\ell_2+\ell_3)$이고 전선의 지수는 $\ell_i/w$다. 합은 $(\ell_1+\ell_2+\ell_3)/w=2$다. $\square$
+:::
+
+그러므로 $\omega>2$를 증명하려면 **평면에 놓을 수 없는 거리**를 가진 스펙트럼 점이 필요합니다.
+
+::: {#thm-nine status="lean"}
+## 행렬곱 지수는 9/4다
+모든 체에서 $\omega=\frac94$이다.
+:::
+
+OpenAI가 [2026년 11월에 공개한 원고](https://github.com/openai/math/blob/main/CONTENTS.md)의 주장입니다. 그 전까지 알려진 상한은 약 $2.3712$였고, 하한은 이 장에서 본 $2$였습니다. 원고의 하한은 평면이 아니라 **길이가 같은 세 팔이 한 점에서 만나는 삼각대 모양의 공간**을 씁니다. 팔 끝끼리의 거리가 평면에서보다 멀어서 지수의 합이 $\frac94$까지 커집니다. [@thm-omega]로 옮기면, $a+b+c=\frac94$인 스펙트럼 점이 있고 그보다 큰 것은 없다는 뜻입니다.
+
+[공개된 Lean 증명](https://github.com/openai/math/blob/main/lean/docs/107.md)은 나눗셈을 쓰지 않는 계산에 대한 것입니다. 원고의 증명은 15장에서 다시 다룹니다.
+
+## 2부를 마치며
+
+2부에서 만든 사전은 다음과 같습니다.
+
+| 1장의 말 | 정확한 뜻 |
+|---|---|
+| 정보를 나눈다 | 공유 라벨 $D_S(d)$ |
+| 각 점에서 계산한다 | 제한 $X\le Y$ |
+| 많이 모아서 한다 | 점근 제한 $X\lesssim Y$ |
+| 가격 | 스펙트럼 점의 로그 $w\log_2\varphi$ |
+
+남은 질문은 하나입니다. 거리에 맞는 스펙트럼 점은 **왜 있을까요?** 그리고 왜 하필 둘레의 절반일까요? 3부에서 다룹니다.
+
+## 연습문제
+
+::: {.exercise}
+$3\times3$ 행렬을 $23$번의 곱셈으로 곱하는 방법이 알려져 있다. 여기서 얻는 $\omega$의 상한은 슈트라센의 것보다 좋은가?
+:::
+
+::: {.solution}
+$\log_323\approx2.854$로 $\log_27\approx2.807$보다 크다. 좋지 않다. $\log_3r<\log_27$이 되려면 $r\le21$이어야 한다.
+:::
+
+::: {.exercise}
+펼침 랭크 하나를 스펙트럼 점으로 볼 때 세 변의 지수는 무엇이고 합은 얼마인가?
+:::
+
+::: {.solution}
+한 점을 떼는 자름에서는 그 점에 닿는 두 변의 지수가 $1$, 나머지 하나가 $0$이다. 합은 $2$다. 평평한 삼각형과 같은 값이다.
+:::
+
+::: {.exercise}
+$s\times s$ 행렬에 길이 $s$인 벡터를 곱하는 일을 세 점의 텐서로 쓰면 몇 개의 변에 전선이 놓이는가? 필요한 곱셈 횟수의 하한을 구하라.
+:::
+
+::: {.solution}
+$\sum_{i,j}e_{ij}\otimes e_j\otimes e_i$이므로 행렬과 벡터 사이에 $j$, 행렬과 출력 사이에 $i$가 놓인다. 전선은 둘이다. 행렬이 있는 점을 떼어 자르면 랭크가 $s^2$이므로 $s^2$번 이상 필요하다. 정의대로 하면 정확히 $s^2$번이므로 더 줄일 수 없다.
+:::

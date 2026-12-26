@@ -1,0 +1,239 @@
+---
+title: "[6장]{.chapter-no} 스펙트럼 점"
+pagetitle: "6장 스펙트럼 점"
+chapter: 6
+jupyter: python3
+---
+
+5장 끝에서 세 조건을 적었습니다. 제한에서 늘지 않고, 곱에서 곱해지고, 직합에서 더해지는 양. 슈트라센은 1980년대에 이런 양을 모두 모아 **점근 스펙트럼**이라 불렀습니다. 이 장에서는 그 양들이 텐서의 큰 거듭제곱을 완전히 설명한다는 정리를 보고, 1장의 가격이 이 양의 로그임을 밝힙니다.
+
+이 장에서 텐서는 모두 점이 둘 이상인 유한집합 $S$에 배치되어 있습니다.
+
+## 정의
+
+::: {#def-spectral}
+## 스펙트럼 점
+$S$에 배치된 모든 텐서에 $0$ 이상의 실수를 정하는 함수 $\varphi$가 다음을 만족하면 **스펙트럼 점**이라 한다.
+
+1. $X\le Y$이면 $\varphi(X)\le\varphi(Y)$
+2. $\varphi(X\otimes Y)=\varphi(X)\varphi(Y)$
+3. $\varphi(X\oplus Y)=\varphi(X)+\varphi(Y)$
+4. $\varphi(0)=0$, $\ \varphi(1)=1$
+:::
+
+"점"이라는 이름은 이런 함수들 전체를 하나의 공간으로 보기 때문에 붙었습니다. 펼침 랭크는 자름마다 스펙트럼 점이 하나씩 되는 예입니다([명제 5.2](05-beyond-rank.qmd#flat-prp)).
+
+::: {#prp-basic status="standard"}
+## 기본 성질
+$\varphi$가 스펙트럼 점이면
+
+(가) $\varphi(D_S(r))=r$
+
+(나) $T\neq0$이면 $1\le\varphi(T)\le\mathbf R(T)$
+
+(다) $T_1,\dots,T_m$이 같은 공간의 텐서이면 $\varphi(T_1+\cdots+T_m)\le\varphi(T_1)+\cdots+\varphi(T_m)$
+:::
+
+::: {.proof}
+(가)
+
+:   $D_S(r)$은 $1$을 $r$번 직합한 것이므로([명제 4.5](04-tensors.qmd#labelops-prp)) 값은 $r$이다.
+
+(나)
+
+:   $0$이 아닌 성분 하나를 뽑으면 $1\le T$이고, $r=\mathbf R(T)$이면 $T\le D_S(r)$이다. 양쪽에 $\varphi$를 취한다.
+
+(다)
+
+:   $T_1+\cdots+T_m\le T_1\oplus\cdots\oplus T_m$이므로([명제 4.7](04-tensors.qmd#restrict-prp)) 성질 1과 3에서 나온다. $\square$
+:::
+
+(다)가 바로 5장에서 필요했던 것입니다. **합의 값은 각각의 값의 합을 넘지 못합니다.** 합하는 네트워크들이 서로 다른 길을 쓰더라도 상관없습니다.
+
+전선의 값은 지수 하나로 정해집니다.
+
+::: {#prp-exponent status="standard"}
+## 전선의 지수
+스펙트럼 점 $\varphi$와 두 점 $x,y$에 대해, 모든 $d\ge1$에서 $\varphi(E_{xy}(d))=d^{\,a}$인 수 $0\le a\le1$이 있다.
+:::
+
+::: {.proof}
+$f(d)=\varphi(E_{xy}(d))$라 하자. $E(m)\otimes E(n)=E(mn)$이므로 $f(mn)=f(m)f(n)$이고, $f$는 줄어들지 않는다. $a=\log_2f(2)$라 하자. $\mathbf R(E_{xy}(2))=2$이므로 $0\le a\le1$이다.
+
+$d\ge2$와 큰 $n$에 대해 $2^k\le d^n<2^{k+1}$인 $k$를 잡으면
+$$f(2)^k\le f(d)^n\le f(2)^{k+1},\qquad\text{즉}\qquad\frac{ka}n\le\log_2f(d)\le\frac{(k+1)a}n$$
+이다. $n\to\infty$이면 $\frac kn\to\log_2d$이므로 $\log_2f(d)=a\log_2d$다. $\square$
+:::
+
+## 큰 거듭제곱을 비교하기
+
+1장에서 $\frac32$는 **많은 비트를 한꺼번에** 나눌 때 비로소 나타났습니다. 텐서에서도 한 벌이 아니라 $n$벌을 함께 볼 때 깨끗한 규칙이 나옵니다.
+
+::: {#def-asymp}
+## 점근 제한
+양의 정수의 수열 $c_n$이 $c_n^{1/n}\to1$을 만족하고 모든 $n$에 대해
+$$X^{\otimes n}\le D_S(c_n)\otimes Y^{\otimes n}$$
+이면 $X$를 $Y$의 **점근 제한**이라 하고 $X\lesssim Y$로 쓴다.
+:::
+
+$c_n$은 $n$벌에 덧붙이는 약간의 도움입니다. $c_n^{1/n}\to1$은 한 벌당 도움이 결국 무시할 만해진다는 뜻입니다. 1장에서 $\varepsilon$을 없앨 때 든 추가 비용이 이런 것이었습니다.
+
+::: {#prp-easy status="standard"}
+## 스펙트럼 점은 점근 제한의 장애물이다
+$X\lesssim Y$이면 모든 스펙트럼 점에서 $\varphi(X)\le\varphi(Y)$다.
+:::
+
+::: {.proof}
+양변에 $\varphi$를 취하면 $\varphi(X)^n\le c_n\varphi(Y)^n$이다. $n$제곱근을 취하고 $n\to\infty$로 보낸다. $\square$
+:::
+
+놀라운 것은 거꾸로도 성립한다는 점입니다. 장애물은 스펙트럼 점뿐입니다.
+
+::: {#thm-duality status="standard"}
+## 슈트라센 쌍대성
+$X\lesssim Y$라는 것은 모든 스펙트럼 점 $\varphi$에서 $\varphi(X)\le\varphi(Y)$라는 것과 같다.
+:::
+
+::: {.proof note="증명의 뼈대만 적는다. 완전한 증명은 슈트라센의 1988년 논문에 있다"}
+한쪽은 [@prp-easy]다. 다른 쪽을 보이려면, $X\lesssim Y$가 아닐 때 $\varphi(X)>\varphi(Y)$인 $\varphi$를 만들면 된다.
+
+1단계. 순서를 최대한 늘리기
+
+:   텐서들 사이의 순서 $\lesssim$에 "$Y\lesssim X$"를 덧붙여도 곱과 직합에 어울리는 모순 없는 순서가 된다. 이런 순서를 더 늘릴 수 없을 때까지 늘리면 **어떤 두 텐서도 비교할 수 있는** 순서 $\preceq$가 된다.
+
+2단계. 순서에서 수를 읽기
+
+:   이제 텐서 $T$를 공유 라벨과 비교해
+    $$\varphi(T)=\inf\left\{\frac rs\ :\ D_S(s)\otimes T\preceq D_S(r)\right\}$$
+    로 정한다. 유리수를 기준으로 실수를 정하는 것과 같은 방법이다. 모든 것이 비교되므로 $\varphi$는 곱과 직합을 지키고, 스펙트럼 점이 된다.
+
+3단계. 두 텐서를 가르기
+
+:   $X\lesssim Y$가 아니므로 순서를 늘릴 때 $Y$보다 $X$가 확실히 크도록 할 수 있고, 그러면 $\varphi(X)>\varphi(Y)$다. $\square$
+:::
+
+::: {.prereq}
+## 콤팩트성
+닫힌구간 $[0,1]$에서 연속함수는 최댓값을 가집니다. 이런 성질을 갖는 공간을 **콤팩트**하다고 합니다. 콤팩트한 공간들의 곱은 무한히 많이 곱해도 콤팩트하고(티호노프 정리), 콤팩트한 공간의 닫힌 부분집합도 콤팩트합니다.
+
+**여기서 쓰이는 곳.** 스펙트럼 점들의 공간이 콤팩트해서, "가장 큰 $\varphi(T)$"를 주는 스펙트럼 점이 실제로 있습니다.
+:::
+
+::: {#thm-compact status="standard"}
+## 스펙트럼 점의 공간은 콤팩트하다
+$S$의 스펙트럼 점 전체는, 각 텐서에서 값이 수렴하는 것을 수렴으로 할 때 콤팩트하다. 따라서 모든 $T$에 대해 $\max_\varphi\varphi(T)$가 있다.
+:::
+
+::: {.proof}
+[@prp-basic]에 의해 $\varphi(T)$는 구간 $[0,\mathbf R(T)]$에 속한다. 그러므로 스펙트럼 점은 이 구간들을 모두 곱한 콤팩트한 공간의 점으로 볼 수 있다. 정의의 네 조건은 등식과 $\le$로 되어 있어 극한에서도 유지되므로 스펙트럼 점 전체는 닫혀 있다. $T$에서의 값은 이 공간 위의 연속함수이므로 최댓값이 있다. $\square$
+:::
+
+::: {#def-arank}
+## 점근 랭크
+$\displaystyle\widetilde{\mathbf R}(T)=\lim_{n\to\infty}\mathbf R(T^{\otimes n})^{1/n}$을 $T$의 **점근 랭크**라 한다.
+:::
+
+::: {#cor-arank status="standard"}
+## 점근 랭크는 가장 큰 값이다
+$T\ne0$이면 위의 극한이 있고 $\widetilde{\mathbf R}(T)=\max_\varphi\varphi(T)$다.
+:::
+
+::: {.proof}
+$M=\max_\varphi\varphi(T)\ge1$이라 하자.
+
+아래에서
+
+:   $\mathbf R(T^{\otimes n})\ge\varphi(T^{\otimes n})=\varphi(T)^n$이므로 $\mathbf R(T^{\otimes n})^{1/n}\ge M$이다.
+
+위에서
+
+:   $n$을 고정하고 $r$을 $M^n$ 이상인 가장 작은 정수라 하자. 모든 $\varphi$에서 $\varphi(T^{\otimes n})\le M^n\le r=\varphi(D_S(r))$이므로, 쌍대성에 의해 $T^{\otimes n}\lesssim D_S(r)$이다. 즉 $\mathbf R(T^{\otimes nk})\le c_kr^k$이고 $c_k^{1/k}\to1$이다.
+
+    $n$의 배수가 아닌 거듭제곱은 남는 몇 벌만큼 일정한 배수를 더 곱하면 되므로, $N\to\infty$일 때 $\mathbf R(T^{\otimes N})^{1/N}$의 극한값은 $r^{1/n}\le(M^n+1)^{1/n}$을 넘지 못한다. $n\to\infty$이면 이 값은 $M$으로 간다. $\square$
+:::
+
+## 가격은 스펙트럼 점의 로그다
+
+이제 1장으로 돌아갑니다. $S$가 평면의 점들이고 볼록껍질의 둘레의 절반이 $w>0$이라 합시다.
+
+::: {#def-fit}
+## 거리에 맞는 스펙트럼 점과 가격
+$S$의 스펙트럼 점 $\varphi$가 모든 $x,y\in S$와 $d$에 대해
+$$\varphi(E_{xy}(d))=d^{\,|x-y|/w}$$
+를 만족하면 $\varphi$가 $S$의 **거리에 맞는다**고 한다. 이때 텐서 $T\neq0$의 **가격**을 $H(T)=w\log_2\varphi(T)$로 정한다.
+:::
+
+::: {#prp-price status="standard"}
+## 가격의 규칙
+거리에 맞는 $\varphi$의 가격 $H$는 다음을 만족한다.
+
+(가) 전선 $E_{xy}(d)$의 가격은 $|x-y|\log_2d$이고, 공유 라벨 $D_S(d)$의 가격은 $w\log_2d$다.
+
+(나) $H(X\otimes Y)=H(X)+H(Y)$이고, $X\le Y$이면 $H(X)\le H(Y)$다.
+
+(다) $H(T_1+\cdots+T_m)\le\max_iH(T_i)+w\log_2m$
+:::
+
+::: {.proof}
+(가)와 (나)는 정의에 로그를 취한 것이다. (다)는 [@prp-basic]의 (다)에서
+$$\varphi(T_1+\cdots+T_m)\le m\max_i\varphi(T_i)$$
+이므로 로그를 취하고 $w$를 곱하면 된다. $\square$
+:::
+
+1장의 유클리드 가격 정리([정리 1.8](01-sharing-cost.qmd#euclid-thm))에서 말로 적었던 규칙이 이것입니다. 그 정리의 내용은 **거리에 맞는 스펙트럼 점이 정말 있고, 점을 더 넣어도 값이 어긋나지 않게 모든 배치에서 한꺼번에 고를 수 있다**는 것입니다.
+
+정삼각형 하나에서는 그보다 먼저 알려진 결과로 충분합니다.
+
+::: {#thm-triangle status="standard"}
+## 정삼각형에 맞는 스펙트럼 점
+한 변이 $1$인 정삼각형의 세 꼭짓점에 배치된 복소수 텐서에는 거리에 맞는 스펙트럼 점 $\varphi$가 있다. 즉 세 변의 전선이 모두 $\varphi(E(d))=d^{2/3}$이다.
+:::
+
+이것은 Christandl, Vrana, Zuiddam이 2018년 무렵 양자정보의 엔트로피로 만든 **양자 범함수** 가운데 하나입니다. 이 노트에서는 증명하지 않습니다.
+
+::: {#exm-separate status="standard"}
+## 랭크가 놓친 차이를 잡아내기
+5장의 $Y=D_S(d)$와 $U$를 [@thm-triangle]의 $\varphi$로 재 보자. $\varphi(Y)=d$이고, $U$는 $d-1$가지 값의 전선 세 개의 합이므로
+$$\varphi(U)\le3(d-1)^{2/3}$$
+이다. $d\ge25$이면 $3(d-1)^{2/3}<d$이므로 $\varphi(U)<\varphi(Y)$다. 따라서 $Y$는 $U$의 점근 제한조차 아니다. 모든 펼침 랭크가 같은데도 그렇다.
+:::
+
+```{python}
+#| label: fig-separate
+#| fig-cap: "$\\varphi(Y)=d$(빨강)와 $\\varphi(U)$의 상한 $3(d-1)^{2/3}$(파랑). $d=25$부터 $Y$가 확실히 더 크다. 펼침 랭크로 재면 둘은 항상 같다."
+#| fig-alt: "직선과 그보다 천천히 커지는 곡선이 d=24와 25 사이에서 만나는 그래프"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+fig, ax = plt.subplots(figsize=(6.2, 3.4)); d = np.linspace(2, 60, 300)
+ax.plot(d, d, color=RED, lw=2.4); ax.plot(d, 3 * (d - 1)**(2 / 3), color=BLUE, lw=2.4)
+ax.axvline(25, color=GRAY, lw=1, ls="--"); ax.set_xticks([2, 25, 60]); ax.set_yticks([0, 20, 40, 60]); ax.set_xlabel("$d$")
+ax.text(50, 55, r"$\varphi(Y)$", color=RED, fontsize=15, ha="right"); ax.text(51, 34.5, r"$3(d-1)^{2/3}$", color=BLUE, fontsize=15, ha="center")
+for k in ("top", "right"): ax.spines[k].set_visible(False)
+plt.tight_layout(); plt.show()
+```
+
+## 연습문제
+
+::: {.exercise}
+[@thm-triangle]의 $\varphi$로 $E_{xy}(8)\otimes D_S(3)$의 값을 구하라.
+:::
+
+::: {.solution}
+$8^{2/3}\times3=4\times3=12$다.
+:::
+
+::: {.exercise}
+정삼각형의 세 변에 $d$가지 값의 전선을 하나씩 놓은 네트워크 $N$의 $\varphi(N)$을 구하고, $N$에서 만들 수 있는 공유 라벨 $D_S(r)$의 $r$은 $d^2$을 넘지 못함을 보여라.
+:::
+
+::: {.solution}
+$\varphi(N)=(d^{2/3})^3=d^2$이다. $D_S(r)\le N$이면 $r=\varphi(D_S(r))\le d^2$이다. 1장의 슈트라센의 방법은 $r\approx\frac34d^2$을 만들었으므로 거의 최선이다.
+:::
+
+::: {.exercise}
+기하평균 $\mu=\sqrt{\operatorname{rk}_1\operatorname{rk}_2}$는 스펙트럼 점의 네 조건 중 어느 것을 어기는가?
+:::
+
+::: {.solution}
+직합에서 더해진다는 조건 3만 어긴다([명제 5.7](05-beyond-rank.qmd#mean-prp)). 나머지는 랭크의 성질에서 그대로 나온다.
+:::

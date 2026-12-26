@@ -124,6 +124,7 @@ format:
     toc-depth: 2
     anchor-sections: false
     html-math-method: mathjax
+    include-after-body: _pen.html
     grid:
       sidebar-width: 280px
       body-width: 760px

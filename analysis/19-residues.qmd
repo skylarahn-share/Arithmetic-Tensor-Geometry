@@ -1,0 +1,263 @@
+---
+title: "[19장]{.chapter-no} 유수"
+pagetitle: "19장 유수"
+chapter: 19
+---
+
+코시의 정리는 문제가 없는 곳에서는 적분이 $0$이라고 말합니다. 그렇다면 적분의 값은 **문제가 있는 점들**이 정할 것입니다. 각 점이 적분에 보태는 양을 유수라 합니다. 유수를 알면 실수에서 풀기 어려운 적분을 계산할 수 있고, 함수의 영점의 개수를 셀 수도 있습니다.
+
+## 로랑 급수
+
+::: {#thm-laurent}
+## 로랑 급수
+$f$가 $r<|z-a|<R$ ($0\le r<R\le\infty$)에서 정칙이면 그곳에서
+$$f(z)=\sum_{n=-\infty}^\infty c_n(z-a)^n,\qquad c_n=\frac1{2\pi i}\int_{|w-a|=\rho}\frac{f(w)}{(w-a)^{n+1}}dw\quad(r<\rho<R)$$
+이다. 계수는 $\rho$와 상관없고 하나로 정해진다.
+:::
+
+::: {.proof}
+두 원의 차이
+
+:   $z$를 고정하고 $r<\rho_1<|z-a|<\rho_2<R$이라 하자. $g(w)=\frac{f(w)-f(z)}{w-z}$, $g(z)=f'(z)$는 연속이고 $z$를 뺀 곳에서 정칙이므로 고리 전체에서 정칙이다(모레라 정리). 두 원은 고리 안에서 호모토픽하므로 $\int_{|w-a|=\rho_2}g=\int_{|w-a|=\rho_1}g$다. $\int\frac{dw}{w-z}$는 큰 원에서 $2\pi i$, 작은 원에서 $0$이다($z$가 작은 원판 밖에 있다). 그러므로
+    $$f(z)=\frac1{2\pi i}\int_{|w-a|=\rho_2}\frac{f(w)}{w-z}dw-\frac1{2\pi i}\int_{|w-a|=\rho_1}\frac{f(w)}{w-z}dw$$
+    이다.
+
+펼치기
+
+:   첫 적분에서는 $\frac1{w-z}=\sum_{n\ge0}\frac{(z-a)^n}{(w-a)^{n+1}}$, 둘째 적분에서는 $-\frac1{w-z}=\sum_{n\ge1}\frac{(w-a)^{n-1}}{(z-a)^n}$이 균등수렴한다. 항마다 적분하면 전개식을 얻는다. 호모토피 꼴의 코시 정리에 의해 $c_n$은 $\rho$와 상관없다.
+
+유일성
+
+:   $f=\sum c_n(z-a)^n$이면 $(z-a)^{-m-1}$을 곱해 원에서 적분할 때 $n=m$인 항만 남는다. $\square$
+:::
+
+음의 거듭제곱이 나온다는 것이 멱급수와 다른 점입니다. 바깥으로 갈수록 작아지는 부분이 음의 거듭제곱이고, 안으로 갈수록 작아지는 부분이 양의 거듭제곱입니다.
+
+## 고립된 특이점
+
+$f$가 $0<|z-a|<R$에서 정칙이면 $a$를 **고립특이점**이라 합니다. 로랑 급수에서 음의 거듭제곱의 부분 $\sum_{n<0}c_n(z-a)^n$을 **주요부**라 합니다. $r=0$이므로 주요부는 $a$를 뺀 모든 $z$에서 수렴합니다.
+
+::: {#def-singularity}
+## 특이점의 종류
+
+- 주요부가 $0$이면 **제거가능 특이점**
+- 주요부가 유한개의 항이고 $c_{-m}\ne0$이 마지막이면 차수가 $m$인 **극**
+- 주요부의 항이 무한히 많으면 **본질적 특이점**
+
+고립된 극들을 뺀 곳에서 정칙인 함수를 **유리형 함수**라 한다. $f=c(z-a)^m+(\text{더 높은 차수})$, $c\ne0$일 때 정수 $m$을 $a$에서의 **차수** $\operatorname{ord}_a(f)$라 한다. 영점이면 양수, 극이면 음수다.
+:::
+
+$\operatorname{ord}_a(fg)=\operatorname{ord}_a(f)+\operatorname{ord}_a(g)$입니다. 유리형 함수는 다항식의 몫인 유리함수를 넓힌 것입니다.
+
+::: {#thm-removable}
+## 특이점의 구별
+고립특이점 $a$ 근처에서
+
+(가) $f$가 유계이면 제거가능하다.
+
+(나) $|f(z)|\to\infty$일 필요충분조건은 $a$가 극인 것이다.
+
+(다) $a$가 본질적 특이점이면, $a$에 아무리 가까운 곳만 보아도 $f$의 값은 $\mathbb C$에서 조밀하다(카소라티–바이어슈트라스 정리).
+:::
+
+::: {.proof}
+(가)
+
+:   $n\ge1$이면 $|c_{-n}|\le M\rho^n$이고 $\rho\to0$이면 $0$으로 간다.
+
+(나)
+
+:   극이면 $f=(z-a)^{-m}g$, $g(a)\ne0$이므로 분명하다. $|f|\to\infty$이면 $\frac1f$은 $a$ 근처에서 유계이고 정칙이므로 (가)에 의해 정칙함수로 넓어지고 $a$에서 $0$이다. $\frac1f=(z-a)^mg$를 뒤집으면 된다.
+
+(다)
+
+:   $a$ 근처의 값들이 $|w-b|<\delta$를 피하면 $\frac1{f-b}$는 유계이므로 제거가능하다. 그러면 $f=b+\frac1{(\cdots)}$는 제거가능하거나 극을 가져 모순이다. $\square$
+:::
+
+$e^{1/z}=\sum\frac1{n!z^n}$은 $0$에서 본질적 특이점을 가집니다. $z$가 양수에서 다가오면 무한대로, 음수에서 다가오면 $0$으로 갑니다.
+
+## 감음수
+
+::: {#def-winding}
+## 감음수
+닫힌곡선 $\gamma$가 점 $a$를 지나지 않을 때 $\displaystyle\operatorname{Ind}(\gamma,a)=\frac1{2\pi i}\int_\gamma\frac{dz}{z-a}$를 $a$에 대한 $\gamma$의 **감음수**라 한다.
+:::
+
+::: {#prp-winding}
+## 감음수는 정수다
+$\operatorname{Ind}(\gamma,a)$는 정수이고, $\gamma$를 뺀 평면의 연결된 조각마다 상수이며, 유계가 아닌 조각에서는 $0$이다.
+:::
+
+::: {.proof}
+정수다
+
+:   $\gamma:[0,1]\to\mathbb C$라 하고 $\varphi(t)=\int_0^t\frac{\gamma'(s)}{\gamma(s)-a}ds$라 하자. 유한개의 점을 뺀 곳에서 $\bigl(e^{-\varphi(t)}(\gamma(t)-a)\bigr)'=0$이므로 $e^{-\varphi(t)}(\gamma(t)-a)$는 상수다. $\gamma(1)=\gamma(0)$이므로 $e^{\varphi(1)}=1$이고 $\varphi(1)=2\pi i\operatorname{Ind}(\gamma,a)$는 $2\pi i$의 정수배다.
+
+조각마다 상수다
+
+:   $a$에 대해 연속이고 정수 값이다. $|a|\to\infty$이면 적분이 $0$으로 간다. $\square$
+:::
+
+위의 증명에서 $e^{\varphi(t)}=\frac{\gamma(t)-a}{\gamma(0)-a}$이므로 $\varphi$의 허수부는 $a$에서 본 $\gamma(t)$의 편각이 얼마나 변했는지를 잽니다. 감음수는 **$a$의 둘레를 몇 바퀴 돌았는가**입니다.
+
+## 유수정리
+
+::: {#def-residue}
+## 유수
+고립특이점 $a$에서 로랑 급수의 $(z-a)^{-1}$의 계수 $c_{-1}$을 $f$의 $a$에서의 **유수** $\operatorname{Res}_a(f)$라 한다.
+:::
+
+::: {#thm-residue}
+## 유수정리
+$U$가 단순연결 영역이고 $f$가 $U$에서 점 $a_1,\dots,a_k$를 뺀 곳에서 정칙이라 하자. 이 점들을 지나지 않는 $U$ 안의 닫힌곡선 $\gamma$에 대해
+$$\int_\gamma f\,dz=2\pi i\sum_{j=1}^k\operatorname{Ind}(\gamma,a_j)\operatorname{Res}_{a_j}(f).$$
+:::
+
+::: {.proof}
+$a_j$에서의 주요부를 $h_j(z)=\sum_{n\ge1}c_{-n}^{(j)}(z-a_j)^{-n}$이라 하자. $h_j$는 $a_j$를 뺀 평면에서 정칙이고, $f-\sum h_j$는 모든 $a_j$에서 제거가능하므로 $U$에서 정칙이다. 단순연결 영역에서의 코시 정리([따름정리 18.15.1](18-cauchy.qmd#simply-cor))에 의해 적분은 $0$이다. 따라서 $\int_\gamma f=\sum_j\int_\gamma h_j$다. $h_j$의 급수는 $\gamma$에서 균등수렴하므로 항마다 적분할 수 있고, $n\ge2$이면 $(z-a_j)^{-n}$에 원시함수가 있어 $0$이다. $n=1$에서 $2\pi i\,c_{-1}^{(j)}\operatorname{Ind}(\gamma,a_j)$가 남는다. $\square$
+:::
+
+::: {#prp-rescalc}
+## 유수 계산하기
+(가) $a$가 $1$차 극이면 $\operatorname{Res}_a(f)=\lim_{z\to a}(z-a)f(z)$다.
+
+(나) $g,h$가 정칙이고 $h(a)=0$, $h'(a)\ne0$이면 $\operatorname{Res}_a\frac gh=\frac{g(a)}{h'(a)}$다.
+
+(다) $a$가 차수 $m$ 이하의 극이면 $\operatorname{Res}_a(f)=\frac1{(m-1)!}\lim_{z\to a}\frac{d^{m-1}}{dz^{m-1}}\bigl((z-a)^mf(z)\bigr)$이다.
+:::
+
+::: {.proof}
+(가)와 (다)는 로랑 급수에 $(z-a)^m$을 곱해 $(z-a)^{m-1}$의 계수를 읽은 것이다. (나)는 $(z-a)\frac{g(z)}{h(z)}\to\frac{g(a)}{h'(a)}$이다. $\square$
+:::
+
+## 실수의 적분 계산하기
+
+실수 직선을 큰 반원으로 닫아 유수정리를 씁니다.
+
+::: {#exm-quartic}
+## 유리함수의 적분
+$\displaystyle\int_{-\infty}^\infty\frac{dx}{1+x^4}=\frac\pi{\sqrt2}$이다.
+
+$-R$에서 $R$로 갔다가 위쪽 반원을 따라 돌아온다. 반원에서 적분의 크기는 $\frac{\pi R}{R^4-1}\to0$이다. 위쪽 절반에 있는 극은 $e^{i\pi/4},e^{3i\pi/4}$이고, (나)에 의해 유수는 $\frac1{4z^3}=-\frac z4$다. 합은 $-\frac{i\sqrt2}4$이고 $2\pi i$를 곱하면 $\frac\pi{\sqrt2}$다.
+:::
+
+::: {#exm-cosine}
+## 푸리에 변환 꼴의 적분
+$\displaystyle\int_{-\infty}^\infty\frac{\cos x}{1+x^2}dx=\frac\pi e$이다.
+
+$\frac{e^{iz}}{1+z^2}$을 같은 길에서 적분한다. 위쪽 절반에서 $|e^{iz}|=e^{-\operatorname{Im}z}\le1$이므로 반원의 적분은 $0$으로 간다. $z=i$에서의 유수는 $\frac{e^{-1}}{2i}$이므로 적분은 $\frac\pi e$이고, 실수부를 취한다. $\cos z$를 바로 쓰면 위쪽 절반에서 한없이 커져서 안 된다.
+:::
+
+## 영점의 개수 세기
+
+::: {#thm-argument}
+## 편각의 원리
+$f$가 닫힌 원판 $|z-a|\le r$을 포함하는 영역에서 유리형이고 항상 $0$은 아니며, 원 $C$ 위에 영점과 극이 없다고 하자. 안쪽의 영점의 개수를 $N$, 극의 개수를 $P$라 하면(차수만큼 센다)
+$$\frac1{2\pi i}\int_C\frac{f'(z)}{f(z)}dz=N-P=\operatorname{Ind}(f\circ C,0).$$
+:::
+
+::: {.proof}
+$\operatorname{ord}_b(f)=m$이면 $f=(z-b)^mg$, $g(b)\ne0$이고 $\frac{f'}f=\frac m{z-b}+\frac{g'}g$이므로 유수가 $m$이다. 영점과 극은 외딴 점들이므로 닫힌 원판에 유한개뿐이다. 이들만 포함하는 조금 큰 원판에서 유수정리를 쓰면 첫 등식이다. 둘째 등식은 $w=f(z)$로 치환한 것이다. $\int_C\frac{f'(z)}{f(z)}dz=\int_{f\circ C}\frac{dw}w$다. $\square$
+:::
+
+왼쪽의 원을 키우며 오른쪽의 상이 원점을 몇 바퀴 도는지 보세요. 영점을 하나 삼킬 때마다 한 바퀴가 늘어납니다.
+
+```{=html}
+<div class="lab" id="aplab">
+  <svg viewBox="0 0 520 240" role="img" aria-label="왼쪽은 영점과 원, 오른쪽은 원을 함수로 옮긴 곡선"><g id="ap-g"></g></svg>
+  <div class="row-ctl"><label for="ap-r">반지름</label><input id="ap-r" type="range" min="20" max="180" step="1" value="90"><output id="ap-o" style="min-width:3em;font-weight:700"></output></div>
+  <div class="read" id="ap-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),Z=[[.5,0],[-.55,.55],[.4,-1.2],[-.9,-1.2]];
+  function draw(){
+    const r=+$('ap-r').value/100,near=Z.some(([a,b])=>Math.abs(Math.hypot(a,b)-r)<.004),p=[];let arg=0,last=0,m=0;
+    for(let i=0;i<=1440;i++){const t=2*Math.PI*i/1440,x=r*Math.cos(t),y=r*Math.sin(t);let u=1,v=0;for(const[a,b]of Z){const c=x-a,d=y-b;[u,v]=[u*c-v*d,u*d+v*c]}
+      const A=Math.atan2(v,u);if(i){let d=A-last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;arg+=d}last=A;const R=Math.hypot(u,v),s=Math.pow(R,.45);m=Math.max(m,s);p.push([s*Math.cos(A),s*Math.sin(A)])}
+    const n=Z.filter(([a,b])=>Math.hypot(a,b)<r).length,X=x=>125+62*x,Y=y=>120-62*y,k=106/m;
+    $('ap-g').innerHTML=`<line x1="8" x2="242" y1="120" y2="120" stroke="#b9bcbe"/><line x1="125" x2="125" y1="4" y2="236" stroke="#b9bcbe"/><circle cx="125" cy="120" r="${62*r}" fill="#2f6f8f22" stroke="#2f6f8f" stroke-width="2.2"/>${Z.map(([a,b])=>`<circle cx="${X(a)}" cy="${Y(b)}" r="5" fill="${Math.hypot(a,b)<r?'#c2513b':'#fff'}" stroke="#c2513b" stroke-width="2"/>`).join('')}<line x1="278" x2="512" y1="120" y2="120" stroke="#b9bcbe"/><line x1="395" x2="395" y1="4" y2="236" stroke="#b9bcbe"/><path d="${p.map(([x,y],i)=>(i?'L':'M')+(395+k*x).toFixed(1)+' '+(120-k*y).toFixed(1)).join('')}" fill="none" stroke="#2f6f8f" stroke-width="2"/><circle cx="395" cy="120" r="4.5" fill="#1b1b1b"/>`;
+    $('ap-o').value=r.toFixed(2);$('ap-t').textContent=near?'원이 영점을 지나고 있어 셀 수 없습니다.':`원 안의 영점은 ${n}개이고, 오른쪽 곡선은 원점을 ${Math.round(arg/2/Math.PI)}바퀴 돕니다. (오른쪽 그림은 방향을 그대로 두고 크기만 줄여 그렸습니다.)`;
+  }
+  $('ap-r').addEventListener('input',draw);draw();
+})();
+</script>
+```
+
+::: {#thm-rouche}
+## 루셰 정리
+$f,g$가 닫힌 원판을 포함하는 열린집합에서 정칙이고 원 $C$ 위에서 $|g|<|f|$이면, $f$와 $f+g$는 원 안에서 영점의 개수가 같다(차수만큼 센다).
+:::
+
+::: {.proof}
+$C$ 위에서 $f$와 $f+g$는 $0$이 아니다. $q=\frac{f+g}f=1+\frac gf$의 값은 $|w-1|<1$에 있고, 이 원판은 $0$을 포함하지 않는 볼록집합이므로 $\operatorname{Ind}(q\circ C,0)=0$이다. 편각의 원리에 의해 $q$의 영점의 개수와 극의 개수가 같다. 즉 $f+g$와 $f$의 영점의 개수가 같다. $\square$
+:::
+
+조금 흔들어도 영점의 개수는 변하지 않는다는 뜻입니다.
+
+::: {#thm-openmap}
+## 열린사상 정리
+상수가 아닌 정칙함수는 영역의 열린집합을 열린집합으로 보낸다. 또 $f-b$가 $a$에서 차수 $m$의 영점을 가지면, $b$에 가까운 $w\ne b$에 대해 $f(z)=w$는 $a$ 근처에서 꼭 $m$개의 서로 다른 해를 가진다.
+:::
+
+::: {.proof}
+항등정리에 의해 $0<|z-a|\le\rho$에서 $f(z)\ne b$이고 $f'(z)\ne0$인 $\rho>0$이 있다. $|z-a|=\rho$에서 $|f-b|$의 최솟값을 $\delta>0$이라 하자. $|w-b|<\delta$이면 루셰 정리를 $f-b$와 $b-w$에 써서 $f-w$는 원판 안에서 $m$개의 영점을 가진다. $w\ne b$이면 그곳에서 $f'\ne0$이므로 모두 $1$차이고 서로 다르다. 특히 $m\ge1$이므로 $|w-b|<\delta$의 점은 모두 값으로 나온다. $\square$
+:::
+
+::: {#cor-inverse}
+## 정칙함수의 역함수
+$f'(a)\ne0$이면 $f$는 $a$ 근처에서 일대일이고 역함수도 정칙이다. $f$가 영역에서 일대일이면 $f'$은 $0$이 되지 않는다.
+:::
+
+::: {.proof}
+$f'(a)\ne0$이면 $m=1$이므로 근처에서 일대일이고, 열린사상 정리에 의해 역함수 $g$가 연속이다. $\frac{g(w)-g(w_0)}{w-w_0}=\frac{z-z_0}{f(z)-f(z_0)}\to\frac1{f'(z_0)}$이다. 둘째 문장은 $f'(a)=0$이면 $m\ge2$이기 때문이다. $\square$
+:::
+
+## 유리함수의 영점과 극
+
+평면에 무한대를 나타내는 점 $\infty$를 하나 더한 것을 **리만 구면**이라 합니다. $\infty$ 근처는 $u=\frac1z$로 봅니다. $\operatorname{ord}_\infty(f)$는 $f(\frac1u)$의 $u=0$에서의 차수입니다.
+
+::: {#prp-degree}
+## 영점과 극의 개수는 같다
+$0$이 아닌 유리함수 $f$에 대해 $\displaystyle\sum_{a\in\mathbb C\cup\{\infty\}}\operatorname{ord}_a(f)=0$이다.
+:::
+
+::: {.proof}
+$f=c\prod_j(z-a_j)^{m_j}$로 쓰면 평면에서 차수의 합은 $\sum m_j$다. $f(\frac1u)=c\prod_ju^{-m_j}(1-a_ju)^{m_j}$이므로 $\operatorname{ord}_\infty(f)=-\sum m_j$다. $\square$
+:::
+
+모든 점에서의 차수를 더하면 언제나 $0$입니다. [정수론 1장](../number-theory/01-number-fields.qmd)에서 본 곱 공식과 꼭 닮았습니다. 수에서는 소수들과 보통의 절댓값이, 함수에서는 평면의 점들과 $\infty$가 짝을 이룹니다.
+
+## 연습문제
+
+::: {.exercise}
+$\displaystyle\int_{|z|=1}z^2e^{1/z}dz$를 구하라.
+:::
+
+::: {.solution}
+$z^2\sum\frac1{n!z^n}$에서 $z^{-1}$의 계수는 $n=3$일 때 $\frac16$이므로 $\frac{\pi i}3$이다.
+:::
+
+::: {.exercise}
+$a>1$일 때 $\displaystyle\int_0^{2\pi}\frac{d\theta}{a+\cos\theta}=\frac{2\pi}{\sqrt{a^2-1}}$임을 보여라.
+:::
+
+::: {.solution}
+$z=e^{i\theta}$로 두면 $\cos\theta=\frac{z+z^{-1}}2$, $d\theta=\frac{dz}{iz}$이므로 적분은 $\frac2i\int_{|z|=1}\frac{dz}{z^2+2az+1}$이다. 원 안의 극은 $z_1=-a+\sqrt{a^2-1}$이고 유수는 $\frac1{2z_1+2a}=\frac1{2\sqrt{a^2-1}}$이다.
+:::
+
+::: {.exercise}
+$z^5+3z+1$은 $|z|<1$에서 근을 몇 개, $1<|z|<2$에서 몇 개 가지는가?
+:::
+
+::: {.solution}
+$|z|=1$에서 $|z^5+1|\le2<3=|3z|$이므로 안쪽에 $1$개다. 또 $|z^5+3z+1|\ge1$이므로 원 위에는 없다. $|z|=2$에서 $|3z+1|\le7<32$이므로 $|z|<2$에 $5$개다. 따라서 $4$개다.
+:::
+
+::: {.exercise}
+$P$가 서로 다른 근 $a_1,\dots,a_n$ $(n\ge2)$을 가지는 $n$차 다항식이면 $\sum_j\frac1{P'(a_j)}=0$임을 보여라.
+:::
+
+::: {.solution}
+$\frac1P$의 $a_j$에서의 유수가 $\frac1{P'(a_j)}$이다. 큰 원에서 적분의 크기는 $\frac{C}{R^n}\cdot2\pi R\to0$이므로 유수의 합이 $0$이다.
+:::

@@ -1,0 +1,281 @@
+---
+title: "[16장]{.chapter-no} 볼록집합의 분리"
+pagetitle: "16장 볼록집합의 분리"
+chapter: 16
+jupyter: python3
+---
+
+만나지 않는 두 볼록집합 사이에는 벽을 세울 수 있습니다. 평면에서는 눈에 보이는 사실이지만, 어떤 차원에서도 성립하고 쓰임이 아주 넓습니다. **“방법이 없다”는 말을 “방해하는 선형함수가 있다”는 말로 바꾸어 주기** 때문입니다. 이 장의 뒷부분에서는 무한차원으로 넓힌 한–바나흐 정리와, 완비성에서 나오는 또 하나의 큰 정리인 균등유계성 원리를 다룹니다.
+
+이 장에서 벡터공간은 따로 말하지 않으면 실수 위의 공간입니다.
+
+## 볼록집합과 초평면
+
+::: {#def-convexset}
+## 볼록집합
+벡터공간의 부분집합 $C$의 두 점 $x,y$를 잇는 선분 $\{(1-t)x+ty:0\le t\le1\}$이 언제나 $C$에 들어 있으면 $C$를 **볼록집합**이라 한다. $S$를 포함하는 가장 작은 볼록집합을 $S$의 **볼록껍질**이라 한다. 볼록껍질은 $\sum_ip_ix_i$ $(x_i\in S,\ p_i\ge0,\ \sum p_i=1)$ 꼴의 유한합 전체다.
+:::
+
+::: {#thm-sephilbert}
+## 점과 볼록집합의 분리
+$C$가 힐베르트 공간(예를 들어 $\mathbb R^n$)의 공집합이 아닌 닫힌 볼록집합이고 $x\notin C$이면, 벡터 $y\ne0$과 수 $s$가 있어 모든 $c\in C$에 대해
+$$\langle c,y\rangle\le s<\langle x,y\rangle.$$
+:::
+
+::: {.proof}
+$C$에서 $x$에 가장 가까운 점([정리 14.3](14-hilbert-spaces.qmd#nearest-thm))을 $p$라 하고 $y=x-p\ne0$이라 하자. $c\in C$이면 $0<t\le1$에 대해 $p+t(c-p)\in C$이므로
+$$\|y\|^2\le\|y-t(c-p)\|^2=\|y\|^2-2t\langle c-p,y\rangle+t^2\|c-p\|^2$$
+이다. $2t$로 나누고 $t\to0$으로 보내면 $\langle c-p,y\rangle\le0$이다. $s=\langle p,y\rangle$로 두면 $\langle x,y\rangle=s+\|y\|^2>s$다. $\square$
+:::
+
+$\{z:\langle z,y\rangle=s\}$라는 **초평면**이 벽입니다. $C$는 한쪽에, $x$는 반대쪽에 있습니다.
+
+```{python}
+#| label: fig-sep
+#| fig-cap: "왼쪽: 가장 가까운 점 $p$에서 $x-p$에 수직인 벽을 세우면 볼록집합과 $x$가 갈라진다. 오른쪽: 볼록하지 않으면 벽을 세울 수 없을 수 있다."
+#| fig-alt: "왼쪽은 볼록한 도형과 점 사이를 지나는 직선, 오른쪽은 초승달 모양의 도형 안쪽에 있는 점"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.1)); t = np.linspace(0, 2 * np.pi, 500)
+ax = axs[0]; c = np.array([1.45 * np.cos(t) + .12 * np.cos(2 * t), 1.0 * np.sin(t)]); ax.fill(*c, color=BLUE, alpha=.18); ax.plot(*c, color=BLUE, lw=2)
+x = np.array([2.7, 1.25]); k = np.argmin(((c.T - x)**2).sum(1)); p = c[:, k]; y = x - p; q = p + .45 * y; d = np.array([-y[1], y[0]]) / np.linalg.norm(y)
+ax.plot(*np.array([q - 2.1 * d, q + 1.5 * d]).T, color="black", lw=2); arrow(ax, p, x, RED); ax.plot(*p, "o", color=RED, ms=6); ax.plot(*x, "o", color="black", ms=6)
+ax.text(p[0] - .32, p[1] - .28, "$p$", fontsize=16, color=RED); ax.text(x[0] + .1, x[1], "$x$", fontsize=16); ax.text(-.5, -.15, "$C$", fontsize=17, color=BLUE); ax.set_aspect("equal"); ax.axis("off")
+ax = axs[1]; a = np.linspace(.75, 2 * np.pi - .75, 300); o = np.array([1.3 * np.cos(a), 1.3 * np.sin(a)]); i = np.array([.35 + .95 * np.cos(a[::-1]), .95 * np.sin(a[::-1])])
+s = np.hstack([o, i]); ax.fill(*s, color=GRAY, alpha=.25); ax.plot(*np.hstack([s, s[:, :1]]), color=GRAY, lw=2); ax.plot(.3, 0, "o", color="black", ms=6); ax.text(.4, -.08, "$x$", fontsize=16)
+ax.set_aspect("equal"); ax.axis("off"); plt.tight_layout(); plt.show()
+```
+
+::: {#cor-sepcompact}
+## 두 볼록집합의 분리
+$K$와 $F$가 힐베르트 공간의 만나지 않는 볼록집합이고 $K$는 콤팩트, $F$는 닫혀 있으면, $\sup_{k\in K}\langle k,y\rangle<\inf_{f\in F}\langle f,y\rangle$인 $y$가 있다.
+:::
+
+::: {.proof}
+$D=\{f-k:f\in F,\ k\in K\}$는 볼록하다. $f_n-k_n\to d$이면 $k_n$의 부분수열이 $k\in K$로 수렴하고 $f_n\to d+k\in F$이므로 $D$는 닫혀 있다. $0\notin D$이므로 [@thm-sephilbert]를 $x=0$에 쓰고 부호를 바꾸면, 모든 $d\in D$에서 $\langle d,y\rangle\ge\eta>0$인 $y$와 $\eta$가 있다. $\square$
+:::
+
+::: {#cor-halfspaces}
+## 닫힌 볼록집합은 반공간의 교집합이다
+힐베르트 공간의 닫힌 볼록집합은 그것을 포함하는 반공간 $\{z:\langle z,y\rangle\le s\}$ 모두의 교집합이다. 따라서 $h_C(y)=\sup_{c\in C}\langle c,y\rangle$를 모든 $y$에서 알면 $C$를 안다.
+:::
+
+::: {.proof}
+교집합이 $C$를 포함하는 것은 분명하고, $x\notin C$이면 [@thm-sephilbert]가 $x$를 빼내는 반공간을 준다. $\square$
+:::
+
+집합을 **안쪽의 점들**로 적는 대신 **바깥에서 누르는 벽들**로 적을 수 있습니다. 6장에서 볼록함수를 받침 직선들의 최댓값으로 본 것과 같습니다.
+
+## 대안의 정리
+
+분리 정리는 연립부등식에 대한 놀라운 결론을 줍니다. 해가 없다면, 해가 없는 **이유**를 식 하나로 보여 줄 수 있습니다.
+
+::: {#thm-farkas}
+## 파르카스 보조정리
+$A$가 $m\times n$ 행렬이고 $b\in\mathbb R^m$이면 다음 가운데 꼭 하나가 성립한다. ($\ge0$은 모든 성분이 $0$ 이상이라는 뜻이다.)
+
+(가) $Ax=b$이고 $x\ge0$인 $x$가 있다.
+
+(나) $A^{\mathsf T}y\ge0$이고 $b\cdot y<0$인 $y$가 있다.
+:::
+
+::: {.proof}
+함께 성립하지 않는다
+
+:   둘 다 있으면 $0\le(A^{\mathsf T}y)\cdot x=y\cdot Ax=y\cdot b<0$이다.
+
+원뿔은 닫혀 있다
+
+:   $C=\{Ax:x\ge0\}$은 $A$의 열 $a_1,\dots,a_n$을 음이 아닌 계수로 더한 것 전체이고 볼록하다. $C$의 원소는 **선형독립인** 열들만으로도 쓸 수 있다. 쓰인 열들 사이에 $\sum d_ia_i=0$이라는 관계가 있으면, 계수에서 $d$의 배수를 조금씩 빼서 어느 하나가 처음으로 $0$이 되게 할 수 있기 때문이다. 그러므로 $C$는 독립인 열들이 만드는 원뿔 유한개의 합집합이다. 독립인 열들에서는 계수가 벡터에 연속으로 정해지므로 각 원뿔은 닫혀 있고, $C$도 닫혀 있다.
+
+적어도 하나는 성립한다
+
+:   (가)가 거짓이면 $b\notin C$다. [@thm-sephilbert]에 의해 $\langle c,z\rangle\le s<\langle b,z\rangle$인 $z$가 있다. $0\in C$이므로 $s\ge0$이다. $c$를 양수배해도 $C$에 속하므로 모든 $c\in C$에서 $\langle c,z\rangle\le0$이어야 한다. $y=-z$로 두면 $a_i\cdot y\ge0$이고 $b\cdot y<0$이다. $\square$
+:::
+
+::: {#thm-minimax}
+## 최소최대 정리
+$A$를 $m\times n$ 실수 행렬, $\Delta_m$을 $p\ge0$, $\sum p_i=1$인 $p\in\mathbb R^m$ 전체라 하자. 그러면
+$$\max_{p\in\Delta_m}\min_{q\in\Delta_n}p\cdot Aq=\min_{q\in\Delta_n}\max_{p\in\Delta_m}p\cdot Aq.$$
+:::
+
+::: {.proof}
+$\le$는 분명하다. 어떤 $p_0,q_0$에서도 $\min_qp_0\cdot Aq\le p_0\cdot Aq_0\le\max_pp\cdot Aq_0$이기 때문이다.
+
+오른쪽을 $v$라 하고 $\varepsilon>0$이라 하자. $\max_pp\cdot Aq$는 벡터 $Aq$의 가장 큰 성분이므로, $K=\{Aq:q\in\Delta_n\}$의 어떤 점도 모든 성분이 $v-\varepsilon$ 이하일 수 없다. 즉 $K$는 닫힌 볼록집합 $F=\{z:\text{모든 }z_i\le v-\varepsilon\}$과 만나지 않는다. $K$는 콤팩트하므로 [@cor-sepcompact]에 의해 $\sup_{z\in F}p\cdot z<\min_{k\in K}p\cdot k$인 $p$가 있다. $F$의 점은 성분을 얼마든지 작게 할 수 있으므로 $p\ge0$이고, $p\ne0$이므로 $\sum p_i=1$로 맞출 수 있다. 그러면 왼쪽은 $v-\varepsilon$이고, 모든 $q$에서 $p\cdot Aq>v-\varepsilon$이다. $\varepsilon$은 임의다. $\square$
+:::
+
+게임으로 읽으면 이렇습니다. 상대의 전략을 **알고 나서** 고르든, 내 전략을 **먼저 밝히든**, 확률로 섞는 것을 허용하면 얻을 수 있는 값이 같습니다. 가위바위보에서 셋을 똑같은 확률로 섞는 것이 그런 전략입니다.
+
+## 한–바나흐 정리
+
+내적이 없는 공간에서는 가장 가까운 점을 쓸 수 없습니다. 대신 **작은 부분공간의 범함수를 조금씩 넓혀** 갑니다.
+
+::: {#thm-hahnbanach}
+## 한–바나흐 정리
+$V$가 실수 위의 벡터공간이고 $p:V\to\mathbb R$이 $p(x+y)\le p(x)+p(y)$, $p(tx)=tp(x)$ $(t\ge0)$를 만족한다고 하자. 부분공간 $W$의 선형함수 $\varphi$가 $W$에서 $\varphi\le p$이면, $\varphi$는 $V$ 전체에서 $\varphi\le p$인 선형함수로 넓어진다.
+:::
+
+::: {.proof}
+한 차원 넓히기
+
+:   $v\notin W$를 하나 잡고 $\varphi(v)=c$를 정하려 한다. 모든 $w\in W$와 $t>0$에 대해 $\varphi(w)\pm tc\le p(w\pm tv)$이면 된다. $t$로 나누면 필요한 조건은
+    $$\varphi(w')-p(w'-v)\le c\le p(w+v)-\varphi(w)\qquad(w,w'\in W)$$
+    이다. $\varphi(w)+\varphi(w')=\varphi(w+w')\le p(w+w')\le p(w+v)+p(w'-v)$이므로 왼쪽은 언제나 오른쪽 이하다. 왼쪽의 상한을 $c$로 잡으면 된다.
+
+끝까지 넓히기
+
+:   조건을 만족하는 확장들을 “더 넓은 것이 더 크다”는 순서로 늘어놓는다. 서로 비교되는 확장들을 모으면 합집합이 다시 확장이다. 이럴 때 더 커질 수 없는 확장이 있다는 것이 **초른의 보조정리**(선택공리와 같은 말이다)다. 그 정의역이 $V$가 아니면 한 차원 더 넓힐 수 있어 모순이다. $\square$
+:::
+
+::: {#cor-normext}
+## 노름을 지키는 확장
+(가) 노름공간 $V$의 부분공간에서 정의된 유계 선형범함수는 노름을 그대로 둔 채 $V$로 넓어진다.
+
+(나) $x\in V$, $x\ne0$이면 $\|\varphi\|=1$이고 $\varphi(x)=\|x\|$인 범함수 $\varphi$가 있다.
+:::
+
+::: {.proof}
+(가)는 $p(x)=\|\varphi\|\|x\|$로 두면 된다. $\varphi(x)\le p(x)$를 $-x$에도 쓰면 $|\varphi(x)|\le p(x)$다. (나)는 $x$가 생성하는 직선에서 $\varphi(tx)=t\|x\|$로 정하고 넓힌다. $\square$
+:::
+
+그러므로 어떤 노름공간에서도 $\|x\|=\max_{\|\varphi\|\le1}|\varphi(x)|$입니다. 벡터는 **모든 범함수로 재어 보면** 완전히 알 수 있습니다.
+
+::: {#thm-sepnorm}
+## 노름공간에서의 분리
+$A,B$가 노름공간 $V$의 만나지 않는 볼록집합이고 $A$가 열린집합이면, 유계 선형범함수 $\varphi$와 수 $s$가 있어 모든 $a\in A$, $b\in B$에서 $\varphi(a)<s\le\varphi(b)$다.
+:::
+
+::: {.proof}
+$a_0\in A$, $b_0\in B$를 잡고 $x_0=b_0-a_0$, $C=\{a-b+x_0:a\in A,\ b\in B\}$라 하자. $C$는 $0$을 포함하는 볼록한 열린집합이고, $A$와 $B$가 만나지 않으므로 $x_0\notin C$다. $p(x)=\inf\{t>0:x/t\in C\}$라 하자. $C$가 볼록하므로 $p(x+y)\le p(x)+p(y)$이고, $C$가 $0$ 둘레의 공을 포함하므로 $p(x)\le M\|x\|$인 $M$이 있다. $C$의 점에서는 $p<1$이고 $p(x_0)\ge1$이다.
+
+직선 위에서 $\varphi(tx_0)=t$로 정하면 $\varphi\le p$이므로 [@thm-hahnbanach]에 의해 넓어진다. $|\varphi(x)|\le M\|x\|$이므로 유계다. $\varphi(a)-\varphi(b)+1\le p(a-b+x_0)<1$이므로 $\varphi(a)<\varphi(b)$다. $s=\sup_A\varphi$로 둔다. $A$가 열려 있어 $\varphi$는 $A$에서 상한에 닿지 않는다. $\square$
+:::
+
+## 쌍대공간
+
+::: {#def-dualspace}
+## 쌍대공간
+노름공간 $V$의 유계 선형범함수 전체에 $\|\varphi\|=\sup_{\|x\|\le1}|\varphi(x)|$를 준 노름공간을 **쌍대공간** $V^*$라 한다. $V$가 완비가 아니어도 $V^*$는 완비다.
+:::
+
+리스 표현 정리는 힐베르트 공간이 자기 자신의 쌍대공간이라는 말이었습니다.
+
+::: {#thm-lpdual}
+## $\ell^p$의 쌍대공간
+$1\le p<\infty$, $\frac1p+\frac1q=1$이면 $\ell^p$의 모든 유계 선형범함수는 $\varphi(x)=\sum_ix_iy_i$ 꼴이고, $y\in\ell^q$는 하나로 정해지며 $\|\varphi\|=\|y\|_q$다.
+:::
+
+::: {.proof}
+$y\in\ell^q$이면 횔더 부등식에 의해 $|\varphi(x)|\le\|x\|_p\|y\|_q$다. 거꾸로 $\varphi$가 주어지면 $i$번째만 $1$인 수열 $e_i$에 대해 $y_i=\varphi(e_i)$라 하자. $1<p$이면 $x_i=|y_i|^{q-2}y_i$ $(i\le n)$, 나머지는 $0$으로 둔다($y_i=0$이면 $x_i=0$). $(q-1)p=q$이므로
+$$\sum_{i\le n}|y_i|^q=\varphi(x)\le\|\varphi\|\Bigl(\sum_{i\le n}|y_i|^q\Bigr)^{1/p}$$
+이고 $\bigl(\sum_{i\le n}|y_i|^q\bigr)^{1/q}\le\|\varphi\|$다. $n\to\infty$로 보내면 $\|y\|_q\le\|\varphi\|$다. $p=1$이면 $|y_i|\le\|\varphi\|$에서 바로 나온다. 유한개만 $0$이 아닌 수열이 $\ell^p$에서 조밀하고 양변이 연속이므로 모든 $x$에서 식이 성립한다. $\square$
+:::
+
+$L^p(\mathbb R)$에서도 $1\le p<\infty$이면 같은 결과가 성립합니다. 증명에는 측도를 함수로 나타내는 라돈–니코딤 정리가 필요해서 생략합니다. $p=\infty$에서는 성립하지 않습니다.
+
+## 약한 수렴
+
+무한차원에서는 유계인 수열에 수렴하는 부분수열이 없을 수 있습니다. 수렴의 뜻을 약하게 하면 되찾을 수 있습니다.
+
+::: {#def-weak}
+## 약한 수렴
+힐베르트 공간 $H$에서 모든 $y\in H$에 대해 $\langle x_n,y\rangle\to\langle x,y\rangle$이면 $x_n$이 $x$로 **약하게 수렴한다**고 하고 $x_n\rightharpoonup x$로 쓴다.
+:::
+
+정규직교집합 $e_1,e_2,\dots$는 서로 $\sqrt2$씩 떨어져 있지만 베셀 부등식에 의해 $e_n\rightharpoonup0$입니다.
+
+::: {#thm-weakcompact}
+## 약한 콤팩트성
+(가) 힐베르트 공간의 유계인 수열에는 약하게 수렴하는 부분수열이 있다.
+
+(나) $x_n\rightharpoonup x$이고 모든 $x_n$이 닫힌 볼록집합 $C$에 속하면 $x\in C$다. 특히 $\|x\|\le\liminf\|x_n\|$이다.
+:::
+
+::: {.proof}
+(가)
+
+:   $\|x_n\|\le M$이라 하자. $x_n$들이 생성하는 부분공간의 폐포에서만 생각해도 된다. 그곳의 정규직교기저를 $e_1,e_2,\dots$라 하자. $\langle x_n,e_i\rangle$는 각 $i$에서 유계이므로, 아르젤라–아스콜리 정리에서처럼 대각선을 골라 모든 $i$에서 $\langle x_{n_k},e_i\rangle\to c_i$이게 할 수 있다. $\sum_{i\le m}|c_i|^2\le M^2$이므로 $x=\sum c_ie_i$가 있다. $y$가 $e_i$들의 유한합이면 $\langle x_{n_k},y\rangle\to\langle x,y\rangle$이고, 그런 $y$가 조밀하고 $\|x_{n_k}\|\le M$이므로 모든 $y$에서 성립한다.
+
+(나)
+
+:   $x\notin C$이면 [@thm-sephilbert]에 의해 $\langle c,y\rangle\le s<\langle x,y\rangle$인 $y$가 있다. $c=x_n$을 넣고 극한을 취하면 모순이다. 둘째 문장은 $C=\{\|z\|\le r\}$에 쓰면 된다. $\square$
+:::
+
+::: {#cor-minimizer}
+## 최솟값의 존재
+$f:H\to\mathbb R$이 볼록하고 연속이며 $\|x\|\to\infty$일 때 $f(x)\to\infty$이면 $f$는 최솟값을 가진다.
+:::
+
+::: {.proof}
+$f(x_n)\to m=\inf f$인 $x_n$은 유계이므로 부분수열이 $x$로 약하게 수렴한다. $t>m$이면 $\{f\le t\}$는 닫힌 볼록집합이고 큰 $n$의 $x_n$을 포함하므로 $f(x)\le t$다. $t\to m$으로 보낸다. $\square$
+:::
+
+볼록성이 콤팩트성을 대신합니다. 변분법에서 해의 존재를 보이는 표준적인 방법입니다.
+
+## 균등유계성 원리
+
+::: {#thm-baire}
+## 베르 범주 정리
+공집합이 아닌 완비 거리공간에서, 조밀한 열린집합을 셀 수 있는 개수만큼 교집합해도 조밀하다. 따라서 완비 거리공간은 안에 공을 하나도 포함하지 않는 닫힌집합들의 셀 수 있는 합집합이 될 수 없다.
+:::
+
+::: {.proof}
+$U_1,U_2,\dots$가 조밀한 열린집합이고 $B$가 열린 공이라 하자. $U_1\cap B$는 비어 있지 않은 열린집합이므로 반지름이 $1$보다 작은 닫힌 공 $B_1$을 포함한다. $U_2$와 $B_1$의 안쪽도 만나므로 그 안에 반지름이 $\frac12$보다 작은 닫힌 공 $B_2$가 있다. 되풀이하면 중심들이 코시수열이고, 극한은 모든 $B_n$에, 따라서 $B\cap\bigcap U_n$에 속한다. 둘째 문장은 여집합을 취한 것이다. $\square$
+:::
+
+::: {#thm-ubp}
+## 균등유계성 원리
+$V$가 바나흐 공간, $W$가 노름공간이고 $T_i:V\to W$가 유계 선형작용소들이라 하자. 각 $x$에서 $\sup_i\|T_ix\|<\infty$이면 $\sup_i\|T_i\|<\infty$다.
+:::
+
+::: {.proof}
+$F_n=\{x:\text{모든 }i\text{에서 }\|T_ix\|\le n\}$은 닫혀 있고 합집합이 $V$다. [@thm-baire]에 의해 어떤 $F_n$이 닫힌 공 $\{\|x-a\|\le r\}$ $(r>0)$을 포함한다. $\|x\|\le1$이면 $\|T_ix\|=\frac1r\|T_i(a+rx)-T_ia\|\le\frac{2n}r$이다. $\square$
+:::
+
+점마다 유계이면 한꺼번에 유계입니다. 거꾸로 $\|T_i\|$가 유계가 아니면, **어딘가에 나쁜 점이 있습니다.** 직접 만들지 않아도 존재를 압니다.
+
+::: {#cor-fourierdiv}
+## 푸리에 급수가 발산하는 연속함수
+$2\pi$마다 되풀이되는 연속함수 가운데 $x=0$에서 푸리에 급수가 발산하는 것이 있다.
+:::
+
+::: {.proof}
+최댓값 노름을 준 연속함수의 공간은 바나흐 공간이다. $\varphi_N(f)=S_Nf(0)=\frac1{2\pi}\int f(y)D_N(y)\,dy$라 하자($D_N(-y)=D_N(y)$를 썼다). $D_N$의 부호를 값으로 하는 함수를 크기 $1$ 이하인 연속함수로 근사하면 $\|\varphi_N\|=\frac1{2\pi}\int|D_N|$이다. $|\sin\frac y2|\le\frac{|y|}2$이므로
+$$\int_{-\pi}^\pi|D_N|\ge4\int_0^\pi\frac{|\sin((N+\frac12)y)|}ydy=4\int_0^{(N+\frac12)\pi}\frac{|\sin u|}udu\ge\frac8\pi\sum_{k=1}^N\frac1k$$
+이다. 조화급수는 발산하므로 $\|\varphi_N\|$은 유계가 아니다. 균등유계성 원리에 의해 $\varphi_N(f)=S_Nf(0)$이 유계가 아닌 $f$가 있다. $\square$
+:::
+
+## 연습문제
+
+::: {.exercise}
+$\mathbb R^2$에서 만나지 않는 두 닫힌 볼록집합이지만 [@cor-sepcompact]처럼 간격을 두고 가를 수 없는 예를 들어라.
+:::
+
+::: {.solution}
+$\{(x,y):x>0,\ xy\ge1\}$과 $\{y\le0\}$이다. $y=0$이 사이에 있지만 두 집합이 얼마든지 가까워진다. 둘 다 콤팩트하지 않다.
+:::
+
+::: {.exercise}
+(카라테오도리) $\mathbb R^n$에서 $S$의 볼록껍질의 점은 $S$의 점 $n+1$개 이하를 섞어 얻을 수 있음을 보여라.
+:::
+
+::: {.solution}
+$x=\sum p_ix_i$에서 $p_i>0$인 점이 $n+2$개 이상이면 $x_i-x_1$들이 종속이므로 $\sum d_ix_i=0$, $\sum d_i=0$인 $d\ne0$이 있다. $p-td$에서 $t>0$을 키워 어느 성분이 처음 $0$이 되게 하면 점을 하나 줄일 수 있다. 되풀이한다.
+:::
+
+::: {.exercise}
+$x_n\rightharpoonup x$이고 $\|x_n\|\to\|x\|$이면 $\|x_n-x\|\to0$임을 보여라.
+:::
+
+::: {.solution}
+$\|x_n-x\|^2=\|x_n\|^2-2\operatorname{Re}\langle x_n,x\rangle+\|x\|^2\to\|x\|^2-2\|x\|^2+\|x\|^2=0$이다.
+:::
+
+::: {.exercise}
+노름공간 $V$의 부분공간 $W$가 조밀할 필요충분조건은, $W$에서 $0$이 되는 유계 선형범함수가 $0$뿐인 것임을 보여라.
+:::
+
+::: {.solution}
+조밀하면 연속성에서 분명하다. 조밀하지 않으면 $x\notin\overline W$와 $W$에서 거리 $r>0$ 이상 떨어진 공 $A=\{\|z-x\|<r\}$을 잡고 $A$와 $W$를 [@thm-sepnorm]으로 가른다. $\varphi$가 부분공간 $W$에서 아래로 유계이므로 $W$에서 $0$이고, $A$에서는 $\varphi<s\le0$이므로 $\varphi\ne0$이다.
+:::

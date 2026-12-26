@@ -1,0 +1,342 @@
+---
+title: "[18장]{.chapter-no} 코시의 정리"
+pagetitle: "18장 코시의 정리"
+chapter: 18
+jupyter: python3
+---
+
+정칙함수를 닫힌 곡선을 따라 적분하면 $0$입니다. 이 한 문장에서 복소해석의 거의 모든 것이 나옵니다. 원 위의 값만 알면 안쪽의 값을 모두 알게 되고, 한 번 미분가능하면 몇 번이든 미분가능하며, 대수학의 기본정리가 몇 줄로 증명됩니다.
+
+## 선적분
+
+::: {#def-contour}
+## 곡선과 선적분
+유한개의 점을 빼고 연속적으로 미분가능하며(끊어진 점에서는 양쪽 미분계수가 있다) 연속인 $\gamma:[a,b]\to\mathbb C$를 **곡선**이라 한다. $\gamma(a)=\gamma(b)$이면 **닫힌곡선**이라 한다. 곡선 위에서 연속인 $f$에 대해
+$$\int_\gamma f(z)\,dz=\int_a^bf(\gamma(t))\gamma'(t)\,dt$$
+로 정한다.
+:::
+
+같은 길을 다른 빠르기로 가도 값은 같고(치환적분), 거꾸로 가면 부호가 바뀝니다. 곡선의 길이를 $L=\int|\gamma'|$, 곡선 위에서 $|f|\le M$이라 하면
+$$\Bigl|\int_\gamma f\,dz\Bigr|\le ML$$
+입니다. 앞으로 계속 쓰는 부등식입니다. 원 $|z-a|=r$은 따로 말하지 않으면 시계 반대 방향으로 한 바퀴 돈 것입니다.
+
+::: {#exm-circle}
+## 가장 중요한 예
+정수 $n$에 대해 $z=a+re^{it}$를 넣으면
+$$\int_{|z-a|=r}(z-a)^ndz=\int_0^{2\pi}r^ne^{int}\,ire^{it}dt=\begin{cases}2\pi i&(n=-1)\\0&(n\ne-1).\end{cases}$$
+반지름과 상관없다.
+:::
+
+::: {#prp-primitive}
+## 원시함수와 선적분
+$f$가 영역 $U$에서 연속이라 하자. $F'=f$인 정칙함수 $F$(**원시함수**)가 $U$에 있을 필요충분조건은 $U$ 안의 모든 닫힌곡선에서 $\int_\gamma f\,dz=0$인 것이다. 이때 $\int_\gamma f\,dz=F(\gamma(b))-F(\gamma(a))$다.
+:::
+
+::: {.proof}
+원시함수가 있을 때
+
+:   $\frac d{dt}F(\gamma(t))=f(\gamma(t))\gamma'(t)$이므로 미적분학의 기본정리에서 나온다.
+
+모든 적분이 $0$일 때
+
+:   $z_0\in U$를 고정하고 $F(z)$를 $z_0$에서 $z$로 가는 곡선을 따른 적분으로 정한다. 두 곡선의 차이는 닫힌곡선이므로 값은 곡선에 상관없다. $h$가 작으면 $z$에서 $z+h$로 가는 선분이 $U$에 있고
+    $$\begin{aligned}\Bigl|\frac{F(z+h)-F(z)}h-f(z)\Bigr|&=\Bigl|\frac1h\int_z^{z+h}(f(w)-f(z))\,dw\Bigr|\\&\le\max_{w\in[z,z+h]}|f(w)-f(z)|\end{aligned}$$
+    이다. $f$가 연속이므로 $h\to0$이면 오른쪽은 $0$으로 간다. $\square$
+:::
+
+$\frac1z$은 $\mathbb C\setminus\{0\}$에서 정칙이지만 원에서의 적분이 $2\pi i$이므로 원시함수가 없습니다. 17장에서 로그의 가지가 없었던 이유입니다.
+
+## 삼각형에서 시작하기
+
+::: {#thm-goursat}
+## 구르사 정리
+$f$가 $U$에서 연속이고, 한 점 $p$를 뺀 곳에서(또는 모든 곳에서) 정칙이라 하자. 안쪽까지 $U$에 들어 있는 삼각형 $T$에 대해 $\int_{\partial T}f\,dz=0$이다.
+:::
+
+::: {.proof}
+$p$가 $T$에 없을 때
+
+:   $I=\bigl|\int_{\partial T}f\bigr|$라 하자. 변의 가운데 점을 이어 네 삼각형으로 나누면 안쪽 변의 적분은 서로 지워지므로, 어느 하나 $T_1$에서 $\bigl|\int_{\partial T_1}f\bigr|\ge\frac I4$다. 되풀이하면 $T\supset T_1\supset T_2\supset\cdots$이고 $\bigl|\int_{\partial T_n}f\bigr|\ge\frac I{4^n}$이다. $T$의 둘레를 $L$이라 하면 $T_n$의 둘레는 $\frac L{2^n}$이다.
+
+    모든 $T_n$에 속하는 점 $z_0$이 하나 있다. $f$가 $z_0$에서 복소미분가능하므로, $\varepsilon>0$에 대해 큰 $n$에서
+    $$f(z)=f(z_0)+f'(z_0)(z-z_0)+r(z),\qquad|r(z)|\le\varepsilon|z-z_0|\quad(z\in T_n)$$
+    이다. 앞의 일차식에는 원시함수가 있어 적분이 $0$이므로 $\frac I{4^n}\le\int_{\partial T_n}|r||dz|\le\varepsilon\frac L{2^n}\cdot\frac L{2^n}$이다. $I\le\varepsilon L^2$이고 $\varepsilon$은 임의이므로 $I=0$이다.
+
+$p$가 꼭짓점일 때
+
+:   $p$ 근처의 작은 삼각형을 잘라 내면 나머지는 $p$를 포함하지 않는 두 삼각형이다. 작은 삼각형에서 $f$는 유계이고 둘레가 $0$으로 가므로 적분도 $0$으로 간다.
+
+그 밖의 경우
+
+:   $p$가 변이나 안쪽에 있으면 $p$와 꼭짓점들을 이어 $p$를 꼭짓점으로 가지는 삼각형들로 나눈다. $\square$
+:::
+
+도함수가 **연속이라는 가정을 하지 않았다**는 점이 이 정리의 힘입니다. 그 사실은 뒤에서 결론으로 얻습니다.
+
+```{python}
+#| label: fig-goursat
+#| fig-cap: "왼쪽: 삼각형을 나누면 안쪽 변은 서로 반대 방향으로 두 번 지나므로 지워진다. 가운데: 적분이 가장 큰 조각을 계속 고르면 한 점으로 줄어든다. 오른쪽: 곡선을 구멍에 걸리지 않게 움직이면 적분이 변하지 않는다."
+#| fig-alt: "왼쪽은 네 조각으로 나눈 삼각형, 가운데는 안으로 줄어드는 삼각형들, 오른쪽은 구멍 둘레의 두 닫힌곡선"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+fig, axs = plt.subplots(1, 3, figsize=(8.8, 2.9)); P = np.array([[0, 0], [3, 0], [1.1, 2.4]])
+def tri(ax, Q, **k): ax.plot(*np.vstack([Q, Q[:1]]).T, **k)
+def split(Q): m = (Q + np.roll(Q, -1, 0)) / 2; return [np.array([Q[0], m[0], m[2]]), np.array([m[0], Q[1], m[1]]), np.array([m[2], m[1], Q[2]]), np.array([m[1], m[2], m[0]])]
+ax = axs[0]; tri(ax, P, color="black", lw=2)
+for Q in split(P):
+    c = Q.mean(0); q = c + .8 * (Q - c); tri(ax, q, color=BLUE, lw=1.6)
+    for i in range(3):
+        a, b = q[i], q[(i + 1) % 3]; ax.annotate("", a + .62 * (b - a), a + .45 * (b - a), arrowprops=dict(arrowstyle="->", color=BLUE, lw=1.6))
+ax = axs[1]; Q = P
+for k, i in enumerate([1, 3, 0, 1, 3, 0]):
+    tri(ax, Q, color=RED if k else "black", lw=2 - .2 * k); Q = split(Q)[i]
+ax.plot(*Q.mean(0), "o", color=RED, ms=4); ax.annotate("$z_0$", Q.mean(0), Q.mean(0) + [.62, .95], fontsize=15, color=RED, ha="center", arrowprops=dict(arrowstyle="-", color=RED, lw=1, shrinkB=2))
+ax = axs[2]; t = np.linspace(0, 2 * np.pi, 300)
+for s in np.linspace(0, 1, 5):
+    r = (1 - s) * (1.35 + .22 * np.cos(3 * t)) + s * .55; ax.plot(r * np.cos(t) * 1.15, r * np.sin(t), color=BLUE if s in (0, 1) else GRAY, lw=2 if s in (0, 1) else 1)
+ax.add_patch(plt.Circle((0, 0), .22, color="black", alpha=.8))
+for ax in axs: ax.set_aspect("equal"); ax.axis("off")
+plt.tight_layout(); plt.show()
+```
+
+::: {#thm-cauchyconvex}
+## 볼록한 영역에서의 코시 정리
+$U$가 볼록하고 $f$가 $U$에서 연속이며 한 점을 뺀 곳에서 정칙이면, $f$는 $U$에서 원시함수를 가진다. 따라서 $U$ 안의 모든 닫힌곡선에서 $\int_\gamma f\,dz=0$이다.
+:::
+
+::: {.proof}
+$z_0\in U$를 고정하고 $F(z)=\int_{[z_0,z]}f$를 선분을 따른 적분으로 정한다. 구르사 정리에 의해 $F(z+h)-F(z)=\int_{[z,z+h]}f$이므로 [@prp-primitive]의 증명과 같이 $F'=f$다. $\square$
+:::
+
+## 코시 적분공식
+
+::: {#thm-cauchyformula}
+## 코시 적분공식
+$f$가 $U$에서 정칙이고 닫힌 원판 $|w-a|\le r$이 $U$에 들어 있으면, 원판 안쪽의 모든 $z$에서
+$$f(z)=\frac1{2\pi i}\int_{|w-a|=r}\frac{f(w)}{w-z}\,dw.$$
+:::
+
+::: {.proof}
+$z$를 고정하고 $w\ne z$이면 $g(w)=\frac{f(w)-f(z)}{w-z}$, $g(z)=f'(z)$라 하자. $g$는 연속이고 $z$를 뺀 곳에서 정칙이다. $r$보다 조금 큰 원판도 $U$에 들어 있고 볼록하므로 [@thm-cauchyconvex]에 의해 $\int_{|w-a|=r}g=0$이다. 즉
+$$\int_{|w-a|=r}\frac{f(w)}{w-z}dw=f(z)\int_{|w-a|=r}\frac{dw}{w-z}$$
+이다. $|z-a|<|w-a|=r$이므로 $\frac1{w-z}=\frac1{(w-a)-(z-a)}=\sum_{n\ge0}\frac{(z-a)^n}{(w-a)^{n+1}}$이고 $w$에 대해 균등수렴한다. 항마다 적분하면 [@exm-circle]에 의해 $n=0$인 항만 남아 $2\pi i$다. $\square$
+:::
+
+**원 위의 값이 안쪽의 값을 모두 정합니다.** 점 $z$를 움직여 보세요. $z$가 원 밖으로 나가면 적분이 갑자기 $0$이 됩니다. 원과 그 안쪽에서 $\frac{f(w)}{w-z}$에 문제가 되는 점이 없어지기 때문입니다.
+
+```{=html}
+<div class="lab" id="cilab">
+  <svg viewBox="0 0 520 220" role="img" aria-label="단위원과 움직이는 점 z"><g id="ci-g"></g></svg>
+  <div class="row-ctl"><label for="ci-x">z</label><input id="ci-x" type="range" min="-190" max="190" step="4" value="42"><output id="ci-o" style="min-width:3.4em;font-weight:700"></output></div>
+  <div class="read" id="ci-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),X=x=>260+100*x;
+  function draw(){
+    const x=+$('ci-x').value/100,N=4000;let re=0,im=0;
+    for(let k=0;k<N;k++){const t=2*Math.PI*(k+.5)/N,c=Math.cos(t),s=Math.sin(t),E=Math.exp(c),a=E*Math.cos(s),b=E*Math.sin(s);
+      const p=a*c-b*s,q=a*s+b*c,u=c-x,v=s,d=u*u+v*v;re+=(p*u+q*v)/d/N;im+=(q*u-p*v)/d/N}
+    const I=Math.abs(x)<1,f=v=>(Math.abs(v)<5e-4?0:v).toFixed(3);
+    $('ci-g').innerHTML=`<line x1="20" x2="500" y1="110" y2="110" stroke="#b9bcbe"/><line x1="260" x2="260" y1="4" y2="216" stroke="#b9bcbe"/><circle cx="260" cy="110" r="100" fill="${I?'#2f6f8f22':'none'}" stroke="#2f6f8f" stroke-width="2.4"/><path d="M336 32l-9 -5l1 10z" fill="#2f6f8f"/><circle cx="${X(x)}" cy="110" r="6.5" fill="#c2513b"/><text x="${X(x)}" y="94" text-anchor="middle" font-size="17" fill="#c2513b">z</text>`;
+    $('ci-o').value=x.toFixed(2);$('ci-t').textContent=`f(w) = e^w일 때 f(z) = ${Math.exp(x).toFixed(3)}이고, 원을 따라 f(w)/(w − z)를 적분해 2πi로 나누면 ${f(re)}입니다. z는 원 ${I?'안':'밖'}에 있습니다.`;
+  }
+  $('ci-x').addEventListener('input',draw);draw();
+})();
+</script>
+```
+
+## 정칙함수는 멱급수다
+
+::: {#thm-taylor}
+## 테일러 전개
+$f$가 $|z-a|<R$에서 정칙이면 그곳에서
+$$f(z)=\sum_{n\ge0}c_n(z-a)^n,\qquad c_n=\frac{f^{(n)}(a)}{n!}=\frac1{2\pi i}\int_{|w-a|=r}\frac{f(w)}{(w-a)^{n+1}}dw$$
+이다($0<r<R$이면 어떤 $r$이어도 된다).
+특히 정칙함수는 몇 번이든 복소미분가능하다.
+:::
+
+::: {.proof}
+$|z-a|<r<R$이라 하자. 코시 적분공식에 $\frac1{w-z}=\sum\frac{(z-a)^n}{(w-a)^{n+1}}$을 넣고 항마다 적분하면 전개식이 나온다. 적분은 [@thm-cauchyformula]의 증명과 같은 이유로 항마다 할 수 있다. 계수가 $\frac{f^{(n)}(a)}{n!}$이라는 것은 [정리 17.3](17-holomorphic.qmd#powerhol-thm)이고, 따라서 $r$과 상관없다. $\square$
+:::
+
+실수에서는 무한 번 미분가능해도 멱급수가 아닐 수 있었습니다. $\frac1{1+x^2}$의 멱급수가 $|x|<1$에서만 수렴하는 까닭도 이제 보입니다. 실수에서는 아무 문제가 없지만 $\pm i$에서 정칙이 아니고, 원점에서 거기까지의 거리가 $1$입니다.
+
+::: {#cor-estimate}
+## 코시의 평가
+$|z-a|=r$에서 $|f|\le M$이면 $|f^{(n)}(a)|\le\dfrac{n!\,M}{r^n}$이다.
+:::
+
+::: {.proof}
+계수의 적분식에 $ML$ 부등식을 쓰면 $|c_n|\le\frac1{2\pi}\cdot\frac M{r^{n+1}}\cdot2\pi r$이다. $\square$
+:::
+
+::: {#thm-liouville}
+## 리우빌 정리
+유계인 정함수는 상수다. 더 일반적으로 정함수 $f$가 $|f(z)|\le C(1+|z|)^d$를 만족하면 $f$는 차수가 $d$ 이하인 다항식이다.
+:::
+
+::: {.proof}
+$n>d$이면 $|c_n|\le\frac{C(1+r)^d}{r^n}$이고 $r\to\infty$이면 $0$으로 간다. $\square$
+:::
+
+::: {#thm-fta}
+## 대수학의 기본정리
+상수가 아닌 복소계수 다항식은 $\mathbb C$에서 근을 가진다.
+:::
+
+::: {.proof}
+$P$에 근이 없으면 $\frac1P$은 정함수다. $|z|\to\infty$이면 $|P(z)|\to\infty$이므로 $\frac1P$은 유계이고, 리우빌 정리에 의해 상수다. 모순이다. $\square$
+:::
+
+근으로 나누기를 되풀이하면 $n$차 다항식은 일차식 $n$개의 곱이 됩니다. 선형대수학에서 고윳값이 있다고 할 때 써 온 정리입니다.
+
+::: {#thm-morera}
+## 모레라 정리와 극한
+(가) $U$에서 연속인 $f$가 안쪽까지 $U$에 들어 있는 모든 삼각형에서 $\int_{\partial T}f=0$이면 $f$는 정칙이다. 특히 연속이고 한 점을 뺀 곳에서 정칙이면 그 점에서도 정칙이다.
+
+(나) 정칙함수들 $f_n$이 $U$의 모든 콤팩트 부분집합에서 $f$로 균등수렴하면 $f$는 정칙이고, $f_n'$도 콤팩트 부분집합에서 $f'$으로 균등수렴한다.
+:::
+
+::: {.proof}
+(가)
+
+:   $U$ 안의 원판에서 [@thm-cauchyconvex]의 증명처럼 원시함수 $F$를 만든다. $F$는 정칙이므로 몇 번이든 미분가능하고 $f=F'$도 정칙이다.
+
+(나)
+
+:   균등수렴하므로 $f$는 연속이고 $\int_{\partial T}f=\lim\int_{\partial T}f_n=0$이다. 콤팩트집합 $K$에서 거리 $r$ 이하인 점들의 닫힌집합이 $U$의 콤팩트집합 $K'$이 되도록 $r>0$을 잡으면, [@cor-estimate]에 의해 $\max_K|f_n'-f'|\le\frac1r\max_{K'}|f_n-f|\to0$이다. $\square$
+:::
+
+실수에서는 다항식의 균등극한이 아무 데서도 미분되지 않을 수도 있었습니다. 복소수에서는 그런 일이 없습니다.
+
+## 항등정리
+
+::: {#thm-identity}
+## 항등정리
+$f$가 영역 $U$에서 정칙이고 항상 $0$은 아니라고 하자. $f(a)=0$이면 $f(z)=(z-a)^mg(z)$, $g(a)\ne0$인 자연수 $m$과 정칙함수 $g$가 있고, $a$ 근처에는 다른 영점이 없다. $m$을 영점의 **차수**라 한다.
+
+따라서 영역에서 정칙인 두 함수가, 그 영역 안에 극한점을 가지는 집합에서 같으면 모든 곳에서 같다.
+:::
+
+::: {.proof}
+$a$ 둘레의 멱급수에서 $0$이 아닌 계수가 있으면 처음 것을 $c_m$이라 하고 $g(z)=\sum_{n\ge m}c_n(z-a)^{n-m}$으로 둔다. $g$가 연속이고 $g(a)=c_m\ne0$이므로 $a$ 근처에서 $0$이 아니다. $a$를 뺀 곳에서 $g=\frac f{(z-a)^m}$으로 정하면 $U$ 전체로 넓어진다.
+
+모든 계수가 $0$인 점들의 집합을 $E$라 하자. $E$의 점 근처에서 $f=0$이므로 $E$는 열려 있고, $E=\bigcap_n\{f^{(n)}=0\}$이므로 닫혀 있다. $U$가 연결되어 있고 $E\ne U$이므로 $E=\emptyset$이다. 따라서 앞의 경우만 일어난다. 둘째 문장은 두 함수의 차이에 쓰면 된다. 극한점은 외딴 영점이 될 수 없다. $\square$
+:::
+
+아주 짧은 곡선 위의 값만 알아도 함수 전체가 정해집니다. $\sin^2x+\cos^2x=1$이 실수에서 성립하므로 모든 복소수에서도 성립합니다. 증명이 이 한 줄이면 됩니다.
+
+## 최대절댓값 원리
+
+::: {#thm-meanvalue}
+## 평균값 성질
+$f$가 $|z-a|\le r$을 포함하는 열린집합에서 정칙이면 $\displaystyle f(a)=\frac1{2\pi}\int_0^{2\pi}f(a+re^{i\theta})\,d\theta$다.
+:::
+
+::: {.proof}
+코시 적분공식에 $z=a$, $w=a+re^{i\theta}$를 넣는다. $\square$
+:::
+
+::: {#thm-maxmod}
+## 최대절댓값 원리
+$f$가 영역 $U$에서 정칙이고 $|f|$가 $U$의 한 점에서 최댓값을 가지면 $f$는 상수다. 따라서 $U$가 유계이고 $f$가 $\overline U$에서 연속이면 $|f|$의 최댓값은 경계에서 나온다.
+:::
+
+::: {.proof}
+$|f(a)|=M$이 최댓값이라 하자. 작은 $r$에서 $M\le\frac1{2\pi}\int|f(a+re^{i\theta})|d\theta\le M$이므로, 연속함수 $M-|f|\ge0$의 적분이 $0$이고 원 위에서 $|f|=M$이다. 작은 $r$ 모두에서 그러므로 $a$ 근처에서 $|f|$가 상수이고, [따름정리 17.2.1](17-holomorphic.qmd#constant-cor)에 의해 $f$가 상수다. 항등정리에 의해 $U$ 전체에서 상수다. 둘째 문장은 콤팩트집합 $\overline U$에서 최댓값이 있다는 것에서 나온다. $\square$
+:::
+
+::: {#thm-schwarz}
+## 슈바르츠 보조정리
+$f$가 $|z|<1$에서 정칙이고 $|f|\le1$, $f(0)=0$이면 $|f(z)|\le|z|$이고 $|f'(0)|\le1$이다. $f$가 $0$에서 차수 $m$ 이상의 영점을 가지면 $|f(z)|\le|z|^m$이다.
+:::
+
+::: {.proof}
+$f(z)=z^mg(z)$로 쓴다. $|z|\le r<1$에서 최대절댓값 원리에 의해 $|g(z)|\le\max_{|w|=r}\frac{|f(w)|}{r^m}\le\frac1{r^m}$이고, $r\to1$로 보내면 $|g|\le1$이다. $m=1$이면 $f'(0)=g(0)$이다. $\square$
+:::
+
+마지막 문장은 자주 쓰이는 원리를 담고 있습니다. **영점이 많은 함수는 그 근처에서 아주 작을 수밖에 없습니다.** 20장의 옌센 공식이 이것을 정확한 등식으로 바꿉니다.
+
+## 곡선을 움직이기
+
+볼록하지 않은 영역에서는 어떤 곡선에서 적분이 $0$일까요? 답은 “영역 안에서 한 점으로 줄일 수 있는 곡선”입니다.
+
+::: {#def-homotopy}
+## 호모토피와 단순연결
+$U$ 안의 두 닫힌곡선 $\gamma_0,\gamma_1:[0,1]\to U$에 대해 연속함수 $H:[0,1]\times[0,1]\to U$가 있어 $H(0,t)=\gamma_0(t)$, $H(1,t)=\gamma_1(t)$, $H(s,0)=H(s,1)$이면 두 곡선이 $U$에서 **호모토픽**하다고 한다. 영역 $U$의 모든 닫힌곡선이 한 점(움직이지 않는 곡선)과 호모토픽하면 $U$를 **단순연결**이라 한다.
+:::
+
+구멍이 없는 영역이라는 뜻입니다. 볼록한 영역은 $H(s,t)=(1-s)\gamma(t)+sz_0$로 줄일 수 있으므로 단순연결입니다. $\mathbb C$에서 $0$과 음의 실수를 뺀 것도 단순연결이고, $\mathbb C\setminus\{0\}$은 아닙니다.
+
+::: {#thm-cauchyhom}
+## 코시 정리의 호모토피 꼴
+$f$가 $U$에서 정칙이고 $\gamma_0$과 $\gamma_1$이 $U$에서 호모토픽하면 $\int_{\gamma_0}f\,dz=\int_{\gamma_1}f\,dz$다.
+:::
+
+::: {.proof}
+잘게 나누기
+
+:   $H$의 상은 콤팩트하므로 $U$의 여집합에서 거리 $\varepsilon>0$만큼 떨어져 있고, $H$는 균등연속이다. $[0,1]^2$을 $n^2$개의 작은 정사각형으로 잘게 나누면, 각 정사각형의 상이 그 꼭짓점의 상 하나를 중심으로 하고 반지름이 $\varepsilon$인 원판에 들어간다. 이 원판은 $U$에 들어 있다.
+
+다각형으로 바꾸기
+
+:   점 $z_{jk}=H(\frac jn,\frac kn)$을 $k$의 순서대로 선분으로 이은 닫힌 다각형을 $P_j$라 하자. $P_j$와 $P_{j+1}$의 적분의 차이는 사각형 $z_{jk}z_{j,k+1}z_{j+1,k+1}z_{j+1,k}$들의 둘레를 따른 적분의 합이다. 옆으로 맞닿은 변은 지워지고, 처음과 끝의 변은 $H(s,0)=H(s,1)$이므로 지워진다. 각 사각형은 원판 하나에 들어 있으므로 적분이 $0$이다. 그러므로 모든 $P_j$에서 적분이 같다.
+
+처음과 끝
+
+:   $\gamma_0$과 $P_0$은 조각마다 같은 원판 안에서 끝점이 같으므로 적분이 같다. $\gamma_1$과 $P_n$도 그렇다. $\square$
+:::
+
+::: {#cor-simply}
+## 단순연결 영역에서의 코시 정리
+$U$가 단순연결 영역이고 $f$가 $U$에서 정칙이면 다음이 성립한다.
+
+(가) 모든 닫힌곡선에서 $\int_\gamma f\,dz=0$이고, $f$는 원시함수를 가진다.
+
+(나) $f$가 $0$이 되지 않으면 $f=e^g$인 정칙함수 $g$가 있다.
+:::
+
+::: {.proof}
+(가)
+
+:   움직이지 않는 곡선에서 적분은 $0$이다. [@prp-primitive]를 쓴다.
+
+(나)
+
+:   $\frac{f'}f$의 원시함수를 $g$라 하면 $(fe^{-g})'=0$이므로 $fe^{-g}$는 상수다. $g$에 상수를 더해 그 값을 $1$로 맞춘다. $\square$
+:::
+
+## 연습문제
+
+::: {.exercise}
+$\displaystyle\int_{|z|=2}\frac{e^z}{z^2-1}dz$와 $\displaystyle\int_{|z|=1}\frac{e^z}{z^4}dz$를 구하라.
+:::
+
+::: {.solution}
+첫째는 $\frac1{z^2-1}=\frac12\bigl(\frac1{z-1}-\frac1{z+1}\bigr)$이므로 $2\pi i\cdot\frac{e-e^{-1}}2=2\pi i\sinh1$이다. 둘째는 $e^z$의 $z^3$의 계수에서 $\frac{2\pi i}{3!}=\frac{\pi i}3$이다.
+:::
+
+::: {.exercise}
+정함수 $f$의 실수부가 위로 유계이면 $f$가 상수임을 보여라.
+:::
+
+::: {.solution}
+$|e^f|=e^{\operatorname{Re}f}$가 유계이므로 $e^f$는 상수다. 미분하면 $f'e^f=0$이고 $f'=0$이다.
+:::
+
+::: {.exercise}
+$f(\frac1n)=\frac1{n^2}$ $(n=1,2,\dots)$인 정함수를 모두 구하라. $f(\frac1n)=\frac{(-1)^n}{n^2}$인 것은 있는가?
+:::
+
+::: {.solution}
+$z^2$과 $\frac1n$에서 모두 같고 $0$이 극한점이므로 항등정리에 의해 $f(z)=z^2$뿐이다. 둘째 조건이면 짝수 $n$에서 $f=z^2$, 홀수 $n$에서 $f=-z^2$이 되어 모순이므로 없다.
+:::
+
+::: {.exercise}
+정칙함수 $f$가 영역 $U$에서 $0$이 되지 않고 $|f|$가 $U$의 한 점에서 최솟값을 가지면 상수임을 보여라. 이것으로 대수학의 기본정리를 다시 증명하라.
+:::
+
+::: {.solution}
+$\frac1f$에 최대절댓값 원리를 쓴다. 다항식 $P$가 상수가 아니면 $|P|$는 무한대로 가므로 평면의 어느 점에서 최솟값을 가진다. 근이 없다면 $P$가 상수가 되어 모순이다.
+:::

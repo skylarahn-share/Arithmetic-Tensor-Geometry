@@ -1,0 +1,170 @@
+---
+title: "[17장]{.chapter-no} 정칙함수"
+pagetitle: "17장 정칙함수"
+chapter: 17
+---
+
+실수에서 미분가능하다는 것은 그리 강한 조건이 아니었습니다. 한 번은 미분되지만 두 번은 안 되는 함수도 많습니다. 그런데 정의에서 실수를 **복소수로만 바꾸면** 전혀 다른 세계가 열립니다. 한 번 미분되면 몇 번이든 미분되고, 멱급수로 쓸 수 있고, 작은 조각의 값이 전체를 정합니다. 5부에서는 이 놀라운 사실들을 증명합니다. 이 장은 준비입니다.
+
+## 복소수와 복소평면
+
+$z=x+iy$를 평면의 점 $(x,y)$로 봅니다. $|z|=\sqrt{x^2+y^2}$은 원점까지의 거리이고, $\bar z=x-iy$는 켤레입니다. $z\bar z=|z|^2$입니다. $z\ne0$은 $z=re^{i\theta}$ $(r=|z|)$로 쓸 수 있고, $\theta$를 **편각**이라 합니다.
+
+곱셈은 기하학적입니다. $re^{i\theta}$를 곱하면 크기가 $r$배가 되고 $\theta$만큼 돌아갑니다. $\mathbb C$의 수렴, 열린집합, 연속은 9장에서 $\mathbb R^2$로 본 것과 같습니다. 이 장부터 $U$는 $\mathbb C$의 열린집합이고, 연결된 열린집합을 **영역**이라 부릅니다.
+
+## 복소미분
+
+::: {#def-holomorphic}
+## 정칙함수
+$f:U\to\mathbb C$에 대해 극한
+$$f'(z)=\lim_{h\to0}\frac{f(z+h)-f(z)}h$$
+가 있으면 $f$가 $z$에서 **복소미분가능**하다고 한다. $h$는 $0$이 아닌 복소수로, 어느 방향에서 다가와도 같은 값이어야 한다. $U$의 모든 점에서 복소미분가능하면 $f$를 $U$에서 **정칙**이라 한다. $\mathbb C$ 전체에서 정칙이면 **정함수**라 한다.
+:::
+
+합, 곱, 몫, 합성의 미분 규칙은 [정리 5.3](05-derivative.qmd#rules-thm)의 증명이 그대로 통합니다. 다항식은 정함수이고, 유리함수는 분모가 $0$이 아닌 곳에서 정칙입니다.
+
+::: {#exm-conj}
+## 정칙이 아닌 함수
+$f(z)=\bar z$는 아무 점에서도 복소미분가능하지 않다. $\frac{\bar h}h$는 $h$가 실수이면 $1$, 순허수이면 $-1$이다. 실수의 눈으로는 $(x,y)\mapsto(x,-y)$라는 더없이 매끄러운 함수인데도 그렇다.
+:::
+
+방향마다 값이 같아야 한다는 조건을 식으로 쓰면 다음과 같습니다.
+
+::: {#thm-cr}
+## 코시–리만 방정식
+$f=u+iv$ ($u,v$는 실수 값)가 $z$에서 복소미분가능할 필요충분조건은, $f$를 $\mathbb R^2$에서 $\mathbb R^2$로 가는 함수로 볼 때 $z$에서 미분가능하고
+$$\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},\qquad\frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}$$
+인 것이다. 이때 $f'=\frac{\partial u}{\partial x}+i\frac{\partial v}{\partial x}$다.
+:::
+
+::: {.proof}
+복소미분가능하다는 것은 $f(z+h)=f(z)+ch+r(h)$, $\frac{|r(h)|}{|h|}\to0$인 복소수 $c=a+ib$가 있다는 말이다. $h=s+it$에 $c$를 곱하는 것은 $(s,t)\mapsto(as-bt,\ bs+at)$이므로 행렬로는 $\begin{bmatrix}a&-b\\b&a\end{bmatrix}$이다. 그러므로 이 조건은 $f$가 [정의 10.2](10-several-variables.qmd#totalder-def)의 뜻으로 미분가능하고 야코비 행렬
+$$\begin{bmatrix}u_x&u_y\\v_x&v_y\end{bmatrix}$$
+이 이 모양이라는 것과 같다. 즉 $u_x=v_y=a$, $v_x=-u_y=b$다. $\square$
+:::
+
+일반적인 $2\times2$ 행렬은 정사각형을 아무 평행사변형으로나 바꿀 수 있지만, 이 모양의 행렬은 **돌리고 늘이기만** 합니다. 그래서 정칙함수는 $f'(z)\ne0$인 점에서 **각도를 보존합니다.** 네모난 모눈을 여러 함수로 옮겨 보세요. 모눈은 휘지만 선들은 여전히 직각으로 만납니다.
+
+```{=html}
+<div class="lab" id="cflab">
+  <svg viewBox="0 0 520 260" role="img" aria-label="모눈과 정칙함수로 옮긴 모습"><g id="cf-g"></g></svg>
+  <div class="row-ctl" role="group" aria-label="함수"><button type="button" data-f="0">z²</button><button type="button" class="plain" data-f="1">e^z</button><button type="button" class="plain" data-f="2">1/z</button><button type="button" class="plain" data-f="3">z + i z̄/2</button></div>
+  <div class="read" id="cf-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const L=document.getElementById('cflab'),g=document.getElementById('cf-g'),t=document.getElementById('cf-t'),B=[...L.querySelectorAll('button')];
+  const F=[[(x,y)=>[x*x-y*y,2*x*y],'정칙입니다. 원점이 아닌 곳에서 직각이 보존됩니다.'],[(x,y)=>[Math.exp(x)*Math.cos(y),Math.exp(x)*Math.sin(y)],'세로선은 원으로, 가로선은 원점에서 나가는 반직선으로 갑니다. 직각이 보존됩니다.'],[(x,y)=>{const r=x*x+y*y;return[x/r,-y/r]},'직선이 원으로 갑니다. 그래도 직각이 보존됩니다.'],[(x,y)=>[x+.5*y,y+.5*x],'정칙이 아닙니다. 네모가 비스듬히 눌려 직각이 깨집니다.']];
+  const A=[.25,1.45],C=[.1,1.3],n=8;
+  function lines(f){const o=[];for(let k=0;k<=n;k++)for(const v of[0,1]){const p=[];for(let i=0;i<=60;i++){const s=i/60,a=k/n;p.push(v?f(A[0]+(A[1]-A[0])*a,C[0]+(C[1]-C[0])*s):f(A[0]+(A[1]-A[0])*s,C[0]+(C[1]-C[0])*a))}o.push([v,p])}return o}
+  function put(ls,cx,W){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const[,p]of ls)for(const[x,y]of p){a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}const k=Math.min(W/(b-a),216/(d-c));return ls.map(([v,p])=>`<path d="${p.map(([x,y],i)=>(i?'L':'M')+(cx+k*(x-(a+b)/2)).toFixed(1)+' '+(130-k*(y-(c+d)/2)).toFixed(1)).join('')}" fill="none" stroke="${v?'#c2513b':'#2f6f8f'}" stroke-width="1.8"/>`).join('')}
+  function draw(i){g.innerHTML=put(lines((x,y)=>[x,y]),110,170)+'<path d="M222 130h34m-9 -7l9 7l-9 7" fill="none" stroke="#1b1b1b" stroke-width="2"/>'+put(lines(F[i][0]),390,230);t.textContent=F[i][1];B.forEach((b,j)=>{b.className=j===i?'':'plain';b.setAttribute('aria-pressed',j===i)})}
+  B.forEach((b,i)=>b.onclick=()=>draw(i));draw(0);
+})();
+</script>
+```
+
+::: {#cor-constant}
+## 상수가 되는 경우
+영역 $U$에서 정칙인 $f$가 다음 가운데 하나를 만족하면 상수다. (가) 항상 $f'=0$이다. (나) 항상 실수 값을 가진다. (다) $|f|$가 상수다.
+:::
+
+::: {.proof}
+(가)
+
+:   야코비 행렬이 모두 $O$이므로 연결된 $U$에서 상수다(10장 연습문제).
+
+(나)
+
+:   $v=0$이면 코시–리만 방정식에 의해 $u_x=u_y=0$이다.
+
+(다)
+
+:   $|f|^2=u^2+v^2=c$라 하자. $c=0$이면 분명하다. 아니면 미분해서 $uu_x+vv_x=0$, $uu_y+vv_y=0$이고, 코시–리만 방정식을 넣으면 $uu_x-vu_y=0$, $uu_y+vu_x=0$이다. 두 식에서 $(u^2+v^2)u_x=0$, $(u^2+v^2)u_y=0$이므로 $u$가 상수이고, $v$도 그렇다. $\square$
+:::
+
+## 멱급수
+
+::: {#thm-powerhol}
+## 멱급수는 정칙이다
+$f(z)=\sum_{n\ge0}c_n(z-a)^n$의 수렴반지름이 $R>0$이면 $f$는 $|z-a|<R$에서 정칙이고 $f'(z)=\sum_{n\ge1}nc_n(z-a)^{n-1}$이다. 따라서 몇 번이든 복소미분가능하고 $c_n=\frac{f^{(n)}(a)}{n!}$이다.
+:::
+
+::: {.proof}
+수렴반지름의 정리([정리 3.11](03-series.qmd#radius-thm))은 복소수에서도 그대로 성립하고, 미분한 급수의 수렴반지름도 $R$이다. $a=0$이라 하고 $|z|<r<R$이라 하자. $0<|h|<r-|z|$이면 $w=z+h$에 대해
+$$\frac{w^n-z^n}h-nz^{n-1}=\sum_{k=0}^{n-1}z^{n-1-k}(w^k-z^k)$$
+이고, $|w^k-z^k|\le k|h|r^{k-1}$이므로 크기는 $\frac{n(n-1)}2r^{n-2}|h|$ 이하다. $c_n$을 곱해 더하면 $\bigl|\frac{f(z+h)-f(z)}h-\sum nc_nz^{n-1}\bigr|\le|h|\sum\frac{n(n-1)}2|c_n|r^{n-2}\to0$이다. $\square$
+:::
+
+다음 장에서 **역**을 증명합니다. 정칙함수는 모두 멱급수입니다.
+
+## 지수함수와 삼각함수
+
+::: {#def-exp}
+## 복소 지수함수
+$\displaystyle e^z=\sum_{n\ge0}\frac{z^n}{n!},\quad\cos z=\frac{e^{iz}+e^{-iz}}2,\quad\sin z=\frac{e^{iz}-e^{-iz}}{2i}$으로 정한다.
+:::
+
+모두 정함수이고, 급수의 곱에서 $e^{z+w}=e^ze^w$, 항마다 미분해서 $(e^z)'=e^z$입니다. $z=i\theta$를 넣으면 **오일러 공식** $e^{i\theta}=\cos\theta+i\sin\theta$이고, 특히 $e^{i\pi}+1=0$입니다. 실수에서 다른 두 함수이던 지수함수와 삼각함수가 하나였습니다.
+
+$e^{x+iy}=e^x(\cos y+i\sin y)$이므로 $|e^z|=e^{\operatorname{Re}z}$이고, $e^z$은 $0$이 되지 않으며, $2\pi i$마다 되풀이됩니다. 실수에서와 달리 $\sin z$는 유계가 아닙니다. $\sin(iy)=\frac{e^{-y}-e^y}{2i}$의 크기는 끝없이 커집니다.
+
+## 로그와 가지
+
+$w\ne0$일 때 $e^z=w$의 해는 $z=\ln|w|+i(\arg w+2\pi k)$로 무한히 많습니다. 편각을 어떻게 고를지 정해야 함수가 됩니다.
+
+::: {#def-log}
+## 로그의 가지
+영역 $U$에서 연속이고 모든 $z\in U$에서 $e^{L(z)}=z$인 함수 $L$을 $U$에서의 **로그의 가지**라 한다. 음의 실수와 $0$을 뺀 평면에서 편각을 $-\pi<\arg z<\pi$로 고른 $\operatorname{Log}z=\ln|z|+i\arg z$를 **주가지**라 한다.
+:::
+
+::: {#prp-log}
+## 로그의 성질
+로그의 가지 $L$은 정칙이고 $L'(z)=\frac1z$이다. 원점을 한 바퀴 도는 원을 포함하는 영역에서는 로그의 가지가 없다.
+:::
+
+::: {.proof}
+미분
+
+:   $w\to z$이면 $L(w)\to L(z)$이고 $\frac{L(w)-L(z)}{w-z}=\frac{L(w)-L(z)}{e^{L(w)}-e^{L(z)}}\to\frac1{e^{L(z)}}=\frac1z$이다.
+
+없는 경우
+
+:   $|z|=r$ 위에서 가지 $L$이 있으면 $\theta\mapsto L(re^{i\theta})-i\theta-\ln r$은 연속이고 값이 $2\pi i$의 정수배이므로 상수다. $\theta=0$과 $\theta=2\pi$에서 $L$의 값은 같은데 $i\theta$는 $2\pi i$만큼 다르므로 모순이다. $\square$
+:::
+
+원점을 한 바퀴 돌면 편각이 $2\pi$만큼 늘어나 제자리로 오지 못합니다. **한 바퀴 돌고 왔을 때 값이 달라지는 현상**은 복소해석 전체의 중심 주제입니다. $z^a=e^{aL(z)}$도 가지를 골라야 정해집니다. $\sqrt z$는 원점을 한 바퀴 돌면 부호가 바뀝니다.
+
+## 연습문제
+
+::: {.exercise}
+$f(z)=|z|^2$이 복소미분가능한 점을 모두 찾아라.
+:::
+
+::: {.solution}
+$u=x^2+y^2$, $v=0$이므로 코시–리만 방정식은 $2x=0$, $2y=0$이다. $z=0$에서만 성립하고, 그곳에서 $\frac{|h|^2}h=\bar h\to0$이므로 $f'(0)=0$이다. 정칙인 곳은 없다.
+:::
+
+::: {.exercise}
+$\sin z=2$를 풀어라.
+:::
+
+::: {.solution}
+$w=e^{iz}$으로 두면 $w-\frac1w=4i$, $w^2-4iw-1=0$에서 $w=(2\pm\sqrt3)i$다. $iz=\ln(2\pm\sqrt3)+i(\frac\pi2+2\pi k)$이므로 $z=\frac\pi2+2\pi k-i\ln(2\pm\sqrt3)$이다.
+:::
+
+::: {.exercise}
+$f=u+iv$가 정칙이고 $u,v$의 두 번 편미분이 연속이면 $u_{xx}+u_{yy}=0$임을 보여라.
+:::
+
+::: {.solution}
+$u_{xx}=(v_y)_x=(v_x)_y=(-u_y)_y=-u_{yy}$다. 이런 함수를 조화함수라 하고 20장에서 다룬다.
+:::
+
+::: {.exercise}
+$|z|<1$에서 $\operatorname{Log}(1+z)=z-\frac{z^2}2+\frac{z^3}3-\cdots$임을 보여라.
+:::
+
+::: {.solution}
+$|z|<1$이면 $1+z$의 실수부가 양수이므로 왼쪽은 정칙이고 도함수가 $\frac1{1+z}=\sum(-z)^n$이다. 오른쪽도 항마다 미분하면 같다. 차이의 도함수가 $0$이고 $z=0$에서 둘 다 $0$이므로 같다.
+:::

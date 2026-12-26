@@ -46,9 +46,9 @@ page-navigation: false
 
 ```{=html}
 <ul class="chapters">
-<li><div class="todo"><span class="ch-no">14</span><span class="ch-title">힐베르트 공간</span><span class="ch-topics">직교사영, 정규직교기저, 리스 표현 정리</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">15</span><span class="ch-title">푸리에 급수와 변환</span><span class="ch-topics">주파수로 나누기, 합성곱, 역변환</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">16</span><span class="ch-title">볼록집합의 분리</span><span class="ch-topics">한–바나흐 정리, 쌍대공간</span><span class="ch-todo">준비 중</span></div></li>
+<li><a href="14-hilbert-spaces.html"><span class="ch-no">14</span><span class="ch-title">힐베르트 공간</span><span class="ch-topics">직교사영, 정규직교기저, 리스 표현 정리</span></a></li>
+<li><a href="15-fourier.html"><span class="ch-no">15</span><span class="ch-title">푸리에 급수와 변환</span><span class="ch-topics">주파수로 나누기, 합성곱, 역변환</span></a></li>
+<li><a href="16-separation.html"><span class="ch-no">16</span><span class="ch-title">볼록집합의 분리</span><span class="ch-topics">한–바나흐 정리, 쌍대공간</span></a></li>
 </ul>
 ```
 
@@ -56,9 +56,9 @@ page-navigation: false
 
 ```{=html}
 <ul class="chapters">
-<li><div class="todo"><span class="ch-no">17</span><span class="ch-title">정칙함수</span><span class="ch-topics">코시–리만 방정식, 복소 멱급수</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">18</span><span class="ch-title">코시의 정리</span><span class="ch-topics">선적분, 적분공식, 최대절댓값 원리</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">19</span><span class="ch-title">유수</span><span class="ch-topics">로랑 급수, 유수정리, 편각의 원리</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">20</span><span class="ch-title">조화함수와 하위조화함수</span><span class="ch-topics">평균값 성질, 푸아송 적분, 옌센 공식</span><span class="ch-todo">준비 중</span></div></li>
+<li><a href="17-holomorphic.html"><span class="ch-no">17</span><span class="ch-title">정칙함수</span><span class="ch-topics">코시–리만 방정식, 복소 멱급수</span></a></li>
+<li><a href="18-cauchy.html"><span class="ch-no">18</span><span class="ch-title">코시의 정리</span><span class="ch-topics">선적분, 적분공식, 최대절댓값 원리</span></a></li>
+<li><a href="19-residues.html"><span class="ch-no">19</span><span class="ch-title">유수</span><span class="ch-topics">로랑 급수, 유수정리, 편각의 원리</span></a></li>
+<li><a href="20-harmonic.html"><span class="ch-no">20</span><span class="ch-title">조화함수와 하위조화함수</span><span class="ch-topics">평균값 성질, 푸아송 적분, 옌센 공식</span></a></li>
 </ul>
 ```

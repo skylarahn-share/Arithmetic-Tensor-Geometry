@@ -1,0 +1,272 @@
+---
+title: "[14장]{.chapter-no} 힐베르트 공간"
+pagetitle: "14장 힐베르트 공간"
+chapter: 14
+jupyter: python3
+---
+
+$L^p$ 공간 가운데 $p=2$인 것은 특별합니다. 크기뿐 아니라 **각도**가 있기 때문입니다. 두 함수가 직교한다는 말을 할 수 있고, 함수를 부분공간에 정사영할 수 있습니다. 유한차원에서 배운 기하를 무한차원에서 다시 하는 것이 이 장의 내용입니다. [선형대수학 9장](../linear-algebra/09-orthogonality.qmd)과 [10장](../linear-algebra/10-spectral.qmd)을 떠올리며 읽으면 좋습니다.
+
+## 내적과 완비성
+
+::: {#def-hilbert}
+## 힐베르트 공간
+복소수 위의 벡터공간 $H$에서 두 벡터마다 복소수 $\langle x,y\rangle$를 정하는 함수가 다음을 만족하면 **내적**이라 한다.
+
+- $x$에 대해 선형이다.
+- $\langle y,x\rangle=\overline{\langle x,y\rangle}$
+- $\langle x,x\rangle\ge0$이고, $0$이 되는 것은 $x=0$일 때뿐이다.
+
+$\|x\|=\sqrt{\langle x,x\rangle}$에 대해 완비이면 $H$를 **힐베르트 공간**이라 한다. $\langle x,y\rangle=0$이면 $x\perp y$로 쓰고 **직교한다**고 한다.
+:::
+
+실수 위에서는 켤레를 지우면 됩니다. $y$에 대해서는 $\langle x,cy\rangle=\bar c\langle x,y\rangle$입니다.
+
+::: {#exm-hilbert}
+## 힐베르트 공간의 예
+
+- $\mathbb C^n$에서 $\langle x,y\rangle=\sum x_i\overline{y_i}$
+- $\sum|x_i|^2<\infty$인 수열 전체 $\ell^2$에서 $\langle x,y\rangle=\sum_{i=1}^\infty x_i\overline{y_i}$
+- $L^2(\mu)$에서 $\langle f,g\rangle=\int f\bar g\,d\mu$. 리스–피셔 정리([정리 13.4](13-lp-spaces.qmd#rieszfischer-thm))에 의해 완비다. $\ell^2$은 세는 측도의 경우다.
+:::
+
+::: {#prp-innerprops}
+## 내적의 기본 부등식과 등식
+(가) $|\langle x,y\rangle|\le\|x\|\|y\|$ (코시–슈바르츠 부등식)
+
+(나) $\|x+y\|\le\|x\|+\|y\|$
+
+(다) $x\perp y$이면 $\|x+y\|^2=\|x\|^2+\|y\|^2$ (피타고라스 정리)
+
+(라) $\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$ (평행사변형 법칙)
+:::
+
+::: {.proof}
+$\|x\pm y\|^2=\|x\|^2\pm2\operatorname{Re}\langle x,y\rangle+\|y\|^2$에서 (다)와 (라)가 바로 나온다.
+
+(가)
+
+:   $y=0$이면 분명하다. 아니면 $c=\frac{\langle x,y\rangle}{\|y\|^2}$라 하자. $x-cy\perp y$이므로 피타고라스 정리에 의해 $\|x\|^2=\|x-cy\|^2+|c|^2\|y\|^2\ge\frac{|\langle x,y\rangle|^2}{\|y\|^2}$이다.
+
+(나)
+
+:   $\|x+y\|^2\le\|x\|^2+2\|x\|\|y\|+\|y\|^2$이다. $\square$
+:::
+
+코시–슈바르츠 부등식에 의해 내적은 연속입니다. 평행사변형 법칙은 내적에서 나온 노름을 가려내는 성질입니다. $p\ne2$인 $L^p$에서는 성립하지 않습니다.
+
+## 가장 가까운 점
+
+무한차원에서는 닫혀 있고 유계인 집합도 콤팩트하지 않을 수 있습니다. 그래도 볼록하면 가장 가까운 점이 있습니다.
+
+::: {#thm-nearest}
+## 볼록집합에서 가장 가까운 점
+$C$가 힐베르트 공간 $H$의 공집합이 아닌 닫힌 볼록집합이면, 모든 $x\in H$에 대해 $\|x-y\|$를 가장 작게 하는 $y\in C$가 꼭 하나 있다.
+:::
+
+::: {.proof}
+$d=\inf_{y\in C}\|x-y\|$라 하고 $\|x-y_n\|\to d$인 $y_n\in C$를 잡는다. $x-y_m$과 $x-y_n$에 평행사변형 법칙을 쓰면
+$$\|y_m-y_n\|^2=2\|x-y_m\|^2+2\|x-y_n\|^2-4\Bigl\|x-\frac{y_m+y_n}2\Bigr\|^2$$
+이다. $C$가 볼록하므로 가운데 점도 $C$에 속하고 마지막 항은 $4d^2$ 이상이다. 그러므로 오른쪽은 $2\|x-y_m\|^2+2\|x-y_n\|^2-4d^2\to0$ 이하이고, $y_n$은 코시수열이다. 극한 $y$는 $C$에 속하고 $\|x-y\|=d$다. 두 점 $y,y'$이 모두 $d$를 준다면 같은 식에서 $\|y-y'\|=0$이다. $\square$
+:::
+
+콤팩트성 대신 **평행사변형 법칙과 완비성**으로 점을 찾았습니다.
+
+```{python}
+#| label: fig-nearest
+#| fig-cap: "왼쪽: 닫힌 볼록집합에서 $x$에 가장 가까운 점은 하나뿐이다. 가까운 점이 둘이면 가운데 점이 더 가깝기 때문이다. 오른쪽: 부분공간에서는 가장 가까운 점이 정사영이고, 차이가 부분공간에 직교한다."
+#| fig-alt: "왼쪽은 볼록한 도형과 바깥의 점을 잇는 선분, 오른쪽은 직선에 내린 수선"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.1))
+ax = axs[0]; t = np.linspace(0, 2 * np.pi, 400); c = np.array([1.5 * np.cos(t), .95 * np.sin(t) + .18 * np.cos(2 * t)]); ax.fill(*c, color=BLUE, alpha=.18); ax.plot(*c, color=BLUE, lw=2)
+x = np.array([2.9, 1.35]); k = np.argmin(((c.T - x)**2).sum(1)); y = c[:, k]
+ax.plot(*zip(x, y), color=RED, lw=2.2); ax.plot(*x, "o", color="black", ms=6); ax.plot(*y, "o", color=RED, ms=6)
+ax.text(3, 1.35, "$x$", fontsize=16); ax.text(y[0] - .3, y[1] - .28, "$y$", fontsize=16, color=RED); ax.text(-.5, -.15, "$C$", fontsize=17, color=BLUE); ax.set_aspect("equal"); ax.axis("off")
+ax = axs[1]; u = np.array([.93, .37]); u /= np.linalg.norm(u); ax.plot(*np.array([-1.6 * u, 3.2 * u]).T, color=BLUE, lw=2.2); x = np.array([.9, 2.05]); y = (x @ u) * u
+arrow(ax, (0, 0), x, "black"); arrow(ax, (0, 0), y, BLUE); ax.plot(*zip(x, y), color=RED, lw=2.2); n = (x - y) / np.linalg.norm(x - y)
+ax.plot(*np.array([y - .16 * u, y - .16 * u + .16 * n, y + .16 * n]).T, color=GRAY, lw=1.3); ax.text(.62, 2.1, "$x$", fontsize=16); ax.text(*(y + [.02, -.36]), "$Px$", fontsize=16, color=BLUE); ax.text(2.6, .72, "$M$", fontsize=17, color=BLUE)
+ax.set_aspect("equal"); ax.axis("off"); plt.tight_layout(); plt.show()
+```
+
+::: {#thm-projection}
+## 직교분해
+$M$이 $H$의 닫힌 부분공간이고 $M^\perp=\{z:\text{모든 }m\in M\text{에 대해 }z\perp m\}$이라 하자. 모든 $x\in H$는 $x=y+z$ $(y\in M,\ z\in M^\perp)$로 한 가지 방법으로 쓸 수 있다. $y$를 $x$의 $M$으로의 **정사영** $P_Mx$라 한다.
+:::
+
+::: {.proof}
+있다
+
+:   $y$를 $M$에서 $x$에 가장 가까운 점이라 하고 $z=x-y$라 하자. $m\in M$, $\|m\|=1$이면 $y+cm\in M$이므로 모든 복소수 $c$에서 $\|z\|^2\le\|z-cm\|^2$이다. $c=\langle z,m\rangle$을 넣으면 $\|z-cm\|^2=\|z\|^2-|c|^2$이므로 $c=0$이다.
+
+한 가지다
+
+:   $y+z=y'+z'$이면 $y-y'=z'-z$는 $M$과 $M^\perp$에 모두 속하므로 자기 자신과 직교하고, $0$이다. $\square$
+:::
+
+## 연속인 선형함수
+
+::: {#def-bounded}
+## 유계 선형작용소
+노름공간 사이의 선형사상 $T:V\to W$에 대해 $\|T\|=\sup_{\|x\|\le1}\|Tx\|$가 유한하면 $T$를 **유계**라 한다. $\|T\|$를 **작용소 노름**이라 한다. 스칼라로 가는 유계 선형사상을 **유계 선형범함수**라 한다.
+:::
+
+::: {#prp-boundedcont}
+## 유계와 연속
+선형사상이 연속일 필요충분조건은 유계인 것이다. 모든 $x$에서 $\|Tx\|\le\|T\|\|x\|$다.
+:::
+
+::: {.proof}
+$x\ne0$을 $\|x\|$로 나누면 부등식이 나온다. 유계이면 $\|Tx-Ty\|\le\|T\|\|x-y\|$이므로 연속이다. 연속이면 $\|x\|\le\delta$에서 $\|Tx\|\le1$인 $\delta>0$이 있고, $\|x\|\le1$이면 $\|Tx\|=\frac1\delta\|T(\delta x)\|\le\frac1\delta$이다. $\square$
+:::
+
+유한차원에서는 모든 선형사상이 연속이지만 무한차원에서는 아닙니다. $C[0,1]$의 다항식들에서 미분 $f\mapsto f'$은 $x^n$을 $nx^{n-1}$로 보내므로 유계가 아닙니다.
+
+$y\in H$를 고정하면 $x\mapsto\langle x,y\rangle$는 유계 선형범함수입니다. 놀랍게도 이것이 전부입니다.
+
+::: {#thm-riesz}
+## 리스 표현 정리
+$\varphi$가 힐베르트 공간 $H$의 유계 선형범함수이면, 모든 $x$에서 $\varphi(x)=\langle x,y\rangle$인 $y\in H$가 꼭 하나 있다. 이때 $\|\varphi\|=\|y\|$다.
+:::
+
+::: {.proof}
+$\varphi=0$이면 $y=0$이다. 아니면 $M=\ker\varphi$는 $H$와 다른 닫힌 부분공간이므로, [@thm-projection]에 의해 $\|z\|=1$인 $z\in M^\perp$가 있다. 모든 $x$에 대해 $\varphi(x)z-\varphi(z)x\in M$이므로
+$$0=\langle\varphi(x)z-\varphi(z)x,\ z\rangle=\varphi(x)-\varphi(z)\langle x,z\rangle$$
+이다. $y=\overline{\varphi(z)}\,z$로 두면 된다. 두 개가 있으면 차이가 모든 벡터와 직교하므로 같다. 코시–슈바르츠 부등식에서 $\|\varphi\|\le\|y\|$이고, $x=y$를 넣으면 등호다. $\square$
+:::
+
+이 정리는 **존재를 증명하는 도구**입니다. 유계 선형범함수를 하나 만들기만 하면 벡터가 하나 나옵니다. 예를 들어 다음과 같이 작용소마다 짝이 정해집니다.
+
+::: {#prp-adjoint}
+## 수반작용소
+$T:H\to H$가 유계이면 모든 $x,y$에서 $\langle Tx,y\rangle=\langle x,T^*y\rangle$인 유계 작용소 $T^*$가 꼭 하나 있고, $\|T^*\|=\|T\|$다.
+:::
+
+::: {.proof}
+$y$를 고정하면 $x\mapsto\langle Tx,y\rangle$는 크기가 $\|T\|\|y\|$ 이하인 범함수다. 리스 표현 정리가 주는 벡터를 $T^*y$라 하면 $\|T^*y\|\le\|T\|\|y\|$다. 유일성에서 $T^*$가 선형임이 나온다. $T^{**}=T$이므로 노름이 같다. $\square$
+:::
+
+행렬에서는 전치하고 켤레를 취한 것입니다. $T^*=T$이면 **자기수반**이라 합니다.
+
+## 정규직교기저
+
+::: {#def-orthonormal}
+## 정규직교집합
+$\|e_i\|=1$이고 $i\ne j$이면 $e_i\perp e_j$인 벡터들 $\{e_i\}$를 **정규직교집합**이라 한다.
+:::
+
+::: {#thm-bessel}
+## 베셀 부등식과 급수
+$e_1,e_2,\dots$가 정규직교집합이면 모든 $x\in H$에서 $\sum_i|\langle x,e_i\rangle|^2\le\|x\|^2$이고, $\sum_i\langle x,e_i\rangle e_i$는 $H$에서 수렴한다. 그 합은 $e_i$들이 생성하는 부분공간의 폐포로의 정사영이다.
+:::
+
+::: {.proof}
+$c_i=\langle x,e_i\rangle$, $S_n=\sum_{i\le n}c_ie_i$라 하자. $x-S_n$은 $e_1,\dots,e_n$과 직교하므로 $\|x\|^2=\|x-S_n\|^2+\sum_{i\le n}|c_i|^2$이다. 부등식은 여기서 나온다. $m>n$이면 $\|S_m-S_n\|^2=\sum_{n<i\le m}|c_i|^2$이므로 $S_n$은 코시수열이고 극한 $S$가 있다. 내적이 연속이므로 $x-S$는 모든 $e_i$와 직교하고, 따라서 이들이 생성하는 부분공간의 폐포와 직교한다. $\square$
+:::
+
+::: {#thm-onb}
+## 정규직교기저
+정규직교집합 $e_1,e_2,\dots$에 대해 다음은 같은 말이고, 이때 **정규직교기저**라 한다.
+
+(가) 모든 $e_i$와 직교하는 벡터는 $0$뿐이다.
+
+(나) 모든 $x$에서 $x=\sum_i\langle x,e_i\rangle e_i$다.
+
+(다) 모든 $x$에서 $\|x\|^2=\sum_i|\langle x,e_i\rangle|^2$이다(파르세발 등식).
+:::
+
+::: {.proof}
+(가)이면 (나)
+
+:   $x-\sum\langle x,e_i\rangle e_i$는 모든 $e_i$와 직교하므로 $0$이다.
+
+(나)이면 (다)
+
+:   $\|S_n\|^2=\sum_{i\le n}|\langle x,e_i\rangle|^2$에 극한을 취한다.
+
+(다)이면 (가)
+
+:   모든 $e_i$와 직교하면 $\|x\|^2=0$이다. $\square$
+:::
+
+::: {#cor-separable}
+## 셀 수 있는 기저의 존재
+조밀한 셀 수 있는 부분집합을 가지는 무한차원 힐베르트 공간에는 정규직교기저 $e_1,e_2,\dots$가 있다. 이런 공간은 모두 $x\mapsto(\langle x,e_i\rangle)_i$에 의해 $\ell^2$과 같다.
+:::
+
+::: {.proof}
+조밀한 점들에서 앞의 것들에 종속인 것을 빼고 그람–슈미트 과정을 쓰면 정규직교집합을 얻는다. 이들과 모두 직교하는 벡터는 조밀한 점들과 모두 직교하므로 $0$이다. 대응이 크기를 보존하는 것은 파르세발 등식이고, 모든 $\ell^2$의 수열이 나오는 것은 $\sum c_ie_i$가 수렴하기 때문이다. $\square$
+:::
+
+수열과 함수, 겉모습이 전혀 다른 공간들이 **하나의 공간**이었습니다. 다음 장에서 $L^2$의 구체적인 기저를 찾습니다.
+
+## 콤팩트 작용소와 고유벡터
+
+대칭행렬은 정규직교 고유벡터들로 대각화됩니다. 무한차원에서는 고유벡터가 하나도 없을 수도 있지만, 콤팩트하다는 조건이 있으면 그대로 됩니다.
+
+::: {#def-compactop}
+## 콤팩트 작용소
+$\|x_n\|\le1$이면 언제나 $Tx_n$에 수렴하는 부분수열이 있는 선형사상 $T:H\to H$를 **콤팩트 작용소**라 한다.
+:::
+
+치역이 유한차원인 유계 작용소는 콤팩트하고, 콤팩트 작용소들의 작용소 노름에 대한 극한도 콤팩트합니다. $\int|K(x,y)|^2dx\,dy<\infty$인 $K$로 $(Tf)(x)=\int K(x,y)f(y)\,dy$라 정한 **적분작용소**가 대표적인 예입니다.
+
+::: {#thm-spectralcompact}
+## 콤팩트 자기수반 작용소의 스펙트럼 정리
+$T\ne0$이 힐베르트 공간의 콤팩트 자기수반 작용소이면, $0$이 아닌 실수 고윳값 $\lambda_1,\lambda_2,\dots$(유한개이거나 $0$으로 수렴)와 정규직교인 고유벡터 $e_1,e_2,\dots$가 있어 모든 $x$에서
+$$Tx=\sum_i\lambda_i\langle x,e_i\rangle e_i.$$
+:::
+
+::: {.proof}
+크기를 이차형식으로 재기
+
+:   $q=\sup_{\|x\|=1}|\langle Tx,x\rangle|$라 하자. $q\le\|T\|$는 분명하다. $T$가 자기수반이므로 $\|x\|=1$이고 $Tx\ne0$일 때 $y=\frac{Tx}{\|Tx\|}$에 대해
+    $$\begin{aligned}4\|Tx\|&=4\langle Tx,y\rangle=\langle T(x+y),x+y\rangle-\langle T(x-y),x-y\rangle\\&\le q\bigl(\|x+y\|^2+\|x-y\|^2\bigr)=4q\end{aligned}$$
+    이다. 그러므로 $q=\|T\|$다.
+
+고유벡터 하나 찾기
+
+:   $\langle Tx,x\rangle$는 실수다. $\|x_n\|=1$이고 $\langle Tx_n,x_n\rangle\to\lambda$, $|\lambda|=\|T\|$인 $x_n$을 잡는다. 그러면 $\|Tx_n-\lambda x_n\|^2\le\|T\|^2-2\lambda\langle Tx_n,x_n\rangle+\lambda^2\to0$이다. 콤팩트하므로 부분수열에서 $Tx_n$이 수렴하고, $\lambda\ne0$이므로 $x_n$도 어떤 $e$로 수렴한다. $Te=\lambda e$이고 $\|e\|=1$이다.
+
+되풀이하기
+
+:   $e_1=e$라 하자. $x\perp e_1$이면 $\langle Tx,e_1\rangle=\langle x,Te_1\rangle=0$이므로 $T$는 $e_1^\perp$를 자기 안으로 보낸다. 그곳에서 같은 일을 해서 $e_2$를 찾고 계속한다. $|\lambda_i|$는 줄어든다. 무한히 계속되면 $\lambda_i\to0$이다. 아니면 $\|Te_i-Te_j\|^2=\lambda_i^2+\lambda_j^2$이 어떤 양수보다 커서 $Te_i$에 수렴하는 부분수열이 없다.
+
+모두 모으기
+
+:   $x-\sum_{i\le n}\langle x,e_i\rangle e_i$는 $e_1,\dots,e_n$과 직교하고, 그곳에서 $T$의 크기는 $|\lambda_{n+1}|$이므로 $\|Tx-\sum_{i\le n}\lambda_i\langle x,e_i\rangle e_i\|\le|\lambda_{n+1}|\|x\|\to0$이다. 유한 번에 끝나면 남은 공간에서 $T=0$이다. $\square$
+:::
+
+## 연습문제
+
+::: {.exercise}
+$L^1[0,1]$의 노름이 어떤 내적에서도 나오지 않음을 보여라.
+:::
+
+::: {.solution}
+$f=\mathbf1_{[0,1/2]}$, $g=\mathbf1_{(1/2,1]}$이면 $\|f\|_1=\|g\|_1=\frac12$이고 $\|f+g\|_1=\|f-g\|_1=1$이다. 평행사변형 법칙의 왼쪽은 $2$, 오른쪽은 $1$이다.
+:::
+
+::: {.exercise}
+$[0,1]$에서 $\int_0^1|x^2-a-bx|^2dx$를 가장 작게 하는 $a,b$를 구하라.
+:::
+
+::: {.solution}
+$x^2-a-bx$가 $1$과 $x$에 직교해야 한다. $\frac13-a-\frac b2=0$, $\frac14-\frac a2-\frac b3=0$이고, 풀면 $b=1$, $a=-\frac16$이다.
+:::
+
+::: {.exercise}
+$M$이 닫힌 부분공간이면 $(M^\perp)^\perp=M$임을 보여라.
+:::
+
+::: {.solution}
+$M\subseteq M^{\perp\perp}$는 분명하다. $x\in M^{\perp\perp}$를 $x=y+z$ $(y\in M,\ z\in M^\perp)$로 쓰면 $z=x-y\in M^{\perp\perp}$이므로 $z\perp z$, 즉 $z=0$이다.
+:::
+
+::: {.exercise}
+$\ell^2$에서 $T(x_1,x_2,x_3,\dots)=(0,x_1,x_2,\dots)$의 수반작용소를 구하고, $T$에 고윳값이 없음을 보여라.
+:::
+
+::: {.solution}
+$\langle Tx,y\rangle=\sum x_i\overline{y_{i+1}}$이므로 $T^*(y_1,y_2,\dots)=(y_2,y_3,\dots)$다. $Tx=\lambda x$이면 $\lambda x_1=0$, $\lambda x_{i+1}=x_i$다. $\lambda=0$이면 모든 $x_i=0$이고, $\lambda\ne0$이면 $x_1=0$에서 차례로 모두 $0$이다.
+:::

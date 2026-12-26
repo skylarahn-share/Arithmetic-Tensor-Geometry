@@ -66,7 +66,7 @@ pagetitle: "산술 텐서 기하학의 선수 지식"
 
 ## 해석학
 
-실해석학, 복소해석학, 함수해석학에서 쓰는 것을 함께 적었습니다. 극한은 [2장](../analysis/02-sequences.qmd), 볼록함수는 [6장](../analysis/06-convexity.qmd), 르베그 적분은 [12장](../analysis/12-lebesgue-integral.qmd)에서 자세히 다룹니다. 힐베르트 공간, 푸리에 변환, 복소해석은 [해석학](../analysis/index.qmd)의 뒷장에서 다룰 예정입니다.
+실해석학, 복소해석학, 함수해석학에서 쓰는 것을 함께 적었습니다. 극한은 [2장](../analysis/02-sequences.qmd), 볼록함수는 [6장](../analysis/06-convexity.qmd), 르베그 적분은 [12장](../analysis/12-lebesgue-integral.qmd), 힐베르트 공간은 [14장](../analysis/14-hilbert-spaces.qmd), 푸리에 변환은 [15장](../analysis/15-fourier.qmd), 분리 정리는 [16장](../analysis/16-separation.qmd), 최대절댓값 원리는 [18장](../analysis/18-cauchy.qmd), 하위조화함수는 [20장](../analysis/20-harmonic.qmd)에서 자세히 다룹니다.
 
 ::: {.know}
 상한과 극한

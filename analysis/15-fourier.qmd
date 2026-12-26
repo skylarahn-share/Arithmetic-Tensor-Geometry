@@ -1,0 +1,258 @@
+---
+title: "[15장]{.chapter-no} 푸리에 급수와 변환"
+pagetitle: "15장 푸리에 급수와 변환"
+chapter: 15
+---
+
+소리를 음의 높이로 나누듯이, 함수를 **주파수**로 나누어 봅니다. 되풀이되는 함수는 셀 수 있는 개수의 주파수로 나뉘고(푸리에 급수), 그렇지 않은 함수는 모든 실수 주파수로 나뉩니다(푸리에 변환). 이렇게 보면 미분은 곱셈이 되고, 합성곱도 곱셈이 됩니다. 어려운 연산이 쉬운 연산으로 바뀌는 것이 푸리에 해석의 힘입니다.
+
+## 푸리에 급수
+
+$2\pi$마다 되풀이되는 함수를 생각합니다. $e^{ix}=\cos x+i\sin x$이고, $e_n(x)=e^{inx}$이라 합시다($n$은 정수). 내적을 $\langle f,g\rangle=\frac1{2\pi}\int_{-\pi}^\pi f\bar g$로 정하면
+$$\langle e_m,e_n\rangle=\frac1{2\pi}\int_{-\pi}^\pi e^{i(m-n)x}dx=\begin{cases}1&(m=n)\\0&(m\ne n)\end{cases}$$
+이므로 $e_n$들은 정규직교집합입니다.
+
+::: {#def-fseries}
+## 푸리에 계수
+$f\in L^1[-\pi,\pi]$에 대해 $\hat f(n)=\frac1{2\pi}\int_{-\pi}^\pi f(x)e^{-inx}dx$를 **푸리에 계수**라 하고, $S_Nf(x)=\sum_{|n|\le N}\hat f(n)e^{inx}$를 **부분합**이라 한다.
+:::
+
+계단 모양의 함수에서 부분합을 보세요. 물결 몇 개로 네모난 모양에 다가갑니다.
+
+```{=html}
+<div class="lab" id="foulab">
+  <svg viewBox="0 0 520 260" role="img" aria-label="계단함수와 푸리에 급수의 부분합"><g id="fo-g"></g></svg>
+  <div class="row-ctl"><label for="fo-n">N</label><input id="fo-n" type="range" min="1" max="61" step="2" value="7"><output id="fo-o" style="min-width:2em;font-weight:700"></output></div>
+  <div class="read" id="fo-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),X=x=>260+78*x,Y=y=>130-82*y;
+  function draw(){
+    const N=+$('fo-n').value,S=x=>{let s=0;for(let k=1;k<=N;k+=2)s+=Math.sin(k*x)/k;return 4/Math.PI*s};let d='',M=0,E=0;
+    for(let i=0;i<=1300;i++){const x=-3.25+6.5*i/1300,y=S(x);d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}
+    for(let i=1;i<2000;i++){const x=Math.PI*i/2000,y=S(x);M=Math.max(M,y);E+=(y-1)**2/2000}
+    const P=Math.PI;$('fo-g').innerHTML=`<line x1="0" x2="520" y1="130" y2="130" stroke="#b9bcbe"/><path d="M${X(-3.25)} ${Y(1)}H${X(-P)}M${X(-P)} ${Y(-1)}H${X(0)}M${X(0)} ${Y(1)}H${X(P)}M${X(P)} ${Y(-1)}H${X(3.25)}" stroke="#1b1b1b" stroke-width="2.5"/><path d="${d}" fill="none" stroke="#c2513b" stroke-width="2"/>`;
+    $('fo-o').value=N;$('fo-t').textContent=`차이의 제곱의 평균은 ${E.toFixed(4)}입니다. 가장 높은 곳의 값은 ${M.toFixed(3)}입니다. 이 값은 N을 키워도 약 1.179 아래로 내려가지 않습니다.`;
+  }
+  $('fo-n').addEventListener('input',draw);draw();
+})();
+</script>
+```
+
+제곱의 평균으로 재면 차이가 $0$으로 가지만, 끊어진 곳 근처에서는 언제나 끊어진 높이의 약 $9\%$만큼 튀어 오릅니다(**깁스 현상**). 어떤 뜻으로 수렴하는지를 조심해서 말해야 합니다.
+
+## 평균을 내면 잘 수렴한다
+
+부분합 $S_0f,S_1f,\dots$ 대신 그 평균 $\sigma_Nf=\frac1N\sum_{k=0}^{N-1}S_kf$를 봅시다.
+
+::: {#thm-fejer}
+## 페예르 정리
+$f$가 연속이고 $2\pi$마다 되풀이되면 $\sigma_Nf$는 $f$로 균등수렴한다.
+:::
+
+::: {.proof}
+핵으로 쓰기
+
+:   $S_kf(x)=\frac1{2\pi}\int f(x-y)\sum_{|n|\le k}e^{iny}dy$이므로 $\sigma_Nf(x)=\frac1{2\pi}\int_{-\pi}^\pi f(x-y)F_N(y)\,dy$이고
+    $$F_N(y)=\frac1N\sum_{k=0}^{N-1}\sum_{|n|\le k}e^{iny}=\frac1N\Bigl|\sum_{j=0}^{N-1}e^{ijy}\Bigr|^2=\frac1N\Bigl(\frac{\sin(Ny/2)}{\sin(y/2)}\Bigr)^2$$
+    이다. 가운데 등식은 $e^{iny}$이 두 쪽에서 모두 $1-\frac{|n|}N$의 계수로 나온다는 것이다.
+
+핵의 성질
+
+:   $F_N\ge0$이고 $\frac1{2\pi}\int F_N=1$이다($n=0$인 항만 남는다). $\delta\le|y|\le\pi$에서 $F_N(y)\le\frac1{N\sin^2(\delta/2)}\to0$이다. 즉 $F_N$은 $0$ 근처에 몰리는 무게다.
+
+수렴
+
+:   $\varepsilon>0$에 대해 균등연속의 $\delta$를 잡고 $|f|\le C$라 하면
+    $$|\sigma_Nf(x)-f(x)|\le\frac1{2\pi}\int|f(x-y)-f(x)|F_N(y)\,dy\le\varepsilon+\frac{2C}{N\sin^2(\delta/2)}$$
+    이고 오른쪽은 $x$와 상관없다. $\square$
+:::
+
+13장에서 합성곱으로 함수를 다듬은 것과 같은 방법입니다. 폭이 좁은 무게로 평균을 냈습니다.
+
+::: {#thm-l2fourier}
+## $L^2$에서의 푸리에 급수
+$\{e^{inx}\}$은 $L^2[-\pi,\pi]$의 정규직교기저다. 따라서 $f\in L^2$이면 $\|S_Nf-f\|_2\to0$이고
+$$\frac1{2\pi}\int_{-\pi}^\pi|f(x)|^2dx=\sum_{n=-\infty}^\infty|\hat f(n)|^2.$$
+:::
+
+::: {.proof}
+모든 $e_n$과 직교하는 $f\in L^2$가 $0$임을 보이면 된다([정리 14.11](14-hilbert-spaces.qmd#onb-thm)). $f$는 $e_n$들의 유한합과 모두 직교한다. 페예르 정리에 의해 연속이고 되풀이되는 함수는 이런 합으로 균등하게, 따라서 $L^2$에서 다가갈 수 있다. 콤팩트 지지를 가지는 연속함수가 $L^2(-\pi,\pi)$에서 조밀하므로([정리 13.6](13-lp-spaces.qmd#dense-thm)) $f$는 모든 $L^2$ 함수와 직교하고, 자기 자신과도 직교한다. $\square$
+:::
+
+::: {#exm-basel}
+## 제곱수의 역수의 합
+$f(x)=x$ $(-\pi<x<\pi)$의 푸리에 계수는 부분적분에 의해 $n\ne0$일 때 $\hat f(n)=\frac{(-1)^{n}i}{n}$이고 $\hat f(0)=0$이다. 파르세발 등식의 왼쪽은 $\frac1{2\pi}\int x^2=\frac{\pi^2}3$이므로 $2\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}3$, 즉
+$$1+\frac14+\frac19+\frac1{16}+\cdots=\frac{\pi^2}6.$$
+:::
+
+## 한 점에서의 수렴
+
+::: {#lem-rl}
+## 리만–르베그 보조정리
+$f\in L^1(\mathbb R)$이면 실수 $\xi$에 대해 $|\xi|\to\infty$일 때 $\int f(x)e^{-ix\xi}dx\to0$이다. 특히 $f\in L^1[-\pi,\pi]$이면 $\hat f(n)\to0$이다.
+:::
+
+::: {.proof}
+$e^{-i\pi}=-1$이므로 $x$를 $x+\frac\pi\xi$로 옮기면 $I(\xi)=\int f(x)e^{-ix\xi}dx=-\int f(x+\tfrac\pi\xi)e^{-ix\xi}dx$다. 두 식을 평균하면 $|I(\xi)|\le\frac12\int|f(x)-f(x+\frac\pi\xi)|dx$이고, 이것은 조금 옮기면 조금 변한다는 [따름정리 13.6.1](13-lp-spaces.qmd#translation-cor)에 의해 $0$으로 간다. $\square$
+:::
+
+빠르게 흔들리는 것과 곱해 적분하면 서로 지워진다는 뜻입니다.
+
+::: {#thm-pointwise}
+## 점별수렴
+$f$가 적분가능하고 $2\pi$마다 되풀이되며, 점 $x$ 근처에서 $|f(x-y)-f(x)|\le M|y|$이면 $S_Nf(x)\to f(x)$다.
+:::
+
+::: {.proof}
+등비급수의 합에서 $D_N(y)=\sum_{|n|\le N}e^{iny}=\frac{\sin((N+1/2)y)}{\sin(y/2)}$이고 $\frac1{2\pi}\int D_N=1$이다. 그러므로
+$$S_Nf(x)-f(x)=\frac1{2\pi}\int_{-\pi}^\pi\frac{f(x-y)-f(x)}{\sin(y/2)}\sin\bigl((N+\tfrac12)y\bigr)dy$$
+이다. 가정에 의해 분수는 $0$ 근처에서 유계이므로 적분가능하다. [@lem-rl]에 의해 $0$으로 간다. $\square$
+:::
+
+한 점에서 미분가능하면 그 점에서 수렴합니다. 연속이기만 하면 어떨까요? 뜻밖에도 **연속함수의 푸리에 급수가 한 점에서 발산할 수 있습니다.** 16장에서 증명합니다.
+
+::: {#prp-smoothdecay}
+## 매끄러움과 계수의 크기
+$f$가 $2\pi$마다 되풀이되고 $k$번 연속적으로 미분가능하면 $\widehat{f^{(k)}}(n)=(in)^k\hat f(n)$이다. 따라서 $|\hat f(n)|\le\frac C{|n|^k}$이고, $k\ge2$이면 푸리에 급수가 $f$로 균등수렴한다.
+:::
+
+::: {.proof}
+부분적분을 하면 되풀이되는 성질 때문에 끝점의 항이 사라진다. $|\widehat{f^{(k)}}(n)|\le\max|f^{(k)}|$다. $k\ge2$이면 $\sum|\hat f(n)|<\infty$이므로 바이어슈트라스 판정법에 의해 균등수렴하고, 극한은 [@thm-pointwise]에 의해 $f$다. $\square$
+:::
+
+**매끄러운 함수일수록 높은 주파수가 적습니다.**
+
+## 푸리에 변환
+
+되풀이되지 않는 함수에는 모든 실수 주파수가 필요합니다.
+
+::: {#def-ftransform}
+## 푸리에 변환
+$f\in L^1(\mathbb R)$에 대해 $\displaystyle\hat f(\xi)=\int_{-\infty}^\infty f(x)e^{-2\pi ix\xi}dx$를 $f$의 **푸리에 변환**이라 한다.
+:::
+
+$|\hat f(\xi)|\le\|f\|_1$이고, 지배수렴 정리에 의해 $\hat f$는 연속이며, [@lem-rl]에 의해 $|\xi|\to\infty$에서 $0$으로 갑니다.
+
+::: {#prp-ftrules}
+## 푸리에 변환의 규칙
+$f,g\in L^1$이라 하자.
+
+(가) $f(x-a)$의 변환은 $e^{-2\pi ia\xi}\hat f(\xi)$이고, $t>0$일 때 $f(tx)$의 변환은 $\frac1t\hat f(\frac\xi t)$다.
+
+(나) $f$가 연속적으로 미분가능하고 $f'\in L^1$이면 $\widehat{f'}(\xi)=2\pi i\xi\hat f(\xi)$다. $xf(x)\in L^1$이면 $\hat f$은 미분가능하고 $\hat f'(\xi)$은 $-2\pi ixf(x)$의 변환이다.
+
+(다) $\widehat{f*g}=\hat f\hat g$
+
+(라) $\int\hat fg=\int f\hat g$
+:::
+
+::: {.proof}
+(가)
+
+:   치환하면 된다.
+
+(나)
+
+:   $f(x)=f(0)+\int_0^xf'$은 $x\to\pm\infty$에서 극한을 가지고, $f\in L^1$이므로 그 극한은 $0$이다. 부분적분하면 첫 식이 나온다. 둘째 식은 적분 안에서 미분한 것이다([따름정리 12.10.2](12-lebesgue-integral.qmd#diffint-cor)).
+
+(다), (라)
+
+:   푸비니 정리로 순서를 바꾼다. (다)에서는 $e^{-2\pi ix\xi}=e^{-2\pi i(x-y)\xi}e^{-2\pi iy\xi}$으로 나누고, (라)의 양변은 모두 $\iint f(x)g(y)e^{-2\pi ixy}dx\,dy$다. $\square$
+:::
+
+::: {#exm-gaussian}
+## 가우스 함수
+$g(x)=e^{-\pi x^2}$이면 $\hat g=g$다. $g'(x)=-2\pi xg(x)$의 양변을 변환하면 (나)에 의해 $2\pi i\xi\hat g(\xi)=-i\hat g'(\xi)$, 즉 $\hat g'(\xi)=-2\pi\xi\hat g(\xi)$다. 같은 미분방정식을 만족하고 $\hat g(0)=\int e^{-\pi x^2}dx=1=g(0)$이므로 $\hat g=g$다. (가)에 의해 $e^{-\pi t^2x^2}$의 변환은 $\frac1te^{-\pi\xi^2/t^2}$이다.
+:::
+
+$t$가 커지면 함수는 좁아지고 변환은 넓어집니다. **좁은 함수일수록 많은 주파수가 필요합니다.**
+
+::: {#thm-inversion}
+## 역변환 공식
+$f,\hat f\in L^1(\mathbb R)$이면 거의 모든 $x$에서
+$$f(x)=\int_{-\infty}^\infty\hat f(\xi)e^{2\pi ix\xi}d\xi.$$
+:::
+
+::: {.proof}
+$\varepsilon>0$에 대해 $I_\varepsilon(x)=\int\hat f(\xi)e^{2\pi ix\xi}e^{-\pi\varepsilon^2\xi^2}d\xi$라 하자. $\varepsilon\to0$이면 지배수렴 정리에 의해 오른쪽 식으로 간다.
+
+한편 $\xi$의 함수 $e^{2\pi ix\xi}e^{-\pi\varepsilon^2\xi^2}$의 변환은 $\frac1\varepsilon e^{-\pi(y-x)^2/\varepsilon^2}$이므로, (라)에 의해 $I_\varepsilon(x)=\int f(y)\frac1\varepsilon e^{-\pi(x-y)^2/\varepsilon^2}dy$다. 이것은 적분이 $1$이고 폭이 $\varepsilon$인 무게로 $f$를 평균한 것이다. $y$를 $x-\varepsilon y$로 바꾸면 $\|I_\varepsilon-f\|_1\le\int e^{-\pi y^2}\|f(\cdot-\varepsilon y)-f\|_1dy$이고, 조금 옮기면 조금 변하므로 지배수렴 정리에 의해 오른쪽이 $0$으로 간다. 즉 $I_\varepsilon\to f$ $(L^1)$이다. 부분수열이 거의 모든 곳에서 $f$로 수렴하므로 두 극한이 같다. $\square$
+:::
+
+::: {#thm-plancherel}
+## 플랑셰렐 정리
+$f\in L^1\cap L^2$이면 $\|\hat f\|_2=\|f\|_2$다. 따라서 푸리에 변환은 크기를 보존하는 $L^2(\mathbb R)$에서 자신으로의 일대일 대응으로 넓어진다.
+:::
+
+::: {.proof}
+크기 보존
+
+:   $\tilde f(x)=\overline{f(-x)}$라 하면 그 변환은 $\overline{\hat f}$다. $h=f*\tilde f$는 $L^1$에 속하고 $\hat h=|\hat f|^2$이다. $h$는 연속이고 $h(0)=\int|f|^2$이다. 위의 증명처럼 $\int|\hat f(\xi)|^2e^{-\pi\varepsilon^2\xi^2}d\xi=\int h(y)\frac1\varepsilon e^{-\pi y^2/\varepsilon^2}dy$이고, $\varepsilon\to0$이면 왼쪽은 단조수렴 정리에 의해 $\int|\hat f|^2$, 오른쪽은 $h$가 유계이고 연속이므로 $h(0)=\int|f|^2$으로 간다.
+
+넓히기
+
+:   $L^1\cap L^2$은 $L^2$에서 조밀하고 크기가 보존되므로, $f_n\to f$이면 $\hat f_n$이 코시수열이고 극한을 $\hat f$로 정할 수 있다. 치역은 닫혀 있다. 또 $e^{-\pi t^2(x-a)^2}$ 꼴에 $e^{2\pi ibx}$을 곱한 함수들은 변환해도 같은 꼴이므로 모두 치역에 있다. 이들과 모두 직교하는 $u\in L^2$가 있으면, 각 $a,t$에서 $u(x)e^{-\pi t^2(x-a)^2}\in L^1$의 변환이 $0$이므로 역변환 공식에 의해 $u=0$이다. 그러므로 치역은 $L^2$ 전체다. $\square$
+:::
+
+## 두 가지 응용
+
+::: {#thm-poisson}
+## 푸아송 합 공식
+$f$가 연속이고 $|f(x)|,|\hat f(x)|\le\frac C{(1+|x|)^2}$이면 $\displaystyle\sum_{n=-\infty}^\infty f(n)=\sum_{n=-\infty}^\infty\hat f(n)$이다.
+:::
+
+::: {.proof}
+$F(x)=\sum_nf(x+n)$은 균등수렴하므로 연속이고, $1$마다 되풀이된다. $k$번째 푸리에 계수는
+$$\int_0^1F(x)e^{-2\pi ikx}dx=\sum_n\int_n^{n+1}f(x)e^{-2\pi ikx}dx=\hat f(k)$$
+이다. $\sum|\hat f(k)|<\infty$이므로 $\sum_k\hat f(k)e^{2\pi ikx}$는 연속함수로 균등수렴하고, 푸리에 계수가 $F$와 같으므로 [@thm-l2fourier]에 의해 $F$와 같다. $x=0$을 넣는다. $\square$
+:::
+
+왼쪽은 정수에서의 값의 합이고 오른쪽은 정수 주파수의 합입니다. 정수론에서 자주 쓰입니다. $f(x)=e^{-\pi tx^2}$에 쓰면 $\sum_ne^{-\pi tn^2}=\frac1{\sqrt t}\sum_ne^{-\pi n^2/t}$이라는 뜻밖의 등식을 얻습니다.
+
+::: {#thm-uncertainty}
+## 불확정성 원리
+$f$가 연속적으로 미분가능하고 $f,xf,f'\in L^2$, $f'\in L^1$이며 $\|f\|_2=1$이면
+$$\Bigl(\int x^2|f(x)|^2dx\Bigr)\Bigl(\int\xi^2|\hat f(\xi)|^2d\xi\Bigr)\ge\frac1{16\pi^2}.$$
+:::
+
+::: {.proof}
+$\int|f|^2=-\int x\,(|f|^2)'dx=-2\operatorname{Re}\int xf\bar f'dx$이다. 부분적분의 끝점에서는 $x|f(x)|^2$이 $0$으로 가는 점들을 골라 극한을 취한다($x^2|f|^2$이 적분가능하므로 그런 점들이 무한대까지 있다). 코시–슈바르츠 부등식에 의해 $1\le2\|xf\|_2\|f'\|_2$이고, 플랑셰렐 정리와 $\widehat{f'}=2\pi i\xi\hat f$에 의해 $\|f'\|_2=2\pi\|\xi\hat f\|_2$다. $\square$
+:::
+
+함수와 그 변환이 **둘 다** 좁은 곳에 몰려 있을 수는 없습니다. 양자역학에서 위치와 운동량을 동시에 정확히 알 수 없다는 원리가 이것입니다.
+
+## 연습문제
+
+::: {.exercise}
+$f(x)=|x|$ $(|x|\le\pi)$의 푸리에 급수를 구하고 $1+\frac1{9}+\frac1{25}+\cdots=\frac{\pi^2}8$임을 보여라.
+:::
+
+::: {.solution}
+$\hat f(0)=\frac\pi2$이고 $n\ne0$이면 $\hat f(n)=\frac{(-1)^n-1}{\pi n^2}$이다. 따라서 $|x|=\frac\pi2-\frac4\pi\sum_{k\text{ 홀수}}\frac{\cos kx}{k^2}$이고 균등수렴한다. $x=0$을 넣는다.
+:::
+
+::: {.exercise}
+$\mathbf1_{[-1/2,1/2]}$의 푸리에 변환을 구하고 $\int_{-\infty}^\infty\bigl(\frac{\sin\pi\xi}{\pi\xi}\bigr)^2d\xi$를 구하라.
+:::
+
+::: {.solution}
+$\int_{-1/2}^{1/2}e^{-2\pi ix\xi}dx=\frac{\sin\pi\xi}{\pi\xi}$다. 플랑셰렐 정리에 의해 적분은 $\|\mathbf1_{[-1/2,1/2]}\|_2^2=1$이다.
+:::
+
+::: {.exercise}
+$\theta$가 $2\pi$의 무리수배이면, 연속이고 $2\pi$마다 되풀이되는 $f$에 대해 $\frac1N\sum_{k=1}^Nf(k\theta)\to\frac1{2\pi}\int_{-\pi}^\pi f$임을 보여라.
+:::
+
+::: {.solution}
+$f=e_n$ $(n\ne0)$이면 왼쪽은 등비급수의 합이라 크기가 $\frac1N\cdot\frac2{|1-e^{in\theta}|}$ 이하이고 $0$으로 간다. $n=0$이면 양변이 $1$이다. 유한합에서 성립하고, 페예르 정리로 $f$를 균등하게 근사하면 모든 $f$에서 성립한다.
+:::
+
+::: {.exercise}
+$f*f=f$인 $f\in L^1(\mathbb R)$은 $0$뿐임을 보여라.
+:::
+
+::: {.solution}
+$\hat f^2=\hat f$이므로 $\hat f(\xi)$는 $0$이나 $1$이다. $\hat f$은 연속이고 무한대에서 $0$으로 가므로 항상 $0$이다. 역변환 공식에 의해 $f=0$이다.
+:::

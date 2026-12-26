@@ -6,6 +6,8 @@ local KIND = {
   lem = { "보조정리", 2 }, cor = { "따름정리", 2 }, exm = { "예", 2 },
 }
 
+local STATUS = { standard = "표준 결과", lean = "Lean 확인", claim = "원고의 주장" }
+
 local function kind_of(id)
   local k, name = id:match("^(%a+)%-(.+)$")
   if k and KIND[k] then return k, name end
@@ -30,7 +32,22 @@ function Pandoc(doc)
     return out
   end
 
+  -- 선행지식 블록: 제목은 첫 번째 머리글에서 가져온다
+  local function prereq(div)
+    local title, body = "", div.content
+    if body[1] and body[1].t == "Header" then
+      title = pandoc.utils.stringify(body[1].content)
+      body:remove(1)
+    end
+    local out = pandoc.List({ raw('<details class="prereq"><summary><span class="prereq-mark">선행지식</span> ' ..
+      title .. '</summary><div class="fold-body">') })
+    out:extend(body)
+    out:insert(raw("</div></details>"))
+    return out
+  end
+
   local function env(div)
+    if div.classes:includes("prereq") then return prereq(div) end
     if div.classes:includes("proof") then return fold(div, "증명") end
     if div.classes:includes("solution") then return fold(div, "풀이") end
     if div.classes:includes("exercise") then
@@ -57,6 +74,10 @@ function Pandoc(doc)
     if body[1] and body[1].t == "Header" then
       head:extend({ pandoc.Space(), pandoc.Span(body[1].content, { class = "env-title" }) })
       body:remove(1)
+    end
+    local st = div.attributes.status
+    if st then
+      head:insert(pandoc.Span(assert(STATUS[st], "알 수 없는 상태: " .. st), { class = "status status-" .. st }))
     end
     body:insert(1, pandoc.Div(pandoc.Para(head), { class = "env-head" }))
     return pandoc.Div(body, pandoc.Attr(id, { "env", "env-" .. k }))

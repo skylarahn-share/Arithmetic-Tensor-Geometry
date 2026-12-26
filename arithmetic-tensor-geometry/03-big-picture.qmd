@@ -50,7 +50,7 @@ $$(Y\text{를 }n\text{벌 만든 것})=Z+G+L$$
 로 쓰자. $G$는 $2^q$로 나누어떨어지는 오차, $L$은 상대적으로 작은 오차이고, $Z$의 성분은 $2^b$을 곱하면 정수가 되는 분수다. $n$이 커질 때 $b/q$와 $L$의 상대적인 크기가 $0$으로 가면, $Z$의 가격은 벌마다 $Y$의 가격보다 거의 줄지 않는다.
 :::
 
-특히 정삼각형의 세 꼭짓점이 $n$비트를 나누는 일은 두 오차를 함께 허용해도 $\frac32n$보다 눈에 띄게 싸지지 않습니다. 이것이 [산술 텐서 기하학 원고](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md)의 중심 정리입니다. 정확한 문장은 11장에서 다룹니다.
+특히 정삼각형의 세 꼭짓점이 $n$비트를 나누는 일은 두 오차를 함께 허용해도 $\frac32n$보다 눈에 띄게 싸지지 않습니다. 이것이 [산술 텐서 기하학 원고](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md)의 중심 정리입니다. 정확한 문장은 [11장](11-two-errors.qmd)에서 다룹니다.
 
 ## 곱 공식을 텐서로
 

@@ -109,7 +109,7 @@ $$\sum_pv_p(n)\log p\le\log|n|$$
 | 유클리드 가격 ([1장](01-sharing-cost.qmd)) | Lean 확인. [공개된 범위](https://github.com/openai/math/blob/main/lean/docs/379.md)는 유한차원까지이고 무한차원은 빠져 있음 |
 | 두 오차 정리 | 원고의 주장. [공개된 Lean의 범위](https://github.com/openai/math/blob/main/lean/docs/382.md)에 일반적인 텐서 하한은 들어 있지 않음 |
 | 아델 비교 정리 | 원고의 주장. 공개된 Lean의 범위 설명에 따로 적혀 있지 않음 |
-| 행렬곱 지수 9/4 | Lean 확인. [나눗셈을 쓰지 않는 계산](https://github.com/openai/math/blob/main/lean/docs/107.md)에 대한 것 |
+| 행렬곱 지수 9/4 | Lean 확인. [공개된 범위](https://github.com/openai/math/blob/main/lean/docs/379.md)에 따르면 나눗셈을 허용해도 지수는 같음 |
 | 확장 리만 가설, abc 추측, 샤누엘 추측 | Lean 증명이 공개되었고, [외부 수학자가 다시 실행해 통과함](https://en.wikipedia.org/wiki/Arithmetic_tensor_geometry) |
 | 그 밖의 응용 | 응용마다 Lean이 다루는 범위가 다름 |
 

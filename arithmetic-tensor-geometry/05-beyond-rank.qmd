@@ -1,0 +1,211 @@
+---
+title: "[5장]{.chapter-no} 랭크만으로는 부족하다"
+pagetitle: "5장 랭크만으로는 부족하다"
+chapter: 5
+jupyter: python3
+---
+
+1장에서는 직선으로 잘라 랭크를 재는 것만으로 하한 $\frac32$를 얻었습니다. 그렇다면 랭크만 잘 재면 충분하지 않을까요? 이 장의 답은 **아니오**입니다. 어디를 잘라도 랭크가 똑같은데 비용은 전혀 다른 두 텐서를 만들고, 무엇이 더 필요한지 찾습니다.
+
+## 자르고 랭크 재기
+
+::: {#def-cut}
+## 펼침 랭크
+$S$를 비어 있지 않은 두 부분 $A$와 $B$로 나누자. $A$에 있는 첨자들을 하나로 묶어 행으로, $B$에 있는 첨자들을 하나로 묶어 열로 보면 텐서 $T$는 행렬이 된다. 이를 $T$의 **펼침**이라 하고, 그 랭크를 **펼침 랭크** $\operatorname{rk}_{A|B}(T)$라 한다.
+:::
+
+::: {#prp-flat status="standard"}
+## 펼침 랭크의 성질
+모든 자름 $A|B$에 대해 $\operatorname{rk}=\operatorname{rk}_{A|B}$는 다음을 만족한다.
+
+(가) $X\le Y$이면 $\operatorname{rk}(X)\le\operatorname{rk}(Y)$다.
+
+(나) $\operatorname{rk}(X\otimes Y)=\operatorname{rk}(X)\operatorname{rk}(Y)$
+
+(다) $\operatorname{rk}(X\oplus Y)=\operatorname{rk}(X)+\operatorname{rk}(Y)$
+
+(라) $\operatorname{rk}(D_S(d))=d$이고, 전선 $E_{xy}(d)$의 펼침 랭크는 $x,y$가 갈라지면 $d$, 아니면 $1$이다.
+:::
+
+::: {.proof}
+(가)
+
+:   제한은 펼친 행렬의 왼쪽과 오른쪽에 행렬을 곱하는 일이다. 랭크는 늘지 않는다.
+
+(나)
+
+:   두 점의 경우로 보면([명제 4.8](04-tensors.qmd#tworank-prp)) 랭크가 $r$인 행렬은 전선 $E(r)$과 서로 제한이다. $E(r)\otimes E(s)=E(rs)$이므로 곱의 랭크는 $rs$다.
+
+(다)
+
+:   펼친 행렬이 대각선에 두 블록이 놓인 행렬이 되므로 랭크가 더해진다.
+
+(라)
+
+:   $D_S(d)$를 펼치면 $d\times d$ 단위행렬에 $0$인 행과 열을 덧붙인 것이다. 갈라지지 않은 전선은 한쪽에 모두 있으므로 펼치면 열이 하나인 행렬이다. $\square$
+:::
+
+그래서 $T\le N$인 네트워크 $N$의 전선들이 어떻게 놓여야 하는지에 대해, 자름마다 조건이 하나씩 나옵니다. 1장의 증명이 이것을 모든 직선에 대해 평균한 것이었습니다.
+
+## 텐서 랭크
+
+::: {#def-trank}
+## 텐서 랭크
+$T$를 단순텐서 $r$개의 합으로 쓸 수 있는 가장 작은 $r$을 $T$의 **텐서 랭크**라 하고 $\mathbf R(T)$로 쓴다.
+:::
+
+::: {#prp-trank status="standard"}
+## 텐서 랭크와 공유 라벨
+$\mathbf R(T)\le r$이라는 것은 $T\le D_S(r)$이라는 것과 같다. 따라서 모든 펼침 랭크는 텐서 랭크 이하다.
+:::
+
+::: {.proof}
+제한이면 랭크가 $r$ 이하다
+
+:   $T=(\bigotimes_xA_x)D_S(r)=\sum_{j=1}^r\bigotimes_xA_xe_j$이므로 단순텐서 $r$개의 합이다.
+
+랭크가 $r$ 이하이면 제한이다
+
+:   $T=\sum_{j=1}^r\bigotimes_xv_x^{(j)}$이면 각 점에서 $A_xe_j=v_x^{(j)}$로 정한다.
+
+펼침 랭크
+
+:   $T\le D_S(r)$이면 [@prp-flat]에 의해 $\operatorname{rk}(T)\le\operatorname{rk}(D_S(r))=r$이다. $\square$
+:::
+
+행렬에서는 텐서 랭크와 펼침 랭크가 같습니다. 세 점부터는 달라집니다.
+
+::: {#prp-w status="standard"}
+## 랭크가 숨기는 차이
+세 점에 배치된 두 텐서
+$$\begin{aligned}D&=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2\\W&=e_2\otimes e_1\otimes e_1+e_1\otimes e_2\otimes e_1+e_1\otimes e_1\otimes e_2\end{aligned}$$
+는 모든 펼침 랭크가 $2$로 같다. 그러나 $\mathbf R(D)=2$이고 $\mathbf R(W)=3$이다.
+:::
+
+::: {.prereq}
+## 대각화되지 않는 행렬
+$\begin{bmatrix}0&0\\1&0\end{bmatrix}$은 제곱하면 $O$이지만 그 자신은 $O$가 아닙니다. 대각화된다면 고윳값이 모두 $0$이므로 $O$여야 하니, 대각화할 수 없습니다.
+
+**여기서 쓰이는 곳.** 텐서 랭크가 $2$라면 두 단면이 동시에 대각화되어야 합니다. $W$의 단면에서는 바로 이 행렬이 나타나 모순이 됩니다.
+
+자세한 내용은 [선형대수 8장](../linear-algebra/08-eigenvalues.qmd)에 있습니다.
+:::
+
+::: {.proof}
+펼침 랭크
+
+:   $D$는 [@prp-flat]의 (라)에서 나온다. $W$를 첫째 점과 나머지로 펼치면 행은 $e_1$일 때 $e_2\otimes e_1+e_1\otimes e_2$, $e_2$일 때 $e_1\otimes e_1$이다. 둘은 독립이므로 랭크는 $2$다. $W$는 세 점에 대해 대칭이므로 다른 자름도 같다.
+
+$\mathbf R(W)\le3$
+
+:   단순텐서 세 개의 합으로 적혀 있다.
+
+$\mathbf R(W)\ne2$
+
+:   $W=\sum_{r=1}^2a_r\otimes b_r\otimes c_r$이라 하자. 셋째 첨자가 $k$인 단면을 $W_k$라 하고, $a_r$, $b_r$을 열로 하는 행렬을 $P$, $Q$라 하면
+    $$W_k=P\begin{bmatrix}c_{1k}&0\\0&c_{2k}\end{bmatrix}Q^{\mathsf T}$$
+    이다. 실제로 $W_1=\begin{bmatrix}0&1\\1&0\end{bmatrix}$, $W_2=\begin{bmatrix}1&0\\0&0\end{bmatrix}$이다. $W_1$이 가역이므로 $P,Q$와 가운데 대각행렬도 가역이고, $W_1^{-1}W_2$는 대각행렬과 닮았다. 그런데
+    $$W_1^{-1}W_2=\begin{bmatrix}0&0\\1&0\end{bmatrix}$$
+    은 대각화되지 않으므로 모순이다. 펼침 랭크가 $2$이므로 $\mathbf R(W)=1$도 아니다. $\square$
+:::
+
+## 랭크는 같고 비용은 다르다
+
+$D$와 $W$의 차이는 작아 보입니다. 차이가 얼마든지 커지는 예를 원고에서 가져와 봅시다. 한 변이 $1$인 정삼각형의 세 꼭짓점에
+$$Y=\sum_{j=1}^de_j\otimes e_j\otimes e_j,\qquad U=\sum_{j=2}^d\big(e_1\otimes e_j\otimes e_j+e_j\otimes e_1\otimes e_j+e_j\otimes e_j\otimes e_1\big)$$
+를 놓습니다. $Y$는 세 점이 나누는 공유 라벨입니다.
+
+```{python}
+#| label: fig-uy
+#| fig-cap: "왼쪽: $U$는 세 경우의 합이고, 각 경우에는 전선 하나만 쓴다. 오른쪽: $Y$는 세 점이 하나의 라벨을 함께 나눈다."
+#| fig-alt: "변 하나씩만 강조된 삼각형 세 개의 합과, 전체가 칠해진 삼각형"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+T = np.array([[0, 0], [1, 0], [.5, 3**.5 / 2]])
+fig, ax = plt.subplots(figsize=(9, 2.3)); ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-.9, 7.3); ax.set_ylim(-.25, 1.15)
+for i in range(3):
+    P = T + [1.6 * i, 0]; ax.plot(*np.vstack([P, P[:1]]).T, color="#c9cdd1", lw=1.3, zorder=0)
+    a, b = P[i], P[(i + 1) % 3]; ax.plot([a[0], b[0]], [a[1], b[1]], color=BLUE, lw=5, zorder=1); ax.plot(*P.T, "o", color="black", ms=9, zorder=3)
+    if i < 2: ax.text(1.3 + 1.6 * i, .4, "$+$", fontsize=18, ha="center", va="center")
+ax.text(-.55, .4, "$U\\ =$", fontsize=17, ha="center", va="center")
+P = T + [6.1, 0]; ax.fill(*P.T, color=RED, alpha=.18); ax.plot(*np.vstack([P, P[:1]]).T, color=RED, lw=2.5); ax.plot(*P.T, "o", color="black", ms=9, zorder=3)
+ax.text(5.55, .4, "$Y\\ =$", fontsize=17, ha="center", va="center")
+plt.tight_layout(); plt.show()
+```
+
+::: {#prp-uy status="standard"}
+## 모든 자름에서 같은 두 텐서
+(가) $Y$와 $U$의 모든 펼침 랭크는 $d$다.
+
+(나) $U$는 비용이 $\log_2(d-1)$인 네트워크 세 개로 만든 텐서들의 합이다.
+
+(다) $Y$를 만드는 네트워크 하나의 비용은 $\frac32\log_2d$ 이상이다.
+:::
+
+::: {.proof}
+(가)
+
+:   $Y$는 공유 라벨이므로 $d$다. $U$를 첫째 점과 나머지로 펼치면 행은
+    $$e_1:\ \sum_{j\ge2}e_j\otimes e_j,\qquad e_j\ (j\ge2):\ e_1\otimes e_j+e_j\otimes e_1$$
+    이다. $d$개의 행이 모두 $\mathbf 0$이 아니고 서로 다른 자리에만 성분이 있으므로 독립이다. $U$는 대칭이므로 다른 자름도 같다.
+
+(나)
+
+:   $\sum_{j\ge2}e_1\otimes e_j\otimes e_j$는 둘째와 셋째 점을 잇는 $d-1$가지 값의 전선이고, 첫째 점에는 정해진 벡터 $e_1$이 있을 뿐이다. 나머지 두 항도 같다.
+
+(다)
+
+:   1장의 [정리 1.5](01-sharing-cost.qmd#lower-thm)의 증명은 $\log_2d$가 정수가 아니어도 그대로 성립한다. $\square$
+:::
+
+$d$가 크면 $\frac32\log_2d$는 $\log_2(d-1)$보다 훨씬 큽니다. 그런데 펼침 랭크로는 $Y$와 $U$를 구별할 수 없습니다. **"네트워크 세 개의 합"을 허용하는 순간 1장의 논법이 무너지는 것입니다.** 합하는 네트워크마다 다른 변을 쓰면, 어느 자름에서 재도 랭크가 넉넉해 보이기 때문입니다.
+
+실제 계산에서는 여러 결과를 더하는 일이 늘 일어납니다. 그래서 합까지 다룰 수 있는 양이 필요합니다.
+
+## 평균을 내면 안 될까
+
+자름마다 랭크가 하나씩 있으니 평균을 내 보고 싶어집니다. 로그의 평균, 즉 기하평균을 써 봅시다. 곱에 대해서는 잘 맞습니다. 문제는 직합입니다.
+
+::: {#prp-mean status="standard"}
+## 랭크의 평균은 직합에서 더해지지 않는다
+정사각형의 네 꼭짓점에서 가로 변 하나에 놓은 전선을 $X=E(2)$, 세로 변 하나에 놓은 전선을 $X'=E(2)$라 하자. 세로로 자른 랭크와 가로로 자른 랭크의 기하평균을 $\mu$라 하면
+$$\mu(X)=\mu(X')=\sqrt2,\qquad\mu(X\oplus X')=3\ne2\sqrt2.$$
+:::
+
+::: {.proof}
+가로 전선은 세로로 자를 때만 끊어지므로 두 랭크는 $(2,1)$이고, 세로 전선은 $(1,2)$다. 기하평균은 모두 $\sqrt2$다. 직합에서는 랭크가 더해져 $(3,3)$이므로 기하평균은 $3$이다. $\square$
+:::
+
+직합에서 더해지지 않으면 합의 비용을 제대로 어림할 수 없습니다. 합은 직합의 제한이기 때문입니다([명제 4.7](04-tensors.qmd#restrict-prp)). 우리가 찾는 양의 조건을 정리하면 다음과 같습니다.
+
+1. 제한에서 늘지 않는다.
+2. 텐서곱에서 곱해진다.
+3. 직합에서 더해진다.
+
+펼침 랭크는 셋을 모두 만족하지만 한 자름밖에 보지 못합니다. **여러 방향을 한꺼번에 보면서 셋을 모두 만족하는 양**이 있을까요? 다음 장의 주제입니다.
+
+## 연습문제
+
+::: {.exercise}
+$d_1\times d_2\times d_3$ 텐서의 텐서 랭크는 $d_1d_2$ 이하임을 보여라.
+:::
+
+::: {.solution}
+$T=\sum_{i,j}e_i\otimes e_j\otimes\big(\sum_kT_{ijk}e_k\big)$이므로 단순텐서 $d_1d_2$개의 합이다.
+:::
+
+::: {.exercise}
+[@prp-w]의 $D$는 $W$의 제한이 아님을 보여라.
+:::
+
+::: {.solution}
+$D=(A_1\otimes A_2\otimes A_3)W$라 하자. $D$의 모든 펼침 랭크가 $2$이므로 $2\times2$ 행렬 $A_1,A_2,A_3$은 모두 랭크가 $2$, 즉 가역이다. 그러면 $W=(A_1^{-1}\otimes A_2^{-1}\otimes A_3^{-1})D$가 되어 $\mathbf R(W)\le2$이고 모순이다. 두 텐서는 어느 쪽도 다른 쪽으로 바꿀 수 없다.
+:::
+
+::: {.exercise}
+[@prp-uy]의 $U$에 대해 $\mathbf R(U)\le3(d-1)$임을 보여라.
+:::
+
+::: {.solution}
+$U$는 $d-1$가지 $j$마다 단순텐서 세 개의 합이다.
+:::

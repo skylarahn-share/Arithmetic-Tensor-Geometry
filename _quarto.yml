@@ -64,9 +64,13 @@ website:
           - text: "3. 둘을 합치면"
             href: arithmetic-tensor-geometry/03-big-picture.qmd
           - text: "4. 텐서를 점 위에 놓기"
+            href: arithmetic-tensor-geometry/04-tensors.qmd
           - text: "5. 랭크만으로는 부족하다"
+            href: arithmetic-tensor-geometry/05-beyond-rank.qmd
           - text: "6. 스펙트럼 점"
-          - text: "7. 첫 응용"
+            href: arithmetic-tensor-geometry/06-spectral-points.qmd
+          - text: "7. 첫 응용: 행렬의 곱셈"
+            href: arithmetic-tensor-geometry/07-matrix-multiplication.qmd
           - text: "8. 비용은 평균 너비다"
           - text: "9. 거리에서 곡률로"
           - text: "10. 평평한 공간은 왜 있는가"

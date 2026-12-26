@@ -1,0 +1,234 @@
+---
+title: "[4장]{.chapter-no} 텐서를 점 위에 놓기"
+pagetitle: "4장 텐서를 점 위에 놓기"
+chapter: 4
+jupyter: python3
+---
+
+1장에서는 "각 점에서 마음껏 계산해도 된다"는 규칙으로 네트워크를 설명했습니다. 이 장에서는 그 규칙을 정확한 수학으로 바꿉니다. 정보는 **텐서**가 되고, 각 점에서 하는 계산은 **선형사상**이 됩니다. 1장의 전선과 네트워크도 여기서 다시 정의합니다.
+
+2부는 선형대수를 배운 독자를 위한 부분입니다. 수는 체 $F$에서 고릅니다. 실수나 복소수라고 생각하고 읽어도 됩니다.
+
+## 텐서
+
+행렬은 수를 두 방향으로 늘어놓은 표입니다. 방향을 셋 이상으로 늘린 것이 텐서입니다.
+
+::: {.prereq}
+## 기저와 좌표
+$F^d$의 표준기저를 $e_1,\dots,e_d$라 하면 모든 벡터는 $\sum_iv_ie_i$로 한 가지 방법으로 쓸 수 있습니다. 선형사상은 기저벡터가 가는 곳만 정하면 하나로 정해집니다.
+
+**여기서 쓰이는 곳.** 텐서를 기저의 곱 $e_i\otimes e_j\otimes e_k$의 합으로 쓰고, 선형사상은 "$e_i$를 어디로 보내는가"로 설명합니다.
+
+자세한 내용은 [선형대수 4장](../linear-algebra/04-basis-dimension.qmd)과 [6장](../linear-algebra/06-linear-maps.qmd)에 있습니다.
+:::
+
+::: {#def-tensor}
+## 텐서와 텐서곱
+첨자가 $k$개인 배열 $T=[T_{i_1i_2\cdots i_k}]$를 $k$차 **텐서**라 한다. $j$번째 첨자가 $1$부터 $d_j$까지 움직이면, 이런 텐서 전체는 $d_1d_2\cdots d_k$차원 벡터공간이고 이를 $F^{d_1}\otimes\cdots\otimes F^{d_k}$로 쓴다.
+
+벡터 $v^{(1)},\dots,v^{(k)}$의 **텐서곱** $v^{(1)}\otimes\cdots\otimes v^{(k)}$는 성분이 $v^{(1)}_{i_1}v^{(2)}_{i_2}\cdots v^{(k)}_{i_k}$인 텐서다. 이런 꼴의 텐서를 **단순텐서**라 한다.
+:::
+
+기저벡터의 텐서곱 $e_{i_1}\otimes\cdots\otimes e_{i_k}$는 한 자리만 $1$이고 나머지는 $0$인 배열입니다. 따라서 모든 텐서는
+$$T=\sum T_{i_1\cdots i_k}\,e_{i_1}\otimes\cdots\otimes e_{i_k}$$
+로 쓸 수 있습니다. $1$차 텐서는 벡터, $2$차 텐서는 행렬이고, $u\otimes v$는 행렬 $uv^{\mathsf T}$입니다.
+
+::: {#exm-ghz status="standard"}
+## 같은 값을 나누어 가진 텐서
+$e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2$는 $2\times2\times2$ 배열이다. 세 첨자가 모두 같은 자리만 $1$이다. 첨자 하나를 보면 나머지 둘을 알 수 있다. 1장의 "함께 켜지고 함께 꺼지는 램프 셋"이 바로 이것이다.
+:::
+
+## 점 위에 놓기
+
+산술 텐서 기하학은 텐서의 첨자마다 **평면의 점**을 하나씩 정합니다. 어떤 첨자끼리 한자리에 모여 있는지, 떨어져 있다면 얼마나 먼지를 기억하기 위해서입니다.
+
+::: {#def-placed}
+## 배치된 텐서
+유한한 점들의 집합 $S$를 정하고 텐서의 각 첨자를 $S$의 점에 하나씩 놓은 것을 $S$에 **배치된 텐서**라 한다. 같은 점에 놓인 첨자들은 하나로 묶어, 그 점에 있는 하나의 큰 벡터공간의 첨자로 본다. 첨자가 없는 점에는 $1$차원 공간 $F$가 있다고 본다.
+:::
+
+그래서 $S=\{x_1,\dots,x_k\}$에 배치된 텐서는 점마다 벡터공간 $V_x$가 하나씩 있는 $k$차 텐서 $T\in\bigotimes_{x\in S}V_x$입니다.
+
+::: {#def-label}
+## 공유 라벨과 전선
+$S$의 부분집합 $I\ne\varnothing$에 대해
+$$D_I(d)=\sum_{j=1}^d\ \bigotimes_{x\in I}e_j$$
+를 $I$가 함께 나누는 $d$가지 값의 **공유 라벨**이라 한다. $I$에 속하지 않는 점에는 $1$을 놓는다. $I=\{x,y\}$이면 **전선**이라 하고 $E_{xy}(d)$로 쓴다.
+:::
+
+전선 $E_{xy}(d)=\sum_je_j\otimes e_j$는 행렬로 보면 $d\times d$ 단위행렬입니다.
+
+::: {#def-ops}
+## 배치된 텐서의 곱과 직합
+같은 $S$에 배치된 텐서 $X\in\bigotimes_xV_x$, $Y\in\bigotimes_xW_x$에 대해
+
+- **텐서곱** $X\otimes Y\in\bigotimes_x(V_x\otimes W_x)$는 두 배열의 성분을 곱한 것이고, 각 점에서 두 첨자를 묶는다.
+- **직합** $X\oplus Y\in\bigotimes_x(V_x\oplus W_x)$는 모든 점에서 $X$와 $Y$에 서로 다른 칸을 준 것이다. 두 텐서의 칸이 섞인 자리는 모두 $0$이다.
+
+$X^{\otimes n}$은 $X$를 $n$번 텐서곱한 것이다.
+:::
+
+텐서곱은 **두 일을 함께 하는 것**, 직합은 **둘 중 하나를 고르는 것**입니다.
+
+::: {#prp-labelops status="standard"}
+## 공유 라벨의 곱과 직합
+첨자의 이름을 바꾸면 $D_S(a)\otimes D_S(b)=D_S(ab)$이고 $D_S(a)\oplus D_S(b)=D_S(a+b)$다.
+:::
+
+::: {.proof}
+곱
+
+:   $D_S(a)\otimes D_S(b)=\sum_{i,j}\bigotimes_x(e_i\otimes e_j)$다. 쌍 $(i,j)$는 $ab$개이고, 모든 점이 같은 쌍을 가진다. 쌍에 $1$부터 $ab$까지 번호를 붙이면 $D_S(ab)$다.
+
+직합
+
+:   모든 점에서 앞의 $a$칸은 첫째, 뒤의 $b$칸은 둘째 텐서가 쓴다. 칸을 이어서 번호를 붙이면 $D_S(a+b)$다. $\square$
+:::
+
+## 제한: 각 점에서 따로 계산하기
+
+::: {#def-restrict}
+## 제한
+$S$에 배치된 텐서 $X,Y$에 대해, 점마다 선형사상 $A_x$가 있어
+$$X=\Big(\bigotimes_{x\in S}A_x\Big)Y$$
+이면 $X$를 $Y$의 **제한**이라 하고 $X\le Y$로 쓴다. 즉 각 점에서 따로 선형사상을 적용해 $Y$에서 $X$를 만들 수 있다는 뜻이다.
+:::
+
+$\bigotimes_xA_x$는 단순텐서 $\bigotimes_xv_x$를 $\bigotimes_xA_xv_x$로 보내는 선형사상입니다. **한 점의 사상은 다른 점의 첨자를 볼 수 없다**는 것이 핵심입니다.
+
+::: {#prp-restrict status="standard"}
+## 제한의 성질
+(가) $X\le X$이고, $X\le Y$, $Y\le Z$이면 $X\le Z$다.
+
+(나) $X\le Y$, $X'\le Y'$이면 $X\otimes X'\le Y\otimes Y'$이고 $X\oplus X'\le Y\oplus Y'$이다.
+
+(다) $X$와 $X'$이 같은 공간의 텐서이면 $X+X'\le X\oplus X'$이다.
+:::
+
+::: {.proof}
+(가)
+
+:   항등사상을 쓰고, 두 번의 사상을 합성한다.
+
+(나)
+
+:   각 점에서 $A_x\otimes A_x'$과 $A_x\oplus A_x'$을 쓴다.
+
+(다)
+
+:   각 점에서 $V_x\oplus V_x\to V_x$, $(v,v')\mapsto v+v'$을 적용하자. 두 칸을 겹치는 사상이다. $X\oplus X'$에는 칸이 섞인 성분이 없으므로 결과는 정확히 $X+X'$이다. $\square$
+:::
+
+점이 둘뿐이면 제한은 이미 아는 개념입니다.
+
+::: {#prp-tworank status="standard"}
+## 두 점에서는 랭크가 전부다
+$S=\{x,y\}$이면 배치된 텐서는 행렬이고, $X\le Y$라는 것은 $\operatorname{rank}X\le\operatorname{rank}Y$라는 것과 같다.
+:::
+
+::: {.proof}
+한쪽
+
+:   $X=(A\otimes B)Y$를 행렬로 쓰면 $X=AYB^{\mathsf T}$다. [명제 5.10](../linear-algebra/05-rank.qmd#rankprod-prp)에 의해 랭크는 늘지 않는다.
+
+다른 쪽
+
+:   행연산과 열연산으로 $Y$를 $r=\operatorname{rank}Y$인 단위행렬 $E_{xy}(r)$로 바꿀 수 있고 되돌릴 수도 있다. $X$도 $E_{xy}(\operatorname{rank}X)$와 서로 제한이다. $\operatorname{rank}X\le r$이면 앞의 칸만 남기는 사상으로 $E_{xy}(\operatorname{rank}X)\le E_{xy}(r)$이다. $\square$
+:::
+
+점이 셋 이상이면 이렇게 간단하지 않습니다. 다음 장에서 봅니다.
+
+## 전선은 첨자를 옮긴다
+
+```{python}
+#| label: fig-move
+#| fig-cap: "왼쪽: 점 $x$에 첨자 $i$가 있는 텐서 $T$와, $x$에서 $y$로 가는 전선. 오른쪽: $x$에 모인 두 첨자가 같을 때만 남기면 첨자 $i$가 $y$로 옮겨진다."
+#| fig-alt: "텐서의 첨자가 전선을 따라 x에서 y로 옮겨지는 그림"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 2.6))
+for ax in axs: ax.set_xlim(-.7, 4.3); ax.set_ylim(-.75, 1.75); ax.set_aspect("equal"); ax.axis("off")
+def dot(ax, p, n, c="black"):
+    ax.plot(*p, "o", color=c, ms=10, zorder=4); ax.text(p[0], p[1] - .38, n, ha="center", va="center", fontsize=15)
+def box(ax): ax.text(.6, 1.35, "$T$", ha="center", va="center", fontsize=17, zorder=5, bbox=dict(boxstyle="square,pad=.35", fc="#f2f2f0", ec="black"))
+ax = axs[0]; box(ax); ax.plot([.6, 1.15], [1.1, .12], color="black", lw=2); ax.plot([1.35, 3.6], [0, 0], color=RED, lw=4)
+ax.text(.62, .55, "$i$", fontsize=16); ax.text(2.45, .2, "$j$", fontsize=16, color=RED)
+ax.add_patch(plt.Circle((1.25, 0), .3, fc="none", ec=GRAY, ls="--")); ax.plot(1.15, 0, "o", color="black", ms=7, zorder=4); ax.plot(1.37, 0, "o", color=RED, ms=7, zorder=4)
+ax.text(1.25, -.52, "$x$", ha="center", fontsize=15); dot(ax, (3.6, 0), "$y$", RED)
+ax = axs[1]; box(ax); ax.plot([.75, 3.55], [1.25, .05], color="black", lw=2); ax.text(2.2, .85, "$i$", fontsize=16)
+ax.plot(1.25, 0, "o", color="white", mec=GRAY, ms=8); ax.text(1.25, -.52, "$x$", ha="center", fontsize=15); dot(ax, (3.6, 0), "$y$")
+plt.tight_layout(); plt.show()
+```
+
+::: {#prp-move status="standard"}
+## 전선으로 첨자 옮기기
+텐서 $T$의 $d$차원 첨자 하나가 점 $x$에 있다고 하자. 그 첨자만 $y$로 옮긴 텐서를 $T'$이라 하면
+$$T'\le T\otimes E_{xy}(d).$$
+:::
+
+::: {.proof}
+$T=\sum_i(e_i)_x\otimes T_i$로 쓰자. $T_i$는 나머지 첨자의 텐서이고, 아래첨자 $x$는 놓인 점을 뜻한다. 그러면
+$$T\otimes E_{xy}(d)=\sum_{i,j}(e_i\otimes e_j)_x\otimes T_i\otimes(e_j)_y$$
+이다. 점 $x$에서 $e_i\otimes e_j$를 $i=j$이면 $1$로, 아니면 $0$으로 보내는 선형사상을 적용하면
+$$\sum_iT_i\otimes(e_i)_y=T'$$
+이 남는다. 이 사상은 $x$에 있는 두 첨자만 보았으므로 제한이다. $\square$
+:::
+
+::: {#prp-copy status="standard"}
+## 전선으로 라벨 복사하기
+$s\in I$이고 $z\notin I$이면 $D_{I\cup\{z\}}(d)\le D_I(d)\otimes E_{sz}(d)$다.
+:::
+
+::: {.proof}
+$D_I(d)\otimes E_{sz}(d)$에서 점 $s$에는 $e_i\otimes e_j$가, $z$에는 $e_j$가 있다. 점 $s$에서 $e_i\otimes e_j$를 $i=j$이면 $e_i$로, 아니면 $0$으로 보내면 모든 점이 같은 $e_i$를 갖는 항만 남는다. $\square$
+:::
+
+첫째는 정보를 **옮기고**, 둘째는 원래 자리에도 **남겨 둡니다**.
+
+## 네트워크 다시 보기
+
+::: {#def-net}
+## 네트워크와 비용
+전선들의 텐서곱
+$$N=E_{x_1y_1}(d_1)\otimes\cdots\otimes E_{x_ky_k}(d_k)$$
+를 **네트워크**라 하고, 그 **비용**을 $\sum_i|x_i-y_i|\log_2d_i$로 정한다. $T\le N$이면 네트워크 $N$이 텐서 $T$를 만든다고 한다.
+:::
+
+1장의 규칙이 모두 들어 있습니다. "같은 점에서 마음껏 계산한다"는 점마다 선형사상 $A_x$를 고르는 것이고, "떨어진 점끼리는 전선으로만"은 그 사상이 다른 점의 첨자를 볼 수 없다는 것입니다. 중계점은 결과에 첨자가 남지 않은 점입니다.
+
+::: {#cor-tree status="standard"}
+## 나무 모양 네트워크
+$S$의 점들을 끊기지 않게 잇는 나무 모양 그래프의 변마다 $d$가지 값을 전달하는 전선을 놓으면 $D_S(d)$를 만들 수 있다. 중간에 $S$ 밖의 점을 거쳐도 된다.
+:::
+
+::: {.proof}
+한 점에서 시작해 변을 하나씩 따라가며 [@prp-copy]를 되풀이하면 나무의 모든 점이 라벨을 나누어 갖는다. $S$ 밖의 점에서는 모든 $e_j$를 $1$로 보내 라벨을 지운다. $\square$
+:::
+
+1장의 비용 $2$와 $\sqrt3$짜리 방법이 여기에 해당합니다. $\frac32$에 다가가는 슈트라센의 방법은 나무 모양이 아니라 삼각형의 세 변을 모두 쓰는 네트워크였습니다.
+
+## 연습문제
+
+::: {.exercise}
+$W=e_2\otimes e_1\otimes e_1+e_1\otimes e_2\otimes e_1+e_1\otimes e_1\otimes e_2$의 성분 가운데 $1$인 자리를 모두 적어라. 첨자 하나가 $1$임을 알면 나머지를 알 수 있는가?
+:::
+
+::: {.solution}
+$(2,1,1),(1,2,1),(1,1,2)$다. 첫째 첨자가 $1$이면 나머지는 $(2,1)$일 수도 $(1,2)$일 수도 있으므로 알 수 없다. 공유 라벨과 다른 점이다.
+:::
+
+::: {.exercise}
+$d'\le d$이면 $D_S(d')\le D_S(d)$임을 보여라.
+:::
+
+::: {.solution}
+모든 점에서 $e_j$를 $j\le d'$이면 그대로, 아니면 $0$으로 보낸다.
+:::
+
+::: {.exercise}
+$\mathbf 0$이 아닌 텐서 $T$에 대해 $1\le T$임을 보여라. 여기서 $1$은 $D_S(1)$이다.
+:::
+
+::: {.solution}
+$T$의 $0$이 아닌 성분 $T_{i_1\cdots i_k}=c$를 하나 고른다. 각 점에서 그 성분의 첨자에 해당하는 좌표만 읽는 선형사상 $e_i\mapsto1$ ($i=i_x$), $e_i\mapsto0$ ($i\ne i_x$)을 적용하면 $c$가 남는다. 한 점에서 $c^{-1}$을 더 곱하면 $1$이다.
+:::

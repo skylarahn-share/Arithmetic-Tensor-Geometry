@@ -273,7 +273,7 @@ $$\frac{(\text{볼록껍질의 둘레})}2\times\log_2d$$
 
 문제는 지금까지 **한 가지 정보를 나누는 경우**만 다루었다는 점입니다. 실제 계산에서는 여러 정보가 복잡하게 얽힙니다. 그런 모든 경우에 앞뒤가 맞는 가격을 매길 수 있을까요?
 
-::: {#thm-euclid status="claim"}
+::: {#thm-euclid status="lean"}
 ## 유클리드 가격
 점에 놓인 모든 텐서에 다음을 만족하는 가격을 한꺼번에 매길 수 있다.
 
@@ -285,7 +285,7 @@ $$\frac{(\text{볼록껍질의 둘레})}2\times\log_2d$$
 이런 가격에서 공유 라벨의 가격은 반드시 [@def-price]와 같다.
 :::
 
-이것이 OpenAI가 2026년 11월에 공개한 [유클리드 텐서 기하학 원고](https://github.com/openai/math/blob/main/CONTENTS.md)의 주정리를 평면의 경우로 풀어 쓴 것입니다. 원고는 평면뿐 아니라 임의 차원에서 증명했다고 주장합니다. 텐서가 무엇인지는 4장, 이 정리의 정확한 뜻은 8장에서 다룹니다.
+이것이 OpenAI가 2026년 11월에 공개한 [유클리드 텐서 기하학 원고](https://github.com/openai/math/blob/main/CONTENTS.md)의 주정리를 평면의 경우로 풀어 쓴 것입니다. 원고는 평면뿐 아니라 임의 차원에서 증명했다고 주장하며, [공개된 Lean 증명](https://github.com/openai/math/blob/main/lean/docs/379.md)은 유한차원까지를 다룹니다. 텐서가 무엇인지는 4장, 이 정리의 정확한 뜻은 8장에서 다룹니다.
 
 ## 연습문제
 

@@ -1,0 +1,228 @@
+---
+title: "[12장]{.chapter-no} 소수마다 다른 크기"
+pagetitle: "12장 소수마다 다른 크기"
+chapter: 12
+---
+
+정수 하나에는 소수마다 크기 $|n|_p$가 있습니다. 정수로 된 **행렬**에는 무엇이 있을까요? 랭크를 나머지로 바꾸어 재면 소수를 알아챌 수 있지만, 얼마나 깊이 나누어지는지는 놓칩니다. 이 장에서는 깊이까지 재는 랭크를 만들고, 행렬에 대한 곱 공식을 **끝까지 증명**합니다. 그런 다음 텐서로 넓히려면 무엇이 필요한지 적어 봅니다.
+
+12장부터 14장까지 $\log$는 **자연로그**입니다. 1비트는 $\log2$가 됩니다.
+
+## 행렬에 숨은 약수
+
+현대대수학 [명제 1.11](../abstract-algebra/01-quotient-rings.qmd#rankmod-prp)에서 정수 행렬의 랭크는 나머지를 취하면 줄 수 있다는 것을 보았습니다. 줄어드는 이유를 가장 잘 보여 주는 모양이 있습니다.
+
+::: {#thm-smith status="standard"}
+## 스미스 표준형
+$0$이 아닌 정수 행렬 $T$에 다음 연산을 되풀이하면, 대각선에 양의 정수 $d_1\mid d_2\mid\cdots\mid d_r$이 있고 나머지는 $0$인 행렬이 된다. $r=\operatorname{rank}T$다.
+
+- 두 행이나 두 열을 바꾼다.
+- 한 행이나 열에 $-1$을 곱한다.
+- 한 행이나 열에 다른 행이나 열의 정수배를 더한다.
+:::
+
+::: {.proof}
+$T$에서 연산으로 만들 수 있는 모든 행렬의 $0$이 아닌 성분 가운데 절댓값이 가장 작은 것을 $d$라 하자. 바꾸기와 부호로 $d>0$을 왼쪽 위에 둔다.
+
+첫 행과 첫 열
+
+:   첫 열의 다른 성분을 $d$로 나눈 나머지가 $0$이 아니면, 첫 행의 배수를 빼서 $d$보다 작은 양수를 만들 수 있어 모순이다. 그러므로 모두 $d$의 배수이고, 빼서 $0$으로 만들 수 있다. 첫 행도 같다.
+
+나머지 성분
+
+:   남은 부분에 $d$의 배수가 아닌 성분이 있으면, 그 행을 첫 행에 더한 뒤 같은 방법으로 $d$보다 작은 양수를 만들 수 있어 모순이다. 그러므로 남은 성분은 모두 $d$의 배수다.
+
+되풀이
+
+:   $d_1=d$로 두고 남은 부분에 같은 일을 한다. 연산은 랭크를 바꾸지 않으므로 $r$은 랭크다. $\square$
+:::
+
+2장의 $\begin{bmatrix}1&1\\1&1+p\end{bmatrix}$에서 숨은 $p$를 찾은 계산이 이것이었습니다. $d_1=1$, $d_2=p$입니다. 연산은 정수로 되돌릴 수 있으므로 **나누어떨어짐에 관한 정보를 잃지 않습니다.**
+
+$p$로 나눈 나머지를 취하면 $p$의 배수인 $d_j$가 모두 $0$이 됩니다. 그래서 $\operatorname{rank}(T\bmod p)$는 $p$로 나누어떨어지지 않는 $d_j$의 개수입니다. $d_j=p$이든 $d_j=p^{100}$이든 똑같이 하나를 잃습니다.
+
+## 깊이까지 세는 랭크
+
+::: {#def-softrank}
+## $p$에서 본 랭크
+정수 행렬 $T\ne O$의 스미스 표준형이 $d_1,\dots,d_r$이고 $\lambda>0$일 때
+$$R_{p,\lambda}(T)=\sum_{j=1}^r|d_j|_p^{\lambda}$$
+를 눈금 $\lambda$로 **$p$에서 본 랭크**라 한다.
+:::
+
+$p$로 나누어떨어지지 않는 $d_j$는 $1$로 세고, $p^m$으로 나누어떨어지는 것은 $p^{-\lambda m}$으로 셉니다. **깊이 나누어질수록 적게 셉니다.** $\lambda\to\infty$이면 $\operatorname{rank}(T\bmod p)$가 되고, $\lambda\to0$이면 보통의 랭크가 됩니다. $\lambda$는 나누어떨어짐을 얼마나 엄하게 볼지 정하는 손잡이입니다.
+
+::: {#prp-softrank status="standard"}
+## 랭크와 같은 규칙
+$p$를 고정하고 $R=R_{p,\lambda}$라 하자.
+
+(가) $R(T\otimes T')=R(T)R(T')$이고 $R(T\oplus T')=R(T)+R(T')$다.
+
+(나) $A$가 정수 행렬이면 $R(AT)\le R(T)$이고 $R(TA)\le R(T)$다.
+:::
+
+::: {.proof}
+$p$에 대해서는 $d_j$에 들어 있는 $p$의 개수 $v_j=v_p(d_j)$만 중요하다.
+
+(가)
+
+:   대각행렬의 텐서곱은 $d_id'_j$들을, 직합은 $d_j$와 $d'_j$를 모두 대각선에 놓은 행렬이다. 이들이 서로 약수가 되도록 다시 정리해도, 각 거듭제곱 $p^v$이 나오는 횟수는 바뀌지 않는다.
+
+(나)
+
+:   $T$의 열들이 $\mathbb Z/(p^k)$에서 만드는 덧셈군 $M$은 $v_j<k$인 $j$마다 $\mathbb Z/(p^{k-v_j})$를 하나씩 모은 것이다. 그래서 $M$을 만드는 데 필요한 원소의 수는 $N_k=\#\{j:v_j<k\}$이고, 이것은 $M$에서 $p$를 곱해 $0$이 되는 원소가 이루는 $\mathbb F_p$ 위의 공간의 차원과도 같다.
+
+    $AT$가 만드는 군은 $M$에 $A$를 곱한 상이므로 필요한 원소의 수가 늘지 않는다. $TA$가 만드는 군은 $M$에 들어 있으므로 $p$를 곱해 $0$이 되는 원소가 늘지 않는다. 어느 쪽이든 모든 $k$에서 $N_k$가 줄거나 그대로다. 이것은 $v_j$를 작은 순서로 늘어놓을 때 각각 커지거나 그대로이고, 더러는 사라진다는 뜻이다. 따라서 $\sum p^{-\lambda v_j}$는 늘지 않는다. $\square$
+:::
+
+곱에서 곱해지고, 직합에서 더해지고, 정수 연산으로 늘지 않습니다. 6장의 스펙트럼 점([정의 6.1](06-spectral-points.qmd#spectral-def))과 같은 규칙입니다. 다른 점은 허용하는 연산이 **정수** 행렬뿐이라는 것입니다. $\frac1p$을 곱하면 커질 수 있습니다.
+
+## 행렬의 곱 공식
+
+이제 모든 소수에서 줄어든 양을 더해 봅시다.
+
+::: {#thm-matrix status="standard"}
+## 행렬의 비교 부등식
+랭크가 $r>0$인 정수 행렬 $T$와 모든 $\lambda>0$에 대해
+$$\sum_p\log\frac r{R_{p,\lambda}(T)}\ \le\ \lambda\log\frac{\|T\|}{\sqrt r}$$
+이다. $\|T\|$는 성분의 제곱의 합의 제곱근이고, 왼쪽의 각 항은 $0$ 이상이다.
+:::
+
+::: {.proof}
+한 소수에서
+
+:   $|d_j|_p^\lambda\le1$이므로 $R_{p,\lambda}(T)\le r$다. 산술평균은 기하평균 이상이므로
+    $$\frac{R_{p,\lambda}(T)}r\ge\prod_j|d_j|_p^{\lambda/r},\qquad\log\frac r{R_{p,\lambda}(T)}\le\frac\lambda r\,v_p(d_1\cdots d_r)\log p.$$
+
+모든 소수에서
+
+:   $p$에 대해 더하면 곱 공식([정리 2.3](02-multiples.qmd#product-thm))에 의해 오른쪽은 $\frac\lambda r\log(d_1\cdots d_r)$이다.
+
+행렬식으로 바꾸기
+
+:   $d_1\cdots d_r$은 $T$의 $r\times r$ 부분 행렬식들의 최대공약수다. 허용한 연산이 이 최대공약수를 바꾸지 않고, 표준형에서는 분명하기 때문이다. 그러므로 $0$이 아닌 $r\times r$ 부분 행렬식 $D$를 하나 고르면 $d_1\cdots d_r\le|D|$다.
+
+크기로 누르기
+
+:   그 부분 행렬의 특잇값의 제곱의 합은 $\|T\|^2$ 이하다. 11장에서처럼 산술·기하 평균 부등식을 쓰면 $|D|\le(\|T\|/\sqrt r)^r$이다. 모두 합치면 정리가 된다. $\square$
+:::
+
+$T$가 정수 하나 $n$이면 $r=1$이고, 양변이 모두 $\lambda\log|n|$으로 같습니다. **곱 공식 그 자체입니다.** 행렬에서는 등식 대신 부등식이 되었고, 행렬식은 증명 속으로 숨었습니다. 정리의 문장에는 랭크와 크기만 있습니다. 텐서로 넓힐 수 있는 모양입니다.
+
+성분을 바꾸며 확인해 보세요. 막대는 소수마다 줄어든 양이고, 검은 선이 오른쪽의 한계입니다.
+
+```{=html}
+<style>
+#smlab .mat{display:grid;grid-template-columns:repeat(2,5.4em);gap:.5rem;justify-content:center;margin:0 0 1rem}
+#smlab .mat input{font:inherit;text-align:center;padding:.45rem;border:1px solid #1b1b1b;min-height:44px;width:100%}
+#smlab output{min-width:3em;font-weight:700}
+</style>
+<div class="lab" id="smlab">
+  <div class="mat">
+    <input type="number" id="sm-0" value="1" min="-99" max="99" aria-label="1행 1열"><input type="number" id="sm-1" value="1" min="-99" max="99" aria-label="1행 2열">
+    <input type="number" id="sm-2" value="1" min="-99" max="99" aria-label="2행 1열"><input type="number" id="sm-3" value="13" min="-99" max="99" aria-label="2행 2열">
+  </div>
+  <svg viewBox="0 0 520 150" role="img" aria-label="소수마다 줄어든 양과 한계"><g id="sm-g"></g></svg>
+  <div class="row-ctl"><label for="sm-l">눈금 λ</label><input id="sm-l" type="range" min="0.1" max="4" step="0.1" value="1"><output id="sm-o"></output></div>
+  <div class="read" id="sm-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),g=(a,b)=>b?g(b,a%b):Math.abs(a),C=['#c2513b','#2f6f8f','#3f8f5f','#8a8f94','#b98a2f','#6a5a8f'];
+  const V=(n,p)=>{let v=0;while(n%p===0){n/=p;v++}return v};
+  function draw(){
+    const m=[0,1,2,3].map(i=>Math.max(-99,Math.min(99,Math.trunc(+$('sm-'+i).value)||0))),L=+$('sm-l').value;$('sm-o').value=L.toFixed(1);
+    const c=m.reduce(g,0);if(!c){$('sm-g').innerHTML='';$('sm-t').textContent='성분이 모두 0이면 잴 것이 없습니다.';return}
+    const D=Math.abs(m[0]*m[3]-m[1]*m[2]),d=D?[c,D/c]:[c],r=d.length,N=Math.hypot(...m),rhs=L*Math.log(N/Math.sqrt(r));
+    let n=d[r-1],P=[],k=n;for(let p=2;p*p<=k;p++)if(k%p===0){P.push(p);while(k%p===0)k/=p}if(k>1)P.push(k);
+    const loss=P.map(p=>Math.log(r/d.reduce((s,x)=>s+Math.pow(p,-L*V(x,p)),0))),sum=loss.reduce((a,b)=>a+b,0),W=440/Math.max(rhs,sum,.01);
+    let x=40,s='';P.forEach((p,i)=>{const w=loss[i]*W;s+=`<rect x="${x}" y="50" width="${w}" height="42" fill="${C[i%6]}"/>`;if(w>22)s+=`<text x="${x+w/2}" y="71" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="17">${p}</text>`;x+=w});
+    s+=`<line x1="40" x2="480" y1="104" y2="104" stroke="#b9bcbe" stroke-width="1.5"/><line x1="${40+rhs*W}" x2="${40+rhs*W}" y1="34" y2="118" stroke="#1b1b1b" stroke-width="3"/>`;
+    $('sm-g').innerHTML=s;
+    $('sm-t').textContent=`스미스 표준형은 ${d.join(', ')}이고 랭크는 ${r}입니다. 줄어든 양의 합은 ${sum.toFixed(3)}, 한계는 ${rhs.toFixed(3)}입니다.`+(P.length?` 줄어드는 소수는 ${P.join(', ')}입니다.`:' 줄어드는 소수가 없습니다.');
+  }
+  document.querySelectorAll('#smlab input').forEach(e=>e.addEventListener('input',draw));draw();
+})();
+</script>
+```
+
+## 수체에서는
+
+성분이 [수체](../number-theory/01-number-fields.qmd) $K$의 정수인 경우도 같습니다. 소수 대신 자리 $v$를 씁니다. 눈금은 다음처럼 맞추는 것이 편합니다.
+
+::: {#def-weights}
+## 자리의 무게와 높이
+차수가 $n$인 수체 $K$의 자리 $v$에서, $\mathbb Q$ 위의 보통 절댓값이나 $|p|=\frac1p$인 $p$진 절댓값을 늘린 절댓값을 $|\cdot|_v$라 한다. 자리의 **무게** $n_v$는 $v$에서 완비화한 체의 차수를 $n$으로 나눈 것이다. 실수 매장은 $\frac1n$, 복소수 매장의 쌍은 $\frac2n$이다.
+
+텐서 $T\ne0$의 $v$에서의 크기 $F_v(T)$는 무한 자리에서는 성분의 제곱의 합의 제곱근, 유한 자리에서는 성분의 $|\cdot|_v$의 최댓값으로 정한다. $h(T)=\sum_vn_v\log F_v(T)$를 $T$의 **높이**라 한다.
+:::
+
+이 눈금에서는 $\mathbb Q$ 위의 자리 하나를 나누는 자리들의 무게의 합이 $1$입니다. 정수론의 곱 공식([정리 1.14](../number-theory/01-number-fields.qmd#product-thm))은 $\sum_vn_v\log|x|_v=0$이 됩니다. 성분이 모두 정수환에 있으면 유한 자리의 항은 $0$ 이하이므로, 높이는 무한 자리에서 잰 크기의 평균을 넘지 않습니다.
+
+## 텐서로 넓히려면
+
+첨자가 셋 이상인 텐서에는 스미스 표준형이 없습니다. 그래서 거꾸로 갑니다. $R_{p,\lambda}$가 만족하는 **규칙을 요구 조건으로** 삼습니다. 6장에서 랭크를 스펙트럼 점으로 넓힌 것과 같은 길입니다.
+
+여러 값을 부드럽게 합치는 기호를 하나 정합시다. $w>0$일 때
+$$\operatorname{soft}_w(a_1,\dots,a_m)=w\log\sum_je^{a_j/w}$$
+입니다. 가장 큰 $a_j$ 이상이고, 거기에 $w\log m$을 더한 것을 넘지 않습니다. 점들 $S$에서 스펙트럼 점의 가격은 직합에서 이 규칙으로 합쳐집니다.
+
+::: {#def-local}
+## 소수 $p$에서의 가격
+평면의 점들에 놓인 유리수 텐서 $T$마다 값 $P(T)$를 정하는 함수가 다음을 만족하면 **$p$에서의 가격**이라 한다. 눈금은 $\lambda>0$이고 $P(0)=-\infty$로 정한다.
+
+1. $P(T\otimes T')=P(T)+P(T')$이고, 수 $c$의 가격은 $\lambda\log|c|_p$다.
+2. 한 점에서 성분의 분모가 $p$로 나누어떨어지지 않는 선형사상을 적용하면 가격이 늘지 않는다.
+3. $S$ 위의 직합의 가격은 $\operatorname{soft}_{W(S)}$로 합쳐진다. $W(S)$는 평균 너비([정의 8.2](08-mean-width.qmd#meanwidth-def))다.
+:::
+
+나누어떨어짐을 보지 않는 8장의 가격 $H$와 비교하면 두 군데가 다릅니다. 수 $c\ne0$의 가격이 $0$이 아니라 $\lambda\log|c|_p$이고, 허용하는 연산이 $p$의 눈으로 정수인 것뿐입니다.
+
+::: {#prp-twopoints status="standard"}
+## 규칙이 정해 주는 값
+$P$가 $p$에서의 가격이면 다음이 성립한다.
+
+(가) 거리가 $1$인 두 점에 놓인 정수 행렬 $T\ne O$의 가격은 $P(T)=\log R_{p,\lambda}(T)$다.
+
+(나) 공유 라벨의 가격은 $P(D_S(q))=W(S)\log q$다. 소수와 상관없이 기하학적 가격과 같다.
+:::
+
+::: {.proof}
+(가)
+
+:   스미스 표준형을 만드는 연산과 그 역연산이 모두 정수 연산이므로 규칙 2에 의해 가격이 그대로다. $0$인 행과 열도 정수 연산으로 붙이고 뗄 수 있다. 표준형은 수 $d_1,\dots,d_r$의 직합이고, 두 점의 평균 너비는 거리 $1$이다. 규칙 1과 3에 의해 $P(T)=\log\sum_je^{\lambda\log|d_j|_p}=\log\sum_j|d_j|_p^\lambda$다.
+
+(나)
+
+:   공유 라벨은 수 $1$을 $q$번 직합한 것이다. $P(1)=0$이므로 $W(S)\log\sum_{j=1}^q1=W(S)\log q$다. $\square$
+:::
+
+규칙만으로 행렬의 값이 정해졌습니다. 이제 [@thm-matrix]은 이렇게 읽을 수 있습니다.
+$$\sum_p\bigl(H(T)-P_p(T)\bigr)\le\lambda\log\|T\|$$
+$H(T)=\log r$은 기하학적 가격이고 $P_p$는 $p$에서의 가격입니다. 행렬이라는 말이 사라졌습니다. **세 점 이상에서도 이런 가격이 있을까요? 있다면 같은 부등식이 성립할까요?** 이것이 다음 장의 정리입니다.
+
+## 연습문제
+
+::: {.exercise}
+$\begin{bmatrix}2&4\\6&8\end{bmatrix}$의 스미스 표준형을 구하고, $\lambda=1$일 때 $p=2$에서 본 랭크를 구하라.
+:::
+
+::: {.solution}
+성분의 최대공약수는 $2$이고 행렬식은 $-8$이므로 $d_1=2$, $d_2=4$다. $R_{2,1}=\frac12+\frac14=\frac34$다. 랭크 $2$에서 많이 줄었다.
+:::
+
+::: {.exercise}
+$\begin{bmatrix}1&0\\0&p^m\end{bmatrix}$에서 $m$이 커질 때 $p$에서 줄어든 양은 어떻게 변하는가? 나머지로 잰 랭크와 비교하라.
+:::
+
+::: {.solution}
+줄어든 양은 $\log\frac2{1+p^{-\lambda m}}$이고, $m$이 커지면 $\log2$로 점점 커진다. $p$로 나눈 나머지의 랭크는 $m\ge1$이면 언제나 $1$이라 $m$을 구별하지 못한다.
+:::
+
+::: {.exercise}
+거리가 $t$인 두 점에 놓인 정수 행렬 $T$의 가격을 $d_j$로 나타내라.
+:::
+
+::: {.solution}
+$W=t$이므로 $P(T)=t\log\sum_j|d_j|_p^{\lambda/t}$다. 점이 멀어질수록 나누어떨어짐의 효과가 상대적으로 약해진다. 거리를 $\lambda$로 나눈 뒤 눈금 $1$로 재고 $\lambda$를 곱한 것과 같다.
+:::

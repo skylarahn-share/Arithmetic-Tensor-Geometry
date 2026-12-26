@@ -1,0 +1,184 @@
+---
+title: "[13장]{.chapter-no} 아델 비교 정리"
+pagetitle: "13장 아델 비교 정리"
+chapter: 13
+---
+
+12장에서 정수 행렬의 랭크가 모든 소수에서 줄어드는 양을 더해도 행렬의 크기를 넘지 못한다는 것을 증명했습니다. 이 장의 주인공은 같은 말을 **모든 텐서**에 대해 하는 정리입니다. 산술 텐서 기하학이라는 이름에서 산술이 기하와 만나는 자리입니다.
+
+이 정리는 원고의 주장이고, 이 노트에서 증명하지 않습니다. 대신 정확한 문장을 읽고, 아는 경우와 맞추어 보고, 이 정리에서 바로 따라 나오는 것들을 증명합니다. 증명의 흐름은 14장에서 봅니다.
+
+## 문장
+
+$H$는 [기하학적 가격](08-mean-width.qmd), $P$는 12장에서 정의한 $p$에서의 가격입니다. $\log$는 자연로그입니다.
+
+::: {#thm-adelic status="claim"}
+## 아델 비교 정리 (유리수의 경우)
+평면에 놓인 텐서에 대한 기하학적 가격 $H$가 있고, $\lambda>0$과 소수 $p$마다 눈금 $\lambda$인 $p$에서의 가격들에 대한 확률분포가 있어, $0$이 아닌 **모든** 정수 텐서 $T$에 대해 다음이 성립한다.
+
+(가) 분포에서 나오는 모든 $P$에 대해 $P(T)\le H(T)$다.
+
+(나) $\displaystyle\sum_p\mathbb E_p\bigl[H(T)-P(T)\bigr]\ \le\ \lambda\log\|T\|$
+
+$\mathbb E_p$는 $p$에서의 가격 $P$를 그 분포에서 무작위로 고를 때의 평균이다.
+:::
+
+$H(T)-P(T)$를 **$p$에서의 손실**이라 부르겠습니다. (가)는 손실이 음수가 아니라는 것, (나)는 손실을 모두 더해도 텐서의 크기를 넘지 못한다는 것입니다. 3장에서 $B_p$로 쓴 것이 이 평균 $\mathbb E_p[P]$입니다.
+
+눈여겨볼 말은 두 가지입니다.
+
+모든 텐서에 같은 $H$
+
+:   $H$와 분포는 텐서보다 **먼저** 정해집니다. 그래서 증명 하나에서 여러 텐서를 비교할 수 있습니다. 텐서마다 다른 자를 써도 된다면 정리는 훨씬 약해집니다.
+
+왜 확률인가
+
+:   랭크처럼 하나로 정해지는 값이 세 점 이상에서는 없을 수 있습니다. $p$에서의 가격은 여러 개일 수 있고, 텐서마다 유리한 것이 다릅니다. 하나만 골라서는 모든 텐서에서 부등식을 맞추기 어렵지만, **섞으면** 맞출 수 있습니다. 14장에서 이 단계를 증명합니다.
+
+## 아는 경우와 맞추어 보기
+
+::: {#exm-scalar status="standard"}
+## 수 하나
+$T$가 정수 $n\ne0$이면 $H(n)=0$이고 $P(n)=\lambda\log|n|_p=-\lambda v_p(n)\log p$다. (나)는 $\lambda\sum_pv_p(n)\log p\le\lambda\log|n|$이고, 곱 공식에 의해 등호가 성립한다.
+:::
+
+::: {#exm-matrix status="standard"}
+## 거리가 1인 두 점의 행렬
+[명제 12.7](12-local-size.qmd#twopoints-prp)에 의해 $H(T)=\log r$, $P(T)=\log R_{p,\lambda}(T)$로 정해진다. 무작위로 고를 것이 없고, (나)는 12장에서 증명한 비교 부등식([정리 12.4](12-local-size.qmd#matrix-thm))에서 나온다. 그 정리의 한계는 $\log\|T\|$보다 $\frac12\log r$만큼 더 좋다.
+:::
+
+::: {#exm-label status="standard"}
+## 공유 라벨
+$D_S(q)$는 모든 소수에서 $P=H=W(S)\log q$이므로 손실이 없다. 나누어떨어지는 것이 숨어 있지 않다는 뜻이다. 한편 크기는 $\sqrt q$이므로 (나)의 오른쪽은 $\frac\lambda2\log q$만큼 남는다.
+:::
+
+마지막 예에서 남은 $\frac\lambda2\log q$는 우연이 아닙니다. 무한 자리까지 함께 보면 이 양이 정확히 채워집니다.
+
+## 모든 자리를 함께 보기
+
+원고의 본래 문장은 수체 위에서 무한 자리도 똑같이 다룹니다. 무게 $n_v$, 크기 $F_v$, 높이 $h$는 [정의 12.5](12-local-size.qmd#weights-def)에서와 같습니다.
+
+::: {#thm-places status="claim"}
+## 아델 비교 정리 (수체의 경우)
+$K$를 실수 매장이 없는 수체라 하자. $K$ 위의 텐서에 대한 기하학적 가격 $H$가 있고, $\lambda>0$과 자리 $v$마다 $v$에서의 가격 $P_v$들의 확률분포가 있어, 모든 $T\ne0$에 대해
+$$P_v(T)\le H(T)+\lambda\log F_v(T),\qquad\sum_vn_v\bigl(\mathbb EP_v(T)-H(T)\bigr)\ge0$$
+이다. 첫 부등식은 분포에서 나오는 모든 $P_v$에서 성립한다.
+
+무한 자리에서 직합의 규칙은 $\operatorname{soft}_{W(S)+\lambda/2}$이고, 공유 라벨의 가격은 $(W(S)+\frac\lambda2)\log q$다.
+:::
+
+수 $c$를 넣으면 $H(c)=0$, $P_v(c)=\lambda\log|c|_v$이므로 둘째 식은 $\sum_vn_v\log|c|_v=0$, 바로 곱 공식입니다. 아델이라는 이름은 모든 자리를 한꺼번에 보는 수론의 말에서 왔습니다.
+
+::: {#cor-height status="claim"}
+## 손실의 합은 높이를 넘지 못한다
+$v$에서의 손실을 $H(T)+\lambda\log F_v(T)-P_v(T)\ge0$이라 하면
+$$\sum_vn_v\,\mathbb E\bigl[H(T)+\lambda\log F_v(T)-P_v(T)\bigr]\le\lambda\,h(T).$$
+$T$가 정수 텐서이면 유한 자리의 손실만 더해도 $\sum_{v\nmid\infty}n_v\mathbb E[H(T)-P_v(T)]\le\lambda\log\|T\|$다.
+:::
+
+::: {.proof note="수체의 정리를 받아들인 뒤의 증명"}
+첫 식
+
+:   왼쪽은 $\lambda\sum_vn_v\log F_v(T)$에서 음이 아닌 수 $\sum_vn_v(\mathbb EP_v(T)-H(T))$를 뺀 것이다.
+
+둘째 식
+
+:   정리의 둘째 부등식을 유한 자리와 무한 자리로 나누면
+    $$\sum_{v\nmid\infty}n_v\mathbb E[H(T)-P_v(T)]\le\sum_{v\mid\infty}n_v\bigl(\mathbb EP_v(T)-H(T)\bigr)$$
+    이다. 첫 부등식에 의해 오른쪽은 $\lambda\sum_{v\mid\infty}n_v\log F_v(T)$ 이하이고, $T$의 성분이 정수이므로 이것은 $\lambda\log\|T\|$다. $\square$
+:::
+
+실수 매장이 없다는 조건은 $K$에 $i$를 넣어 언제든 맞출 수 있습니다. 둘째 식에서 $p$를 나누는 자리들을 무게로 섞으면 [@thm-adelic]의 모양이 됩니다.
+
+## 정보를 더 적는 비용은 소수와 상관없다
+
+이 정리를 쓰는 방법 가운데 가장 자주 나오는 것입니다. 텐서 $T$에 첨자를 하나 더 달아 $T'$을 만들었을 때 가격이 얼마나 오르는지를 **기하학적으로 한 번, 소수에서 한 번** 재면 어떨까요?
+
+::: {#prp-increment status="claim"}
+## 증가량의 비교
+정수 텐서 $T,T'\ne0$에 대해 $\Delta_H=H(T')-H(T)$, $\Delta_P=P(T')-P(T)$라 하자. 그러면
+$$\sum_p\mathbb E_p\bigl|\Delta_P-\Delta_H\bigr|\le\lambda\bigl(\log\|T\|+\log\|T'\|\bigr).$$
+:::
+
+::: {.proof note="아델 비교 정리를 받아들인 뒤의 증명"}
+$\Delta_P-\Delta_H=\bigl(H(T)-P(T)\bigr)-\bigl(H(T')-P(T')\bigr)$이다. [@thm-adelic] (가)에 의해 두 괄호가 모두 음이 아니므로 차의 절댓값은 둘의 합 이하다. (나)를 $T$와 $T'$에 쓰면 된다. $\square$
+:::
+
+소수는 아주 많은데 오른쪽은 텐서의 크기로 정해진 하나의 수입니다. 그러므로 **대부분의 소수에서 $\Delta_P$는 $\Delta_H$와 거의 같습니다.** 한쪽에서 계산하기 쉬운 비용을 다른 쪽으로 옮길 수 있습니다. 기하학적 비용은 거리로 정해지고, 소수에서의 비용은 나머지의 계산으로 정해집니다. 두 세계를 잇는 다리입니다.
+
+여기서 $T$와 $T'$을 **같은** $P$로 쟀다는 점이 중요합니다. 텐서마다 다른 $P$를 썼다면 뺄 수 없습니다.
+
+## 충돌시키는 틀
+
+5부의 응용은 모두 다음 틀을 따릅니다.
+
+```{=html}
+<div class="flow" role="img" aria-label="가정에서 텐서를 만들고 위와 아래에서 재어 모순을 얻는 흐름">
+  <div><b>가정</b><span>증명하려는 것이 거짓이다</span></div>
+  <div><b>텐서를 만든다</b><span>성분이 작은데 많은 소수에서 손실이 큰 정수 텐서</span></div>
+  <div class="two">
+    <div><b>손실의 합</b><span>가정 때문에 크다</span></div>
+    <div><b>크기의 한계</b><span>성분이 작아서 작다</span></div>
+  </div>
+  <div class="key"><b>모순</b><span>아델 비교 정리에 의해 손실의 합은 크기의 한계를 넘을 수 없다</span></div>
+</div>
+```
+
+이 틀의 원형은 행렬식 하나로도 볼 수 있습니다. 소수가 너무 많을 수 없다는 고전적인 사실을 이렇게 증명할 수 있습니다.
+
+::: {#prp-mertens status="standard"}
+## 소수는 너무 많을 수 없다
+$M\to\infty$일 때 $\displaystyle\sum_{p\le M}\frac{\log p}p\le\log M+O(1)$이다. 합은 $M$ 이하의 소수 $p$에 대한 것이다.
+:::
+
+::: {.proof}
+두 가지로 잴 수
+
+:   $D=\prod_{1\le i<j\le M}(j-i)$라 하자. $i^{k}$을 성분으로 하는 방데르몽드 행렬의 행렬식이고, $0$이 아닌 정수다.
+
+크기
+
+:   인수가 $\frac{M(M-1)}2$개이고 각각 $M$보다 작으므로 $\log D\le\frac{M^2}2\log M$이다.
+
+나누어떨어짐
+
+:   $j-i$가 $p$의 배수인 쌍을 세자. $1,\dots,M$ 가운데 $p$로 나눈 나머지가 $a$인 것이 $m_a$개이면 그런 쌍은 $\sum_a\frac{m_a(m_a-1)}2$개다. $\sum_am_a=M$이고 제곱의 합은 고를 때 가장 작으므로 이 수는 $\frac{M^2}{2p}-\frac M2$ 이상이다. 따라서 $v_p(D)\ge\frac{M^2}{2p}-\frac M2$다.
+
+충돌
+
+:   곱 공식 $\log D=\sum_pv_p(D)\log p$에 넣으면
+    $$\sum_{p\le M}\Bigl(\frac{M^2}{2p}-\frac M2\Bigr)\log p\le\frac{M^2}2\log M$$
+    이다. 양변을 $\frac{M^2}2$으로 나누면 $\sum_{p\le M}\frac{\log p}p\le\log M+\frac1M\sum_{p\le M}\log p$다. 마지막 항은 체비쇼프의 정리 $\sum_{p\le M}\log p=O(M)$에 의해 $O(1)$이다. $\square$
+:::
+
+$M$개의 수를 $p$로 나눈 나머지는 $p$가지뿐이므로 겹칠 수밖에 없고, 소수가 많으면 겹침이 너무 많아져 $D$가 크기보다 더 나누어떨어지게 됩니다. 리만 가설의 원고는 바로 이 논법에서 출발합니다. 행렬식을 텐서로 바꾸면 겹침을 **여러 겹으로** 셀 수 있고, 훨씬 섬세한 정보를 얻습니다. 16장에서 이어집니다.
+
+## 이 정리의 상태
+
+[@thm-adelic]과 [@thm-places]은 [아델 비교 원고](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf)와 그 뒤의 원고에 증명이 있습니다. [공개된 Lean의 범위](https://github.com/openai/math/blob/main/lean/docs/382.md)를 설명하는 문서는 호지 여과의 아델 비교가 들어 있지 않다고 적고 있고, 이 장의 텐서 정리가 따로 들어 있다는 말도 찾지 못했습니다. 이 정리를 쓰는 응용 가운데 최종 결론의 Lean 증명이 공개된 것이 있지만, 그 문서만으로는 이 정리가 이 모양 그대로 확인되었다고 말할 수 없습니다. 그래서 **원고의 주장**으로 표시했습니다.
+
+## 연습문제
+
+::: {.exercise}
+[@thm-adelic]에서 $T$를 $T^{\otimes n}$으로 바꾸면 새로운 정보가 나오는가?
+:::
+
+::: {.solution}
+$H$와 $P$는 곱에서 더해지고 $\|T^{\otimes n}\|=\|T\|^n$이므로 양변이 모두 $n$배가 된다. 새로운 정보는 없다. 거꾸로 말하면, 벌마다 상수만큼의 여유가 있는 부등식을 먼저 증명한 뒤 $n\to\infty$로 보내 여유를 없앨 수 있다. 14장의 증명이 이 성질을 쓴다.
+:::
+
+::: {.exercise}
+정수 텐서 $T\ne0$의 모든 성분이 $p$의 배수이면, $p$에서의 손실은 얼마 이상인가?
+:::
+
+::: {.solution}
+$T=p\,T_1$이고 $T_1$은 정수 텐서다. $H(T)=H(T_1)$이고 $P(T)=P(T_1)-\lambda\log p\le H(T_1)-\lambda\log p$이므로 손실은 $\lambda\log p$ 이상이다.
+:::
+
+::: {.exercise}
+$\|T\|=1$인 정수 텐서는 어떤 것인가? 정리는 무엇을 말하는가?
+:::
+
+::: {.solution}
+성분 하나만 $\pm1$이고 나머지는 $0$이다. 손실의 합이 $0$ 이하이고 각 손실이 $0$ 이상이므로 모두 $0$이다. 실제로 $H(T)=P(T)=0$이다.
+:::

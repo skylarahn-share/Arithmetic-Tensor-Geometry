@@ -46,8 +46,8 @@ main.content h2 { font-size: 1.55rem; font-weight: 700; border: 0; padding: 0; m
 .env:target { outline: 2px solid $accent; outline-offset: 4px; }
 
 /* 3. 증명과 풀이: 바로 앞 항목에 딸린다 */
-details.proof, details.solution { margin: -.7rem 0 2.2rem 2rem; }
-details.solution { margin-top: 0; }
+details.proof, details.solution { margin: 0 0 2.2rem 2rem; }
+.env + details.proof { margin-top: -.7rem; }
 .env-lem + details.proof, .env-cor + details.proof { margin-left: 4rem; }
 details > summary { cursor: pointer; font-weight: 700; list-style: none; padding: .35rem 0; width: fit-content; color: $ink; }
 details > summary::-webkit-details-marker { display: none; }
@@ -80,6 +80,7 @@ main.content table > thead { border-bottom: 1px solid $ink; }
 #quarto-sidebar li li .sidebar-item-container > span, #quarto-sidebar li li span.menu-text:not(a > span) { color: #757575; }
 #quarto-sidebar a.active { color: $accent !important; font-weight: 700 !important; }
 #TOC { border: 0; }
+#TOC > ul.collapse { display: block; }
 #toc-title { font-size: .88rem; font-weight: 700; }
 .sidebar nav[role="doc-toc"] ul > li > a { font-size: .85rem; border-left: 0; padding-left: 0; color: $muted; }
 .sidebar nav[role="doc-toc"] ul > li > a.active { color: $ink; font-weight: 700; border-left: 0; }
@@ -87,7 +88,7 @@ main.content table > thead { border-bottom: 1px solid $ink; }
 
 /* 좁은 화면의 위쪽 막대: 목차 여는 단추 */
 .quarto-secondary-nav { background: #fff !important; border-bottom: 1px solid $line; }
-.quarto-secondary-nav .quarto-secondary-nav-title { font-size: .95rem; font-weight: 600; margin: 0; color: $ink; }
+.quarto-secondary-nav .quarto-secondary-nav-title { font-size: .95rem; font-weight: 600; margin: 0; padding: 0; line-height: 1.5; align-self: center; color: $ink; }
 #title-block-header .quarto-title .title { display: block !important; }
 
 /* 6. 과목 첫 화면: 장 목록 */
@@ -103,8 +104,9 @@ main.content table > thead { border-bottom: 1px solid $ink; }
 .chapters .todo .ch-title, .chapters .todo .ch-no { font-weight: 400; color: $muted; }
 
 /* 7. 홈 */
-.home { max-width: 1180px; margin: 0 auto; padding: 4.5rem 1.5rem 3rem; }
+.home { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 3rem !important; }
 .home h1 { font-family: $serif; font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.25; letter-spacing: -.015em; margin: 0 0 .7rem; }
+.home header { padding-top: 4rem; }
 .home header p { color: $muted; margin: 0 0 3rem; font-size: 1.08rem; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.8rem 1.6rem; }
 .card-subject { color: $ink; text-decoration: none; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-content: start; }
@@ -120,7 +122,8 @@ main.content table > thead { border-bottom: 1px solid $ink; }
 .home footer { margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid $line; color: $muted; font-size: .85rem; }
 
 @media (max-width: 767px) {
-  .home { padding-top: 2.5rem; }
+  .home header { padding-top: 2.5rem; }
+  #title-block-header { margin-bottom: 2rem !important; }
   .home header p { margin-bottom: 2rem; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
   .card-subject.wide img { aspect-ratio: 5 / 3; object-position: 20% 50%; }

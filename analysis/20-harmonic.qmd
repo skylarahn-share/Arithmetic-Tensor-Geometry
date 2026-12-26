@@ -1,0 +1,309 @@
+---
+title: "[20장]{.chapter-no} 조화함수와 하위조화함수"
+pagetitle: "20장 조화함수와 하위조화함수"
+chapter: 20
+---
+
+어느 점에서나 둘레의 평균과 같은 값을 가지는 함수를 조화함수라 합니다. 열이 다 퍼진 뒤의 온도가 그렇습니다. 정칙함수의 실수부가 조화함수이고, 거의 그 역도 성립합니다. $\log|f|$는 영점을 뺀 곳에서 조화함수인데, 영점까지 넣으면 평균과의 차이가 **영점의 개수**를 정확히 말해 줍니다. 그 등식이 이 장의 목표인 옌센 공식입니다.
+
+## 조화함수와 정칙함수
+
+::: {#def-harmonic}
+## 조화함수
+열린집합 $U\subseteq\mathbb C$에서 두 번 연속적으로 미분가능한 실수 값 함수 $u$가
+$$\Delta u=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=0$$
+이면 $u$를 **조화함수**라 한다. $\Delta$를 **라플라스 작용소**라 한다.
+:::
+
+::: {#thm-conjugate}
+## 조화함수는 정칙함수의 실수부다
+정칙함수의 실수부와 허수부는 조화함수다. 거꾸로 단순연결 영역 $U$의 조화함수 $u$는 어떤 정칙함수 $f$의 실수부다.
+:::
+
+::: {.proof}
+$f=u+iv$가 정칙이면 몇 번이든 미분가능하므로 $u_{xx}=v_{yx}=v_{xy}=-u_{yy}$다. $v$는 $-if$의 실수부다.
+
+거꾸로 $g=u_x-iu_y$라 하자. $u_x$와 $-u_y$는 연속적으로 미분가능하고 $(u_x)_x=(-u_y)_y$, $(u_x)_y=-(-u_y)_x$이므로 코시–리만 방정식([정리 17.2](17-holomorphic.qmd#cr-thm))를 만족한다. 그러므로 $g$는 정칙이고, 단순연결이므로 원시함수 $f$가 있다. $f$의 실수부를 $w$라 하면 $f'=w_x-iw_y$이므로 $w_x=u_x$, $w_y=u_y$다. $u-w$는 상수이고, $f$에 그 상수를 더하면 된다. $\square$
+:::
+
+단순연결이 아니면 안 될 수 있습니다. $\log|z|$는 $\mathbb C\setminus\{0\}$에서 조화함수이지만, 실수부로 가지는 정칙함수가 있다면 로그의 가지가 되어 버립니다.
+
+::: {#cor-harmonicprops}
+## 조화함수의 기본 성질
+(가) 조화함수는 몇 번이든 미분가능하다.
+
+(나) $u$가 조화함수이고 $g$가 정칙이면 $u\circ g$도 조화함수다.
+
+(다) $f$가 정칙이고 $0$이 되지 않으면 $\log|f|$는 조화함수다.
+
+(라) $u$가 $|z-a|\le r$을 포함하는 열린집합에서 조화함수이면 $\displaystyle u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+re^{i\theta})\,d\theta$다.
+:::
+
+::: {.proof}
+모두 원판에서 확인하면 되고(라에서는 $|z-a|\le r$을 포함하는 조금 큰 원판), 그곳에서 $u=\operatorname{Re}f$로 쓸 수 있다. (다)는 원판에서 $f=e^g$로 쓰면 $\log|f|=\operatorname{Re}g$다. (라)는 정칙함수의 평균값 성질([정리 18.11](18-cauchy.qmd#meanvalue-thm))의 실수부다. $\square$
+:::
+
+::: {#thm-maxharm}
+## 최대원리
+영역 $U$에서 연속인 실수 값 함수 $u$가 모든 점에서 작은 원들에 대해 평균값 성질을 가진다고 하자. $u$가 $U$에서 최댓값이나 최솟값을 가지면 상수다. $U$가 유계이고 $u$가 $\overline U$에서 연속이면 최댓값과 최솟값은 경계에서 나온다.
+:::
+
+::: {.proof}
+최댓값을 $M$이라 하자. $\{u=M\}$은 닫혀 있다. $u(a)=M$이면 작은 원에서 $M-u\ge0$의 적분이 $0$이므로 $a$ 근처에서 $u=M$이고, 열려 있기도 하다. $U$가 연결되어 있으므로 전체다. 최솟값은 $-u$에 쓴다. $\square$
+:::
+
+조화함수는 안쪽에 봉우리도 골짜기도 없습니다. 특히 유계 영역에서 **경계의 값이 안쪽을 모두 정합니다.** 경계에서 같은 두 조화함수의 차이는 경계에서 $0$이기 때문입니다.
+
+## 푸아송 적분
+
+가운데의 값은 원 위의 평균입니다. 다른 점의 값은 가까운 쪽에 무게를 더 준 평균입니다.
+
+::: {#def-poissonkernel}
+## 푸아송 핵
+$|z|<1$, $|\zeta|=1$일 때 $\displaystyle P(z,\zeta)=\frac{1-|z|^2}{|\zeta-z|^2}=\operatorname{Re}\frac{\zeta+z}{\zeta-z}$를 **푸아송 핵**이라 한다.
+:::
+
+::: {#thm-poissonint}
+## 푸아송 적분 공식
+$\varphi$가 단위원에서 연속인 실수 값 함수이면
+$$u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,e^{i\theta})\varphi(e^{i\theta})\,d\theta\quad(|z|<1),\qquad u=\varphi\quad(|z|=1)$$
+은 $|z|\le1$에서 연속이고 안쪽에서 조화함수다. $|z|\le1$에서 연속이고 안쪽에서 조화함수인 것은 모두 경계의 값에서 이렇게 얻는다.
+:::
+
+::: {.proof}
+조화함수다
+
+:   $u$는 $\frac1{2\pi}\int\frac{e^{i\theta}+z}{e^{i\theta}-z}\varphi(e^{i\theta})d\theta$의 실수부다. $\frac{\zeta+z}{\zeta-z}=1+2\sum_{n\ge1}\bar\zeta^nz^n$을 넣고 항마다 적분하면 이것은 $|z|<1$에서 수렴하는 멱급수이므로 정칙이다.
+
+핵의 성질
+
+:   $P>0$이다. 위의 급수를 적분하면 상수항만 남으므로 $\frac1{2\pi}\int P(z,e^{i\theta})d\theta=1$이다. 또 $\zeta_0$에서 $\delta$ 이상 떨어진 $\zeta$에 대해, $|z-\zeta_0|<\frac\delta2$이면 $P(z,\zeta)\le\frac{4(1-|z|^2)}{\delta^2}$이고 $z\to\zeta_0$일 때 $0$으로 간다.
+
+경계에서 연속이다
+
+:   $\varepsilon>0$에 대해 $|\zeta-\zeta_0|<\delta$이면 $|\varphi(\zeta)-\varphi(\zeta_0)|<\varepsilon$이라 하고 $|\varphi|\le C$라 하자. $|u(z)-\varphi(\zeta_0)|\le\frac1{2\pi}\int P|\varphi-\varphi(\zeta_0)|\le\varepsilon+2C\cdot\frac{4(1-|z|^2)}{\delta^2}$이고, $z\to\zeta_0$이면 오른쪽 둘째 항은 $0$으로 간다.
+
+유일하다
+
+:   경계의 값이 같은 두 함수의 차이는 [@thm-maxharm]에 의해 $0$이다. $\square$
+:::
+
+$P$는 15장의 페예르 핵처럼 한곳에 몰리는 무게입니다. 반지름이 $R$이고 중심이 $a$인 원판에서는 $\frac{z-a}R$로 바꾸어 쓰면 됩니다.
+
+::: {#cor-mvpharmonic}
+## 평균값 성질이 조화함수를 정한다
+영역에서 연속인 함수가 모든 점에서 작은 원들에 대해 평균값 성질을 가지면 조화함수다. 따라서 조화함수들의 균등극한은 조화함수다.
+:::
+
+::: {.proof}
+원판에서 경계의 값이 같은 푸아송 적분을 $h$라 하면 $u-h$도 평균값 성질을 가지고 경계에서 $0$이므로, 최대원리에 의해 $u=h$다. $\square$
+:::
+
+미분을 한 번도 말하지 않은 성질에서 무한 번 미분가능하다는 결론이 나왔습니다.
+
+::: {#thm-harnack}
+## 하르나크 부등식
+$u\ge0$이 $|z|<R$에서 조화함수이면 $|z|=r<R$에서 $\displaystyle\frac{R-r}{R+r}u(0)\le u(z)\le\frac{R+r}{R-r}u(0)$이다. 따라서 $\mathbb C$에서 아래로 유계인 조화함수는 상수다.
+:::
+
+::: {.proof}
+$r<\rho<R$인 반지름 $\rho$의 원판에서 푸아송 핵은 $\frac{\rho^2-r^2}{|\zeta-z|^2}$이고 $\rho-r\le|\zeta-z|\le\rho+r$이므로 $\frac{\rho-r}{\rho+r}$과 $\frac{\rho+r}{\rho-r}$ 사이다. $u\ge0$을 곱해 평균하고 $\rho\to R$로 보낸다. 둘째 문장은 상수를 더해 $u\ge0$으로 만든 뒤 $R\to\infty$로 보낸 것이다. $\square$
+:::
+
+## 옌센 공식
+
+먼저 영점이 하나인 경우를 계산합니다.
+
+::: {#lem-logmean}
+## 로그의 평균
+$R>0$이고 $a\in\mathbb C$이면 $\displaystyle\frac1{2\pi}\int_0^{2\pi}\log|Re^{i\theta}-a|\,d\theta=\max(\log R,\log|a|)$이다.
+:::
+
+::: {.proof}
+$|a|>R$
+
+:   $\log|z-a|$는 $|z|\le R$ 근처에서 조화함수이므로 평균은 $z=0$에서의 값 $\log|a|$다.
+
+$|a|<R$
+
+:   $|Re^{i\theta}-a|=|R-ae^{-i\theta}|=|R-\bar ae^{i\theta}|$다. $\log|R-\bar az|$는 $|z|\le1$ 근처에서 조화함수이므로 평균은 $\log R$이다.
+
+$|a|=R$
+
+:   $R$로 나누고 돌려서 $a=R=1$이라 해도 된다. $0<s<1$이면 $\log|1-se^{i\theta}|$의 평균은 $\log1=0$이다. $|\theta|\le\frac\pi2$에서 $|1-se^{i\theta}|\ge|\sin\theta|$이고(점 $1$에서 $e^{i\theta}$ 방향의 직선까지의 거리다) 나머지 $\theta$에서는 $1$ 이상이다. $\log\frac1{|\sin\theta|}$이 적분가능하므로 지배수렴 정리를 쓰고 $s\to1$로 보낸다. $\square$
+:::
+
+::: {#thm-jensen}
+## 옌센 공식
+$f$가 $|z|\le R$을 포함하는 영역에서 유리형이고 $f(0)\ne0,\infty$라 하자. $|z|\le R$에 있는 영점을 $a_1,\dots,a_N$, 극을 $b_1,\dots,b_P$라 하면(차수만큼 되풀이해 적는다)
+$$\frac1{2\pi}\int_0^{2\pi}\log|f(Re^{i\theta})|\,d\theta=\log|f(0)|+\sum_{i=1}^N\log\frac R{|a_i|}-\sum_{j=1}^P\log\frac R{|b_j|}.$$
+:::
+
+::: {.proof}
+$f(z)=g(z)\dfrac{\prod_i(z-a_i)}{\prod_j(z-b_j)}$로 쓰면 $g$는 $|z|\le R$ 근처에서 정칙이고 $0$이 되지 않는다. $\log|g|$는 조화함수이므로 평균이 $\log|g(0)|$이고, 일차식의 평균은 [@lem-logmean]에 의해 모두 $\log R$이다. 그러므로 왼쪽은
+$$\log|g(0)|+N\log R-P\log R$$
+이다. $\log|g(0)|=\log|f(0)|-\sum\log|a_i|+\sum\log|b_j|$를 넣는다. $\square$
+:::
+
+영점이 없으면 평균은 가운데의 값과 같습니다. 영점은 저마다 $\log\frac R{|a_i|}$만큼 평균을 **끌어올립니다.** 원을 키우며 확인해 보세요. 오른쪽 그래프의 기울기는 원 안의 영점의 개수입니다.
+
+```{=html}
+<div class="lab" id="jelab">
+  <svg viewBox="0 0 520 240" role="img" aria-label="왼쪽은 영점과 원, 오른쪽은 반지름의 로그에 대한 평균의 그래프"><g id="je-g"></g></svg>
+  <div class="row-ctl"><label for="je-r">반지름</label><input id="je-r" type="range" min="22" max="180" step="1" value="100"><output id="je-o" style="min-width:3em;font-weight:700"></output></div>
+  <div class="read" id="je-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),Z=[[.42,.2],[-.6,-.5],[.2,-1.15],[-1,.95]],H=Z.map(([a,b])=>Math.hypot(a,b)),L0=H.reduce((s,h)=>s+Math.log(h),0);
+  const J=r=>L0+H.reduce((s,h)=>s+Math.max(0,Math.log(r/h)),0),a0=Math.log(.22),a1=Math.log(1.8),GX=r=>290+215*(Math.log(r)-a0)/(a1-a0),GY=v=>205-56*(v-L0);
+  function mean(r){let s=0;const N=20000;for(let k=0;k<N;k++){const t=2*Math.PI*(k+.5)/N,x=r*Math.cos(t),y=r*Math.sin(t);for(const[a,b]of Z)s+=Math.log(Math.hypot(x-a,y-b))}return s/N}
+  function draw(){
+    const r=+$('je-r').value/100,n=H.filter(h=>h<r).length,m=mean(r),X=x=>125+62*x,Y=y=>120-62*y,q=[.22,...[...H].sort((a,b)=>a-b),1.8];
+    $('je-g').innerHTML=`<line x1="8" x2="242" y1="120" y2="120" stroke="#b9bcbe"/><line x1="125" x2="125" y1="4" y2="236" stroke="#b9bcbe"/><circle cx="125" cy="120" r="${62*r}" fill="#2f6f8f22" stroke="#2f6f8f" stroke-width="2.2"/>${Z.map(([a,b],i)=>`<circle cx="${X(a)}" cy="${Y(b)}" r="5" fill="${H[i]<r?'#c2513b':'#fff'}" stroke="#c2513b" stroke-width="2"/>`).join('')}<line x1="280" x2="512" y1="205" y2="205" stroke="#b9bcbe" stroke-dasharray="4 4"/>${H.map(h=>`<line x1="${GX(h)}" x2="${GX(h)}" y1="205" y2="${GY(J(h))}" stroke="#c2513b" stroke-width="1" stroke-dasharray="2 3"/>`).join('')}<path d="${q.map((h,i)=>(i?'L':'M')+GX(h).toFixed(1)+' '+GY(J(h)).toFixed(1)).join('')}" fill="none" stroke="#2f6f8f" stroke-width="2.4"/><circle cx="${GX(r)}" cy="${GY(m)}" r="6" fill="#1b1b1b"/><text x="512" y="226" text-anchor="end" font-size="14" fill="#555">log R</text>`;
+    $('je-o').value=r.toFixed(2);const f=v=>v.toFixed(3).replace('-','−');$('je-t').textContent=`원 위에서 잰 log|f|의 평균은 ${f(m)}이고 옌센 공식의 오른쪽은 ${f(J(r))}입니다. 원 안의 영점은 ${n}개이고, 이곳에서 그래프의 기울기도 ${n}입니다.`;
+  }
+  $('je-r').addEventListener('input',draw);draw();
+})();
+</script>
+```
+
+::: {#cor-zerocount}
+## 영점의 개수와 크기
+$f$가 $|z|\le R$ 근처에서 정칙이고 $|f|\le M$이며 $f(0)\ne0$이라 하자.
+
+(가) $0<r<R$일 때 $|z|\le r$에 있는 영점은 $\dfrac{\log(M/|f(0)|)}{\log(R/r)}$개 이하다.
+
+(나) $|z|\le R$의 영점이 $a_1,\dots,a_N$이면 $|f(0)|\le M\prod_i\dfrac{|a_i|}R$이다.
+:::
+
+::: {.proof}
+옌센 공식의 왼쪽은 $\log M$ 이하이므로 $\sum\log\frac R{|a_i|}\le\log\frac M{|f(0)|}$이다. 이것이 (나)이고, $|a_i|\le r$인 항만 남기면 (가)다. $\square$
+:::
+
+영점이 많으려면 그만큼 커져야 하고, 크지 않은데 영점이 많으면 가운데에서 아주 작아야 합니다. 수론에서 “영점이 아주 많은 다항식을 만들어 어떤 값이 작다는 것을 보이는” 논법의 바탕입니다.
+
+::: {#exm-mahler}
+## 말러 측도
+$P(z)=c\prod_i(z-\alpha_i)$에 대해 단위원에서 [@lem-logmean]을 쓰면
+$$\frac1{2\pi}\int_0^{2\pi}\log|P(e^{i\theta})|\,d\theta=\log|c|+\sum_i\log\max(1,|\alpha_i|).$$
+왼쪽은 다항식의 **크기**이고 오른쪽은 근의 크기다. 정수 계수 다항식에서 이 양은 근의 복잡한 정도를 재는 높이와 이어진다.
+:::
+
+## 하위조화함수
+
+$\log|f|$는 영점에서 $-\infty$가 되므로 조화함수는 아니지만, 평균보다 **작거나 같다**는 성질은 남습니다. 6장의 볼록함수를 떠올리세요. 볼록함수의 그래프는 두 점을 이은 직선 아래에 있습니다. 직선 대신 조화함수를 놓으면 다음 정의가 됩니다.
+
+::: {#def-subharmonic}
+## 하위조화함수
+영역 $U$에서 $u:U\to[-\infty,\infty)$가 다음을 만족하고 항상 $-\infty$는 아니면 **하위조화함수**라 한다.
+
+- 모든 실수 $t$에 대해 $\{u<t\}$가 열려 있다(**상반연속**).
+- $U$에 들어 있는 모든 닫힌 원판 $|z-a|\le r$에 대해 $\displaystyle u(a)\le\frac1{2\pi}\int_0^{2\pi}u(a+re^{i\theta})\,d\theta$다.
+:::
+
+상반연속함수는 콤팩트집합에서 최댓값을 가지므로 적분은 $-\infty$이거나 유한합니다.
+
+::: {#prp-subexamples}
+## 하위조화함수의 예
+(가) $f$가 영역에서 정칙이고 항상 $0$은 아니면 $\log|f|$는 하위조화함수다.
+
+(나) $u,v$가 하위조화함수이고 $c>0$이면 $cu$, $u+v$, $\max(u,v)$도 하위조화함수다($u+v$가 항상 $-\infty$인 경우는 일어나지 않는다).
+
+(다) $u$가 하위조화함수이고 $\psi$가 증가하는 볼록함수이면 $\psi\circ u$도 하위조화함수다. 특히 $|f|^p=e^{p\log|f|}$ $(p>0)$과 $\log^+|f|=\max(0,\log|f|)$가 그렇다.
+:::
+
+::: {.proof}
+(가)
+
+:   $f(a)=0$이면 왼쪽이 $-\infty$다. 아니면 $a$를 중심으로 옌센 공식을 쓴다. 극이 없으므로 오른쪽 합은 $0$ 이상이다.
+
+(나)
+
+:   괄호 안의 말을 빼면 정의에서 바로 나온다. 괄호 안은 하위조화함수가 거의 모든 곳에서 유한하기 때문이다. $u(a)>-\infty$이면 $a$를 중심으로 하고 $U$에 들어 있는 원판에서, 반지름마다 평균을 내어 더하면 $u$의 적분이 $-\infty$가 아니므로 거의 모든 점에서 유한하다. 그 원판 안의 어떤 점에서도 유한한 점이 얼마든지 가까이 있으므로, 이런 성질을 가지는 점들의 집합은 열려 있고 닫혀 있다.
+
+(다)
+
+:   옌센 부등식([정리 6.4](06-convexity.qmd#jensen-thm))는 유한개의 무게 대신 원 위의 평균에서도 같은 증명으로 성립한다. 받침 직선 부등식의 양변을 평균하면 된다. 그러므로 $\psi(u(a))\le\psi(\text{평균})\le(\psi\circ u\text{의 평균})$이다. $\psi(-\infty)$는 $t\to-\infty$일 때의 극한으로 둔다. $\square$
+:::
+
+::: {#prp-laplacian}
+## 라플라스 작용소로 보기
+두 번 연속적으로 미분가능한 $u$가 하위조화함수일 필요충분조건은 $\Delta u\ge0$이다.
+:::
+
+::: {.proof}
+$m(r)$을 $|z-a|=r$에서의 평균이라 하자. 극좌표에서 $\Delta u=u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}$이고, $u_{\theta\theta}$는 한 바퀴 적분하면 $0$이므로
+$$\frac1r\bigl(r\,m'(r)\bigr)'=\frac1{2\pi}\int_0^{2\pi}\Delta u(a+re^{i\theta})\,d\theta$$
+이다. $\Delta u\ge0$이면 $rm'(r)$이 증가하고 $r\to0$에서 $0$이므로 $m'\ge0$이고, $m(r)\ge m(0)=u(a)$다. 거꾸로 $\Delta u(a)<0$이면 작은 $r$에서 같은 이유로 $m'<0$이고 $m(r)<u(a)$가 되어 하위조화가 아니다. $\square$
+:::
+
+::: {#thm-submax}
+## 하위조화함수의 최대원리
+(가) 영역 $U$의 하위조화함수가 $U$에서 최댓값을 가지면 상수다.
+
+(나) $D$가 원판이고 $\overline D\subset U$라 하자. $h$가 $\overline D$에서 연속이고 $D$에서 조화함수이며 $\partial D$에서 $u\le h$이면, $D$에서도 $u\le h$다.
+:::
+
+::: {.proof}
+(가)
+
+:   최댓값을 $M$이라 하면 $\{u=M\}=\{u\ge M\}$은 닫혀 있다. $u(a)=M$이면 작은 원에서 $M-u\ge0$의 적분이 $0$ 이하이므로 원의 거의 모든 점에서 $u=M$이다. $\{u<M\}$이 열려 있으므로 원의 모든 점에서 $u=M$이다. 따라서 $\{u=M\}$은 열려 있기도 하다.
+
+(나)
+
+:   $u-h$는 $\overline D$에서 상반연속이므로 최댓값을 가진다. 그것이 양수라면 $D$의 점에서 나오고, (가)에 의해 $D$에서 양의 상수 $M$이다. 그러면 상반연속성에 의해 경계에서도 $M$ 이상이 되어 모순이다. $\square$
+:::
+
+이름의 뜻이 (나)입니다. 경계에서 조화함수보다 아래에 있으면 안에서도 아래에 있습니다.
+
+::: {#thm-submean}
+## 원 위의 평균은 커진다
+$u$가 $|z-a|\le s$를 포함하는 영역에서 하위조화함수이고 $0<r<s$이면 $|z-a|=r$에서의 평균은 $|z-a|=s$에서의 평균 이하다. $r\to0$이면 평균은 $u(a)$로 간다.
+:::
+
+::: {.proof}
+큰 원에서 $u$는 상반연속이므로 줄어드는 연속함수들 $\varphi_n\downarrow u$의 극한이다. 예를 들어 $u$가 위로 유계이므로 $\varphi_n(\zeta)=\sup_\eta(u(\eta)-n|\zeta-\eta|)$로 두면 된다. $\varphi_n$을 경계의 값으로 가지는 조화함수를 $h_n$이라 하면 [@thm-submax]에 의해 안쪽에서 $u\le h_n$이다. 작은 원에서의 $u$의 평균은 $h_n$의 평균 $h_n(a)$ 이하이고, 이것은 큰 원에서의 $\varphi_n$의 평균이다. $n\to\infty$이면 단조수렴 정리에 의해 큰 원에서의 $u$의 평균으로 간다.
+
+$t>u(a)$이면 $a$ 근처에서 $u<t$이므로 작은 원에서의 평균은 $t$ 이하이고, 정의에 의해 $u(a)$ 이상이다. $\square$
+:::
+
+$u=\log|f|$이면 이 정리는 옌센 공식에서 바로 보입니다. 반지름이 커지면 영점이 더 들어오고 $\log\frac R{|a_i|}$도 커지기 때문입니다.
+
+## 해석학을 마치며
+
+스무 장에 걸쳐 실수의 완비성에서 옌센 공식까지 왔습니다. 되풀이해서 나온 생각은 몇 가지입니다. **완비성**은 극한이 정말 있다고 말해 주고, **콤팩트성**은 가장 큰 것과 작은 것이 있다고 말해 주며, **볼록성**은 부분에서 전체를 알려 줍니다. 그리고 **평균을 내는 것**은 거친 것을 매끄럽게 만듭니다. 새로운 증명을 만나면 이 넷 가운데 무엇이 일하고 있는지 찾아보세요.
+
+## 연습문제
+
+::: {.exercise}
+$u=x^3-3xy^2+2y$가 조화함수임을 보이고, 실수부가 $u$인 정칙함수를 찾아라.
+:::
+
+::: {.solution}
+$u_{xx}=6x$, $u_{yy}=-6x$다. $u_x-iu_y=3x^2-3y^2+6ixy-2i=3z^2-2i$이므로 $f=z^3-2iz$다.
+:::
+
+::: {.exercise}
+$\displaystyle\frac1{2\pi}\int_0^{2\pi}\log|2e^{2i\theta}-5e^{i\theta}+2|\,d\theta$를 구하라.
+:::
+
+::: {.solution}
+$2z^2-5z+2=2(z-2)(z-\frac12)$이므로 $\log2+\log2+0=\log4$다.
+:::
+
+::: {.exercise}
+$f$가 $|z|<1$에서 정칙이고 $|f|\le1$, $f(0)\ne0$이며 영점이 $a_1,a_2,\dots$로 무한히 많으면 $\sum(1-|a_i|)<\infty$임을 보여라.
+:::
+
+::: {.solution}
+$R<1$에서 옌센 공식에 의해 $\sum_{|a_i|\le R}\log\frac R{|a_i|}\le\log\frac1{|f(0)|}$이다. 처음 $n$개의 항만 남기고 $R\to1$로 보내면 $\sum_{i\le n}\log\frac1{|a_i|}\le\log\frac1{|f(0)|}$이고, $1-x\le\log\frac1x$이다.
+:::
+
+::: {.exercise}
+$\mathbb C$에서 위로 유계인 하위조화함수는 상수임을 보여라.
+:::
+
+::: {.solution}
+$u\le M$이라 하고 $u(b)>-\infty$라 하자. 원판 $D:|z-b|<\rho$의 닫힌 원판에서 $u$의 최댓값을 $m$이라 하자. $\varepsilon>0$일 때 $|z-b|\ge\rho$에서 $u-\varepsilon\log\frac{|z-b|}\rho$는 하위조화이고 무한대에서 $-\infty$로 가며 $|z-b|=\rho$에서 $m$ 이하다. 큰 고리에 최대원리를 쓰면 $m$ 이하이고, $\varepsilon\to0$에서 바깥에서도 $u\le m$이다. 그러므로 $u$는 닫힌 원판의 점에서 전체의 최댓값을 가지고, [@thm-submax]에 의해 상수다.
+:::

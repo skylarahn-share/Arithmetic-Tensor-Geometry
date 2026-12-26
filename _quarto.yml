@@ -84,12 +84,19 @@ website:
           - text: "13. 함수의 크기와 공간"
             href: analysis/13-lp-spaces.qmd
           - text: "14. 힐베르트 공간"
+            href: analysis/14-hilbert-spaces.qmd
           - text: "15. 푸리에 급수와 변환"
+            href: analysis/15-fourier.qmd
           - text: "16. 볼록집합의 분리"
+            href: analysis/16-separation.qmd
           - text: "17. 정칙함수"
+            href: analysis/17-holomorphic.qmd
           - text: "18. 코시의 정리"
+            href: analysis/18-cauchy.qmd
           - text: "19. 유수"
+            href: analysis/19-residues.qmd
           - text: "20. 조화함수와 하위조화함수"
+            href: analysis/20-harmonic.qmd
       - section: "정수론"
         href: number-theory/index.qmd
         contents:

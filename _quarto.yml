@@ -54,8 +54,37 @@ website:
             href: linear-algebra/12-jordan.qmd
           - text: "13. 쌍대공간과 쌍선형형식"
             href: linear-algebra/13-dual.qmd
-      - text: "해석학"
+      - section: "해석학"
         href: analysis/index.qmd
+        contents:
+          - text: "1. 실수와 상한"
+            href: analysis/01-real-numbers.qmd
+          - text: "2. 수열의 극한"
+            href: analysis/02-sequences.qmd
+          - text: "3. 급수"
+            href: analysis/03-series.qmd
+          - text: "4. 연속함수"
+            href: analysis/04-continuity.qmd
+          - text: "5. 미분"
+            href: analysis/05-derivative.qmd
+          - text: "6. 볼록함수와 부등식"
+            href: analysis/06-convexity.qmd
+          - text: "7. 리만 적분"
+            href: analysis/07-riemann-integral.qmd
+          - text: "8. 함수열과 균등수렴"
+            href: analysis/08-uniform-convergence.qmd
+          - text: "9. 거리공간"
+          - text: "10. 여러 변수의 미분"
+          - text: "11. 측도"
+          - text: "12. 르베그 적분"
+          - text: "13. 함수의 크기와 공간"
+          - text: "14. 힐베르트 공간"
+          - text: "15. 푸리에 급수와 변환"
+          - text: "16. 볼록집합의 분리"
+          - text: "17. 정칙함수"
+          - text: "18. 코시의 정리"
+          - text: "19. 유수"
+          - text: "20. 조화함수와 하위조화함수"
       - section: "정수론"
         href: number-theory/index.qmd
         contents:

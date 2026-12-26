@@ -1,0 +1,301 @@
+---
+title: "[2장]{.chapter-no} 수열의 극한"
+pagetitle: "2장 수열의 극한"
+chapter: 2
+---
+
+“$n$이 커지면 $\frac1n$은 $0$에 가까워진다.” 누구나 이해하는 말이지만, **가까워진다**는 말로는 증명을 할 수 없습니다. 이 장에서는 극한을 부등식으로 정의하고, 그 정의로 극한의 성질을 하나씩 증명합니다. 뒤로 가면 극한값을 모르는 채로 **수렴한다는 사실만** 증명하는 방법이 나옵니다. 완비성이 힘을 내는 곳입니다.
+
+## 극한의 정의
+
+::: {#def-limit}
+## 수열의 극한
+수열 $a_1,a_2,a_3,\dots$와 실수 $L$이 있다. 모든 $\varepsilon>0$에 대해 어떤 자연수 $N$이 있어
+$$n\ge N\ \text{이면}\ |a_n-L|<\varepsilon$$
+이면 $a_n$이 $L$로 **수렴한다**고 하고 $\lim_{n\to\infty}a_n=L$ 또는 $a_n\to L$로 쓴다. 이런 $L$이 없으면 **발산한다**고 한다.
+:::
+
+두 사람의 게임으로 읽으면 쉽습니다. 상대가 허용 오차 $\varepsilon$을 마음대로 정합니다. 우리는 거기에 맞추어 $N$을 찾아, 그 뒤로는 오차가 **항상** $\varepsilon$보다 작다는 것을 보여야 합니다. 상대가 $\varepsilon$을 아무리 작게 잡아도 이길 수 있을 때 수렴한다고 합니다.
+
+```{=html}
+<div class="lab" id="limlab">
+  <svg viewBox="0 0 520 290" role="img" aria-label="수열의 점들과 극한 둘레의 오차 띠"><g id="li-g"></g></svg>
+  <div class="row-ctl"><label for="li-e">허용 오차 ε</label><input id="li-e" type="range" min="0.05" max="0.8" step="0.01" value="0.3"><output id="li-o" style="min-width:3em;font-weight:700"></output></div>
+  <div class="read" id="li-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),a=n=>1+Math.sin(1.7*n)*1.9/Math.sqrt(n)*(n%5===0?1:.75),M=60,A=2000,X=n=>16+490*n/M,Y=v=>145-88*(v-1);
+  function draw(){
+    const e=+$('li-e').value;let N=1;for(let n=1;n<=A;n++)if(Math.abs(a(n)-1)>=e)N=n+1;
+    let s=`<rect x="0" width="520" y="${Y(1+e)}" height="${Y(1-e)-Y(1+e)}" fill="#1b1b1b" fill-opacity=".09"/><line x1="0" x2="520" y1="${Y(1)}" y2="${Y(1)}" stroke="#1b1b1b" stroke-dasharray="6 5"/>`;
+    if(N<=M)s+=`<line x1="${X(N-.5)}" x2="${X(N-.5)}" y1="8" y2="282" stroke="#2f6f8f" stroke-width="2"/>`;
+    for(let n=1;n<=M;n++){const y=Y(a(n));s+=`<circle cx="${X(n)}" cy="${y}" r="4.2" fill="${Math.abs(a(n)-1)<e?'#2f6f8f':'#c2513b'}"/>`}
+    $('li-g').innerHTML=s;$('li-o').value=e.toFixed(2);
+    $('li-t').textContent=N<=M?`가장 작은 N은 ${N}입니다. 세로선 오른쪽의 점은 모두 띠 안에 있습니다.`:`가장 작은 N은 ${N}입니다. 그림의 범위(60번째)를 넘어갑니다.`;
+  }
+  $('li-e').addEventListener('input',draw);draw();
+})();
+</script>
+```
+
+::: {#exm-limits}
+## 정의로 확인하기
+
+- $\frac1n\to0$이다. $\varepsilon>0$이 주어지면 아르키메데스 성질([정리 1.5](01-real-numbers.qmd#archimedes-thm))에 의해 $\frac1N<\varepsilon$인 $N$이 있고, $n\ge N$이면 $|\frac1n-0|\le\frac1N<\varepsilon$이다.
+- $a_n=(-1)^n$은 발산한다. $L$로 수렴한다면 $\varepsilon=1$에 대해 큰 $n$에서 $|a_n-L|<1$, $|a_{n+1}-L|<1$이어야 한다. 삼각부등식에 의해 $2=|a_n-a_{n+1}|<2$가 되어 모순이다.
+:::
+
+::: {#prp-unique}
+## 극한의 기본 성질
+(가) 극한은 있다면 하나뿐이다.
+
+(나) 수렴하는 수열은 유계다.
+:::
+
+::: {.proof}
+(가)
+
+:   $a_n\to L$이고 $a_n\to M$이라 하자. $\varepsilon>0$에 대해 큰 $n$에서 $|a_n-L|<\varepsilon$, $|a_n-M|<\varepsilon$이므로 $|L-M|<2\varepsilon$이다. $\varepsilon$이 아무리 작아도 성립하므로 $L=M$이다.
+
+(나)
+
+:   $\varepsilon=1$에 대한 $N$을 잡으면 $n\ge N$에서 $|a_n|<|L|+1$이다. $|a_1|,\dots,|a_{N-1}|,|L|+1$ 가운데 가장 큰 수가 모든 $|a_n|$을 누른다. $\square$
+:::
+
+## 극한의 계산
+
+::: {#thm-algebra}
+## 극한과 사칙연산
+$a_n\to L$, $b_n\to M$이면 다음이 성립한다.
+
+(가) $a_n+b_n\to L+M$
+
+(나) $a_nb_n\to LM$
+
+(다) $M\ne0$이면 $\dfrac{a_n}{b_n}\to\dfrac LM$이다. ($b_n\ne0$인 $n$에서만 생각한다.)
+:::
+
+::: {.proof}
+(가)
+
+:   $\varepsilon>0$에 대해 $n\ge N_1$이면 $|a_n-L|<\frac\varepsilon2$, $n\ge N_2$이면 $|b_n-M|<\frac\varepsilon2$가 되게 잡는다. $n\ge\max(N_1,N_2)$이면 $|(a_n+b_n)-(L+M)|<\varepsilon$이다.
+
+(나)
+
+:   같은 것을 더하고 빼면
+    $$|a_nb_n-LM|=|a_n(b_n-M)+M(a_n-L)|\le|a_n||b_n-M|+|M||a_n-L|$$
+    이다. [@prp-unique]에 의해 $|a_n|\le C$인 $C>0$이 있다. 큰 $n$에서 $|b_n-M|<\frac\varepsilon{2C}$, $|a_n-L|<\frac\varepsilon{2(|M|+1)}$이므로 전체는 $\varepsilon$보다 작다.
+
+(다)
+
+:   (나)에 의해 $\frac1{b_n}\to\frac1M$만 보이면 된다. 큰 $n$에서 $|b_n-M|<\frac{|M|}2$이므로 $|b_n|>\frac{|M|}2$이고
+    $$\Bigl|\frac1{b_n}-\frac1M\Bigr|=\frac{|b_n-M|}{|b_n||M|}\le\frac2{M^2}|b_n-M|$$
+    이다. 오른쪽은 $0$으로 간다. $\square$
+:::
+
+(나)의 증명에서 쓴 **더하고 빼기**는 해석학에서 가장 자주 쓰는 방법입니다. 두 개가 동시에 변할 때, 하나씩 변하게 만드는 것입니다.
+
+::: {#prp-squeeze}
+## 순서와 극한
+(가) $a_n\le b_n$이고 $a_n\to L$, $b_n\to M$이면 $L\le M$이다.
+
+(나) $a_n\le c_n\le b_n$이고 $a_n\to L$, $b_n\to L$이면 $c_n\to L$이다.
+:::
+
+::: {.proof}
+(가)
+
+:   $L>M$이라 하고 $\varepsilon=\frac{L-M}2$로 두면, 큰 $n$에서 $a_n>L-\varepsilon=M+\varepsilon>b_n$이 되어 어긋난다.
+
+(나)
+
+:   큰 $n$에서 $L-\varepsilon<a_n\le c_n\le b_n<L+\varepsilon$이다. $\square$
+:::
+
+$a_n<b_n$이어도 극한에서는 $L=M$이 될 수 있습니다. $0<\frac1n$이지만 극한은 같습니다. **극한을 취하면 $<$는 $\le$로 바뀝니다.**
+
+::: {#exm-basic}
+## 자주 쓰는 극한
+
+(가) $|r|<1$이면 $r^n\to0$이다. $r\ne0$일 때 $\frac1{|r|}=1+h$ $(h>0)$로 쓰면 $(1+h)^n\ge1+nh$이므로 $|r|^n\le\frac1{1+nh}\to0$이다.
+
+(나) $\sqrt[n]n\to1$이다. $\sqrt[n]n=1+h_n$ $(h_n\ge0)$으로 쓰면 이항정리에 의해 $n\ge2$에서 $n=(1+h_n)^n\ge\frac{n(n-1)}2h_n^2$이다. 그러므로 $h_n\le\sqrt{\frac2{n-1}}\to0$이다.
+
+(다) $a>0$이면 $\sqrt[n]a\to1$이다. $a\ge1$이면 큰 $n$에서 $1\le\sqrt[n]a\le\sqrt[n]n$이다. $a<1$이면 역수를 취한다.
+:::
+
+## 극한값을 몰라도 수렴을 안다
+
+지금까지는 극한값 $L$을 알아야 정의를 쓸 수 있었습니다. 다음 정리는 $L$을 몰라도 됩니다.
+
+::: {#thm-monotone}
+## 단조수렴 정리
+$a_1\le a_2\le a_3\le\cdots$이고 위로 유계인 수열은 $\sup_na_n$으로 수렴한다. 감소하고 아래로 유계인 수열은 $\inf_na_n$으로 수렴한다.
+:::
+
+::: {.proof}
+$s=\sup_na_n$이라 하자. $\varepsilon>0$에 대해 상한의 판정법([명제 1.4](01-real-numbers.qmd#supeps-prp))에 의해 $a_N>s-\varepsilon$인 $N$이 있다. $n\ge N$이면 $s-\varepsilon<a_N\le a_n\le s$이므로 $|a_n-s|<\varepsilon$이다. 감소하는 경우는 $-a_n$에 쓰면 된다. $\square$
+:::
+
+::: {#exm-e}
+## 수 $e$
+$a_n=\bigl(1+\frac1n\bigr)^n$은 수렴한다. 이항정리로 전개하면 $k$번째 항은
+$$\binom nk\frac1{n^k}=\frac1{k!}\Bigl(1-\frac1n\Bigr)\Bigl(1-\frac2n\Bigr)\cdots\Bigl(1-\frac{k-1}n\Bigr)$$
+이다. $n$이 커지면 각 항이 커지고 항의 수도 늘어나므로 $a_n$은 증가한다. 또 각 항은 $\frac1{k!}\le\frac1{2^{k-1}}$ 이하이므로 $a_n\le1+1+\frac12+\frac14+\cdots<3$이다. 단조수렴 정리에 의해 극한이 있고, 그 값을 $e$라 한다. $e\approx2.71828$이다.
+:::
+
+::: {#exm-newton}
+## 제곱근을 빠르게 구하기
+$a_1=2$, $a_{n+1}=\frac12\bigl(a_n+\frac2{a_n}\bigr)$라 하자. 산술평균은 기하평균 이상이므로 $a_n^2\ge2$이고, 그러면 $a_{n+1}-a_n=\frac{2-a_n^2}{2a_n}\le0$이다. 감소하고 아래로 유계이므로 극한 $L$이 있다. 점화식의 양변에 극한을 취하면 $L=\frac12(L+\frac2L)$, 즉 $L=\sqrt2$다. 실제 값은 $2,\ 1.5,\ 1.41667,\ 1.414216,\dots$로 아주 빠르게 다가간다.
+:::
+
+둘째 예에서 순서가 중요합니다. **먼저 극한이 있음을 보이고 나서** 점화식에 극한을 취했습니다. 순서를 바꾸면 틀릴 수 있습니다. $a_1=1$, $a_{n+1}=2a_n$에 무작정 극한을 취하면 $L=2L$, $L=0$이라는 엉터리 답이 나옵니다.
+
+## 부분수열
+
+$a_n=(-1)^n$은 수렴하지 않지만, 짝수 번째만 보면 $1$로 수렴합니다. 번호를 커지는 순서로 골라 만든 수열 $a_{n_1},a_{n_2},\dots$ $(n_1<n_2<\cdots)$를 **부분수열**이라 합니다. $a_n\to L$이면 모든 부분수열도 $L$로 수렴합니다.
+
+::: {#thm-bw}
+## 볼차노–바이어슈트라스 정리
+유계인 수열에는 수렴하는 부분수열이 있다.
+:::
+
+::: {.proof}
+구간을 반씩 줄이기
+
+:   모든 $a_n$이 $I_1=[-M,M]$에 있다고 하자. $I_1$을 반으로 나누면 적어도 한쪽 닫힌구간에 $a_n$이 무한히 많은 $n$에 대해 들어 있다. 그쪽을 $I_2$라 한다. 되풀이하면 구간의 길이가 절반씩 줄고, 각 $I_k$에는 무한히 많은 $n$에 대해 $a_n$이 들어 있다.
+
+부분수열 고르기
+
+:   $n_1=1$로 두고, $a_{n_k}\in I_k$이면서 $n_k>n_{k-1}$이 되게 차례로 고른다. 무한히 많으므로 언제나 고를 수 있다.
+
+수렴
+
+:   축소구간 정리([정리 1.9](01-real-numbers.qmd#nested-thm))에 의해 모든 $I_k$에 속하는 $s$가 있다. $a_{n_k}$와 $s$가 모두 $I_k$에 있으므로 $|a_{n_k}-s|\le\frac{2M}{2^{k-1}}\to0$이다. $\square$
+:::
+
+유계이기만 하면 **어딘가에는 몰려 있다**는 뜻입니다. 최댓값의 존재를 비롯해 “있다”는 정리의 상당수가 여기서 나옵니다.
+
+## 코시수열
+
+::: {#def-cauchy}
+## 코시수열
+모든 $\varepsilon>0$에 대해 어떤 $N$이 있어 $m,n\ge N$이면 $|a_m-a_n|<\varepsilon$인 수열을 **코시수열**이라 한다.
+:::
+
+극한값과의 거리가 아니라 **항들끼리의 거리**를 봅니다. 극한값을 몰라도 확인할 수 있습니다.
+
+::: {#thm-cauchy}
+## 코시 판정법
+실수의 수열이 수렴할 필요충분조건은 코시수열인 것이다.
+:::
+
+::: {.proof}
+수렴하면 코시수열이다
+
+:   큰 $m,n$에서 $|a_m-L|<\frac\varepsilon2$, $|a_n-L|<\frac\varepsilon2$이므로 $|a_m-a_n|<\varepsilon$이다.
+
+코시수열이면 유계다
+
+:   $\varepsilon=1$에 대한 $N$을 잡으면 $n\ge N$에서 $|a_n|<|a_N|+1$이다.
+
+코시수열이면 수렴한다
+
+:   [@thm-bw]에 의해 $L$로 수렴하는 부분수열 $a_{n_k}$가 있다. $\varepsilon>0$에 대해 $m,n\ge N$이면 $|a_m-a_n|<\frac\varepsilon2$가 되게 하고, $n_k\ge N$이면서 $|a_{n_k}-L|<\frac\varepsilon2$인 $k$를 하나 잡는다. $n\ge N$이면
+    $$|a_n-L|\le|a_n-a_{n_k}|+|a_{n_k}-L|<\varepsilon.\qquad\square$$
+:::
+
+유리수 안에서는 이 정리가 성립하지 않습니다. $1,1.4,1.41,\dots$는 코시수열이지만 유리수로 수렴하지 않습니다. 그래서 “코시수열이 모두 수렴한다”를 **완비**의 정의로 쓰기도 합니다. 순서가 없는 공간에서도 쓸 수 있는 정의라서 9장부터는 이쪽을 씁니다.
+
+이웃한 항의 차이가 $0$으로 가는 것만으로는 부족하다는 데 주의하세요. $a_n=1+\frac12+\cdots+\frac1n$은 이웃한 차이가 $\frac1{n+1}\to0$이지만 발산합니다. 3장에서 확인합니다.
+
+## 상극한과 하극한
+
+발산하는 수열에도 “결국 얼마까지 올라가는가”를 물을 수 있습니다.
+
+::: {#def-limsup}
+## 상극한과 하극한
+유계인 수열 $a_n$에 대해 $s_n=\sup\{a_n,a_{n+1},a_{n+2},\dots\}$라 하자. $s_n$은 감소하고 유계이므로 극한이 있다. 이 극한을 **상극한** $\limsup a_n$이라 한다. 마찬가지로 $\liminf a_n=\lim_{n\to\infty}\inf\{a_n,a_{n+1},\dots\}$을 **하극한**이라 한다.
+
+위로 유계가 아니면 $\limsup a_n=\infty$, 아래로 유계가 아니면 $\liminf a_n=-\infty$로 정한다.
+:::
+
+앞쪽의 유한개는 영향을 주지 않습니다. $a_n=(-1)^n(1+\frac1n)$의 상한은 $\frac32$이지만 상극한은 $1$이고, 하극한은 $-1$입니다.
+
+::: {#prp-limsup}
+## 상극한의 성질
+$a_n$이 유계이고 $S=\limsup a_n$이라 하자.
+
+(가) 모든 $\varepsilon>0$에 대해 $a_n>S+\varepsilon$인 $n$은 유한개이고, $a_n>S-\varepsilon$인 $n$은 무한히 많다.
+
+(나) $S$로 수렴하는 부분수열이 있고, 수렴하는 부분수열의 극한 가운데 $S$가 가장 크다.
+
+(다) $a_n$이 $L$로 수렴할 필요충분조건은 $\limsup a_n=\liminf a_n=L$인 것이다.
+:::
+
+::: {.proof}
+(가)
+
+:   $s_n\to S$이고 $s_n$은 감소하므로 $s_n\ge S$다. 큰 $N$에서 $s_N<S+\varepsilon$이므로 $n\ge N$이면 $a_n<S+\varepsilon$이다. 한편 모든 $N$에서 $s_N\ge S>S-\varepsilon$이므로 $n\ge N$이면서 $a_n>S-\varepsilon$인 $n$이 있다.
+
+(나)
+
+:   (가)에 의해 $S-\frac1k<a_{n_k}<S+\frac1k$이고 $n_k>n_{k-1}$인 $n_k$를 차례로 고를 수 있다. 이 부분수열은 $S$로 수렴한다. 다른 부분수열의 극한은 (가)에 의해 모든 $\varepsilon$에 대해 $S+\varepsilon$ 이하이므로 $S$ 이하다.
+
+(다)
+
+:   $a_n\to L$이면 모든 부분수열이 $L$로 가므로 (나)와 하극한에 대한 같은 결과에 의해 둘 다 $L$이다. 거꾸로 둘 다 $L$이면 $\inf\{a_n,\dots\}\le a_n\le\sup\{a_n,\dots\}$의 양 끝이 $L$로 간다. $\square$
+:::
+
+## 평균의 극한이 있는 까닭
+
+어떤 양을 $n$개 모았을 때의 값을 $a_n$이라 합시다. 모아서 하면 이득이 있을 수 있지만 손해는 보지 않는다면 $a_{m+n}\le a_m+a_n$입니다. 이런 수열에서는 **하나당 평균** $\frac{a_n}n$이 언제나 극한을 가집니다.
+
+::: {#thm-fekete}
+## 페케테 보조정리
+모든 $m,n\ge1$에서 $a_{m+n}\le a_m+a_n$이고 $\frac{a_n}n$이 아래로 유계이면
+$$\lim_{n\to\infty}\frac{a_n}n=\inf_{n\ge1}\frac{a_n}n.$$
+:::
+
+::: {.proof}
+오른쪽 하한을 $c$라 하자. 언제나 $\frac{a_n}n\ge c$다. $\varepsilon>0$에 대해 $\frac{a_m}m<c+\varepsilon$인 $m$을 하나 고정한다.
+
+$n$을 $m$으로 나누어 $n=qm+r$ $(0\le r<m)$로 쓰면, 가정을 되풀이해서 $a_n\le q\,a_m+a_r$를 얻는다($a_0=0$으로 둔다). $C$를 $|a_0|,\dots,|a_{m-1}|$의 최댓값이라 하면
+$$\frac{a_n}n\le\frac{qm}n\cdot\frac{a_m}m+\frac Cn$$
+이다. $n\to\infty$이면 $\frac{qm}n\to1$, $\frac Cn\to0$이므로 오른쪽은 $\frac{a_m}m$으로 간다. 그러므로 큰 $n$에서 $\frac{a_n}n<c+2\varepsilon$이다. $\square$
+:::
+
+## 연습문제
+
+::: {.exercise}
+$\displaystyle\lim_{n\to\infty}\frac{3n^2+n}{n^2+5}$를 구하라.
+:::
+
+::: {.solution}
+분자와 분모를 $n^2$으로 나누면 $\frac{3+1/n}{1+5/n^2}\to\frac{3+0}{1+0}=3$이다.
+:::
+
+::: {.exercise}
+$a_n\to L$이면 $\frac{a_1+a_2+\cdots+a_n}n\to L$임을 보여라. 거꾸로는 성립하는가?
+:::
+
+::: {.solution}
+$b_n=a_n-L\to0$이라 하고 $\frac{b_1+\cdots+b_n}n\to0$을 보이면 된다. $\varepsilon>0$에 대해 $n>N$이면 $|b_n|<\frac\varepsilon2$인 $N$을 잡고 $C=|b_1|+\cdots+|b_N|$이라 하자. $n>N$이면 $\bigl|\frac{b_1+\cdots+b_n}n\bigr|\le\frac Cn+\frac\varepsilon2$이고, $n$이 더 커지면 $\frac Cn<\frac\varepsilon2$다. 거꾸로는 성립하지 않는다. $a_n=(-1)^n$의 평균은 $0$으로 가지만 $a_n$은 발산한다.
+:::
+
+::: {.exercise}
+$|a_{n+1}-a_n|\le\frac1{2^n}$이면 $a_n$이 수렴함을 보여라.
+:::
+
+::: {.solution}
+$m>n$이면 $|a_m-a_n|\le\frac1{2^n}+\frac1{2^{n+1}}+\cdots<\frac2{2^n}$이다. 오른쪽이 $0$으로 가므로 코시수열이고, 따라서 수렴한다.
+:::
+
+::: {.exercise}
+$\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n$임을 보이고, 등호가 성립하지 않는 예를 들어라.
+:::
+
+::: {.solution}
+$k\ge n$이면 $a_k+b_k\le\sup_{k\ge n}a_k+\sup_{k\ge n}b_k$다. 왼쪽의 상한을 취하고 $n\to\infty$로 보내면 된다. $a_n=(-1)^n$, $b_n=-(-1)^n$이면 왼쪽은 $0$, 오른쪽은 $2$다.
+:::

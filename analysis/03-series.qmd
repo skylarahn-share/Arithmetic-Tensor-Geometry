@@ -1,0 +1,239 @@
+---
+title: "[3장]{.chapter-no} 급수"
+pagetitle: "3장 급수"
+chapter: 3
+---
+
+무한히 많은 수를 더한다는 것은 무슨 뜻일까요? 끝까지 더하는 것은 불가능하므로, **유한개까지 더한 값의 극한**으로 정의합니다. 급수의 이론은 수열의 이론을 다시 쓰는 것이지만, 더하기에서만 생기는 새로운 현상이 있습니다. 더하는 순서를 바꾸면 합이 달라질 수 있다는 것이 그 하나입니다.
+
+## 급수의 합
+
+::: {#def-series}
+## 급수
+수열 $a_n$에 대해 $s_n=a_1+a_2+\cdots+a_n$을 **부분합**이라 한다. $s_n$이 $s$로 수렴하면 급수 $\sum_{n=1}^\infty a_n$이 **수렴한다**고 하고 $\sum_{n=1}^\infty a_n=s$로 쓴다. 수렴하지 않으면 **발산한다**고 한다.
+:::
+
+::: {#exm-geometric}
+## 등비급수
+$r\ne1$이면 $1+r+\cdots+r^n=\frac{1-r^{n+1}}{1-r}$이다. $|r|<1$이면 $r^{n+1}\to0$이므로
+$$\sum_{n=0}^\infty r^n=\frac1{1-r}$$
+이고, $|r|\ge1$이면 발산한다.
+:::
+
+극한의 계산에서 바로 $\sum(a_n+b_n)=\sum a_n+\sum b_n$, $\sum ca_n=c\sum a_n$을 얻습니다(오른쪽이 수렴할 때). 앞의 유한개 항을 바꾸어도 수렴하는지 아닌지는 변하지 않습니다.
+
+::: {#prp-tail}
+## 코시 판정법과 필요조건
+(가) $\sum a_n$이 수렴할 필요충분조건은 다음과 같다. 모든 $\varepsilon>0$에 대해 $N$이 있어 $m>n\ge N$이면 $|a_{n+1}+\cdots+a_m|<\varepsilon$이다.
+
+(나) $\sum a_n$이 수렴하면 $a_n\to0$이다.
+:::
+
+::: {.proof}
+(가)는 부분합 $s_n$에 코시 판정법([정리 2.8](02-sequences.qmd#cauchy-thm))을 쓴 것이다. $s_m-s_n=a_{n+1}+\cdots+a_m$이기 때문이다. (나)는 (가)에서 $m=n+1$로 두면 된다. $\square$
+:::
+
+(나)의 역은 성립하지 않습니다. 이것이 급수를 처음 배울 때 가장 흔히 하는 실수입니다.
+
+::: {#exm-harmonic}
+## 조화급수는 발산한다
+$\sum\frac1n$에서 항은 $0$으로 가지만 합은 무한히 커진다. 두 배씩 묶어 보면
+$$\underbrace{\tfrac13+\tfrac14}_{\ge\frac12}+\underbrace{\tfrac15+\cdots+\tfrac18}_{\ge\frac12}+\underbrace{\tfrac19+\cdots+\tfrac1{16}}_{\ge\frac12}+\cdots$$
+이므로 $s_{2^k}\ge1+\frac k2$다. 다만 아주 느리게 커진다. 처음 백만 개를 더해도 약 $14.4$다.
+:::
+
+## 음이 아닌 항의 급수
+
+$a_n\ge0$이면 부분합이 증가하므로, 단조수렴 정리([정리 2.5](02-sequences.qmd#monotone-thm))에 의해 **부분합이 위로 유계이기만 하면** 수렴합니다. 그래서 다른 급수와 비교하는 방법이 통합니다.
+
+::: {#thm-compare}
+## 비교판정법
+$0\le a_n\le b_n$이라 하자. $\sum b_n$이 수렴하면 $\sum a_n$도 수렴한다. $\sum a_n$이 발산하면 $\sum b_n$도 발산한다.
+:::
+
+::: {.proof}
+$\sum a_n$의 부분합은 $\sum b_n$의 부분합 이하이고, 그것은 $\sum_{n=1}^\infty b_n$ 이하다. 위로 유계이므로 수렴한다. 둘째 문장은 첫 문장의 대우다. $\square$
+:::
+
+::: {#thm-pseries}
+## $p$급수
+$\displaystyle\sum_{n=1}^\infty\frac1{n^p}$은 $p>1$이면 수렴하고 $p\le1$이면 발산한다.
+:::
+
+::: {.proof}
+$p\le1$이면 $\frac1{n^p}\ge\frac1n$이므로 조화급수와 비교하면 발산한다.
+
+$p>1$이라 하자. $2^k$부터 $2^{k+1}-1$까지의 항은 $2^k$개이고 각각 $\frac1{2^{kp}}$ 이하이므로 합은 $2^{k(1-p)}$ 이하다. 따라서 모든 부분합이 $\sum_{k=0}^\infty(2^{1-p})^k$ 이하다. $2^{1-p}<1$이므로 이 등비급수는 수렴하고, 부분합은 위로 유계다. $\square$
+:::
+
+$p=1$이 경계입니다. $\sum\frac1{n^{1.001}}$은 수렴하고 $\sum\frac1n$은 발산합니다.
+
+## 절대수렴
+
+항의 부호가 섞이면 서로 지워질 수 있습니다. 지워지는 효과에 기대지 않고 수렴하는 급수를 따로 구별합니다.
+
+::: {#def-absolute}
+## 절대수렴과 조건수렴
+$\sum|a_n|$이 수렴하면 $\sum a_n$이 **절대수렴한다**고 한다. 수렴하지만 절대수렴하지 않으면 **조건수렴한다**고 한다.
+:::
+
+::: {#thm-absolute}
+## 절대수렴하면 수렴한다
+$\sum|a_n|$이 수렴하면 $\sum a_n$도 수렴하고 $\bigl|\sum a_n\bigr|\le\sum|a_n|$이다.
+:::
+
+::: {.proof}
+$|a_{n+1}+\cdots+a_m|\le|a_{n+1}|+\cdots+|a_m|$이고 오른쪽은 [@prp-tail]에 의해 큰 $n$에서 $\varepsilon$보다 작다. 다시 [@prp-tail]에 의해 $\sum a_n$이 수렴한다. 부등식은 부분합의 삼각부등식에 극한을 취한 것이다. $\square$
+:::
+
+등비급수와 비교하면 쓰기 쉬운 판정법 두 개를 얻습니다.
+
+::: {#thm-rootratio}
+## 근판정법과 비판정법
+(가) $\alpha=\limsup\sqrt[n]{|a_n|}$이라 하자. $\alpha<1$이면 $\sum a_n$은 절대수렴하고, $\alpha>1$이면 발산한다.
+
+(나) $a_n\ne0$이고 $\limsup\bigl|\frac{a_{n+1}}{a_n}\bigr|<1$이면 절대수렴한다. 큰 $n$에서 항상 $\bigl|\frac{a_{n+1}}{a_n}\bigr|\ge1$이면 발산한다.
+:::
+
+::: {.proof}
+(가)
+
+:   $\alpha<1$이면 $\alpha<r<1$인 $r$을 잡는다. 상극한의 성질([명제 2.10](02-sequences.qmd#limsup-prp))에 의해 큰 $n$에서 $\sqrt[n]{|a_n|}<r$, 즉 $|a_n|<r^n$이다. 등비급수와 비교하면 된다. $\alpha>1$이면 $|a_n|>1$인 $n$이 무한히 많으므로 $a_n\to0$이 아니다.
+
+(나)
+
+:   첫 경우에는 $r<1$과 $N$이 있어 $n\ge N$에서 $|a_{n+1}|\le r|a_n|$이다. 그러면 $|a_{N+k}|\le r^k|a_N|$이고 등비급수와 비교하면 된다. 둘째 경우에는 $|a_n|$이 어느 때부터 줄지 않으므로 $0$으로 가지 않는다. $\square$
+:::
+
+$\alpha=1$이면 아무것도 말해 주지 않습니다. $\sum\frac1n$과 $\sum\frac1{n^2}$은 모두 $\alpha=1$이지만 하나는 발산하고 하나는 수렴합니다.
+
+::: {#exm-exp}
+## 지수함수의 급수
+모든 실수 $x$에서 $\sum_{n=0}^\infty\frac{x^n}{n!}$은 절대수렴한다. 이웃한 항의 비가 $\frac{|x|}{n+1}\to0$이기 때문이다. 이 합을 $\exp(x)$라 하자.
+:::
+
+## 부호가 번갈아 바뀌는 급수
+
+::: {#thm-alternating}
+## 교대급수 판정법
+$b_1\ge b_2\ge b_3\ge\cdots$이고 $b_n\to0$이면 $\sum_{n=1}^\infty(-1)^{n+1}b_n=b_1-b_2+b_3-\cdots$는 수렴한다. 합과 부분합 $s_n$의 차이는 $b_{n+1}$ 이하다.
+:::
+
+::: {.proof}
+$s_{2k+2}=s_{2k}+(b_{2k+1}-b_{2k+2})\ge s_{2k}$이고 $s_{2k+1}=s_{2k-1}-(b_{2k}-b_{2k+1})\le s_{2k-1}$이다. 또 $s_{2k+1}=s_{2k}+b_{2k+1}\ge s_{2k}$다. 즉 구간 $[s_{2k},s_{2k+1}]$은 점점 줄어드는 닫힌구간이고 길이는 $b_{2k+1}\to0$이다. 축소구간 정리([정리 1.9](01-real-numbers.qmd#nested-thm))에 의해 모든 구간에 속하는 $s$가 있고, 부분합은 $s$로 수렴한다. $s$는 언제나 이웃한 두 부분합 사이에 있으므로 $|s-s_n|\le|s_{n+1}-s_n|=b_{n+1}$이다. $\square$
+:::
+
+$1-\frac12+\frac13-\frac14+\cdots$는 수렴하지만 조화급수 때문에 절대수렴하지는 않습니다. 조건수렴하는 대표적인 예입니다. 합은 $\ln2\approx0.693$입니다(5장).
+
+## 순서를 바꾸면
+
+유한개를 더할 때는 순서가 상관없습니다. 무한급수에서는 그렇지 않을 수 있습니다. 위의 급수에서 **양의 항과 음의 항을 다른 순서로** 더해 봅시다. 목표를 정하고, 지금까지의 합이 목표 이하이면 다음 양의 항을, 목표를 넘으면 다음 음의 항을 더합니다.
+
+```{=html}
+<div class="lab" id="rearlab">
+  <svg viewBox="0 0 520 270" role="img" aria-label="더하는 순서를 바꾼 교대조화급수의 부분합"><g id="re-g"></g></svg>
+  <div class="row-ctl"><label for="re-a">목표</label><input id="re-a" type="range" min="-1" max="2" step="0.05" value="1.5"><output id="re-o" style="min-width:3em;font-weight:700"></output></div>
+  <div class="read" id="re-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),K=120,X=n=>20+490*n/K,Y=v=>190-75*v;
+  function draw(){
+    const T=+$('re-a').value;let p=1,q=2,s=0,d='',f=[];
+    for(let n=1;n<=4000;n++){let t;if(s<=T){t=1/p;f.push('+1/'+p);p+=2}else{t=-1/q;f.push('−1/'+q);q+=2}s+=t;if(n<=K)d+=(n>1?'L':'M')+X(n).toFixed(1)+' '+Y(s).toFixed(1)}
+    $('re-g').innerHTML=`<line x1="0" x2="520" y1="${Y(Math.LN2)}" y2="${Y(Math.LN2)}" stroke="#8a8f94" stroke-dasharray="3 5"/><line x1="0" x2="520" y1="${Y(T)}" y2="${Y(T)}" stroke="#c2513b" stroke-dasharray="6 5" stroke-width="1.5"/><path d="${d}" fill="none" stroke="#2f6f8f" stroke-width="2"/>`;
+    $('re-o').value=T.toFixed(2);
+    $('re-t').textContent=`${f.slice(0,7).join(' ')} … 의 순서로 더하면 4000번째 부분합은 ${s.toFixed(4)}입니다. 회색 점선은 원래 순서의 합 ${Math.LN2.toFixed(3)}입니다.`;
+  }
+  $('re-a').addEventListener('input',draw);draw();
+})();
+</script>
+```
+
+같은 수들을 빠짐없이 한 번씩 더하는데, 목표를 무엇으로 잡든 그 값으로 수렴합니다.
+
+::: {#thm-rearrange}
+## 재배열
+(가) $\sum a_n$이 절대수렴하면, 항의 순서를 어떻게 바꾸어도 수렴하고 합이 같다.
+
+(나) $\sum a_n$이 조건수렴하면, 임의의 실수 $T$에 대해 순서를 바꾸어 합이 $T$가 되게 할 수 있다.
+:::
+
+::: {.proof}
+(가)
+
+:   $\varepsilon>0$에 대해 $\sum_{n>N}|a_n|<\varepsilon$인 $N$을 잡는다. 바뀐 순서에서 $a_1,\dots,a_N$이 모두 나온 뒤의 부분합 $t$를 생각하자. $t$에서 $s_N=a_1+\cdots+a_N$을 빼면 번호가 $N$보다 큰 서로 다른 항들의 합만 남으므로 $|t-s_N|<\varepsilon$이다. $|s-s_N|\le\varepsilon$이므로 $|t-s|<2\varepsilon$이다.
+
+(나)
+
+:   양의 항들의 합과 음의 항들의 합은 모두 무한대로 발산한다. 둘 다 유한하면 절대수렴하고, 하나만 유한하면 원래 급수가 발산하기 때문이다. 이제 위의 방법대로 한다. 양의 항의 합이 무한하므로 언젠가 $T$를 넘고, 음의 항의 합도 무한하므로 언젠가 $T$ 아래로 내려온다. 이 일이 끝없이 되풀이되므로 모든 항이 쓰인다. 방향을 바꾼 뒤로 부분합과 $T$의 차이는 마지막으로 방향을 바꾼 항의 크기를 넘지 않고, $a_n\to0$이므로 이 차이는 $0$으로 간다. $\square$
+:::
+
+그래서 **절대수렴할 때만 마음 놓고 순서를 바꿀 수 있습니다.** 두 급수를 곱할 때도 마찬가지입니다.
+
+::: {#thm-product}
+## 급수의 곱
+$\sum_{n\ge0}a_n=A$와 $\sum_{n\ge0}b_n=B$가 모두 절대수렴하면, $c_n=a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$에 대해 $\sum_{n\ge0}c_n$도 절대수렴하고 합은 $AB$다.
+:::
+
+::: {.proof}
+모든 곱 $a_ib_j$를 한 줄로 늘어놓은 급수를 생각하자. 유한개를 골라 절댓값을 더하면 $(\sum|a_i|)(\sum|b_j|)$ 이하이므로 절대수렴한다. [@thm-rearrange] (가)에 의해 어떤 순서로 더해도 합이 같다. $i,j\le n$인 것을 차례로 더해 가면 부분합이 $(\sum_{i\le n}a_i)(\sum_{j\le n}b_j)\to AB$다. $i+j$가 같은 것끼리 차례로 더해 가면 $c_0+c_1+\cdots$이므로 이 합도 $AB$다. $|c_n|\le\sum_{i+j=n}|a_ib_j|$이므로 절대수렴한다. $\square$
+:::
+
+::: {#cor-expadd}
+## 지수법칙
+$\exp(x)\exp(y)=\exp(x+y)$다.
+:::
+
+::: {.proof}
+$c_n=\sum_{k=0}^n\frac{x^k}{k!}\frac{y^{n-k}}{(n-k)!}=\frac1{n!}\sum_{k=0}^n\binom nkx^ky^{n-k}=\frac{(x+y)^n}{n!}$이다. $\square$
+:::
+
+$\exp(1)=\sum\frac1{n!}$은 [예 2.5.1](02-sequences.qmd#e-exm)의 $e$와 같습니다(연습문제). 그래서 $\exp(x)$를 $e^x$으로 씁니다.
+
+## 멱급수
+
+::: {#thm-radius}
+## 수렴반지름
+$\sum_{n=0}^\infty c_nx^n$에서 $\alpha=\limsup\sqrt[n]{|c_n|}$, $R=\frac1\alpha$라 하자($\alpha=0$이면 $R=\infty$, $\alpha=\infty$이면 $R=0$). $|x|<R$이면 절대수렴하고 $|x|>R$이면 발산한다. $R$을 **수렴반지름**이라 한다.
+:::
+
+::: {.proof}
+$\limsup\sqrt[n]{|c_nx^n|}=\alpha|x|$이므로 [@thm-rootratio]을 쓰면 된다. $\alpha|x|<1$은 $|x|<R$과 같다. $\square$
+:::
+
+$|x|=R$에서는 경우마다 다릅니다. $\sum x^n$, $\sum\frac{x^n}n$, $\sum\frac{x^n}{n^2}$은 모두 $R=1$이지만, 첫째는 $x=\pm1$에서 모두 발산하고, 둘째는 $x=-1$에서만 수렴하고, 셋째는 양쪽에서 수렴합니다.
+
+## 연습문제
+
+::: {.exercise}
+다음 급수의 수렴을 판정하라. (가) $\sum\frac{n^3}{2^n}$ (나) $\sum\frac1{n(n+1)}$ (다) $\sum\frac{n!}{n^n}$
+:::
+
+::: {.solution}
+(가) $\sqrt[n]{n^3/2^n}\to\frac12$이므로 수렴한다. (나) $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$이므로 부분합이 $1-\frac1{n+1}\to1$이다. (다) 이웃한 항의 비는 $\bigl(\frac n{n+1}\bigr)^n=\bigl(1+\frac1n\bigr)^{-n}\to\frac1e<1$이므로 수렴한다.
+:::
+
+::: {.exercise}
+$\lim(1+\frac1n)^n=\sum_{k=0}^\infty\frac1{k!}$임을 보여라.
+:::
+
+::: {.solution}
+$a_n=(1+\frac1n)^n$의 $k$번째 항은 $\frac1{k!}$ 이하이므로 $a_n\le\sum_{k=0}^n\frac1{k!}$이고 $e\le\sum\frac1{k!}$이다. 거꾸로 $m$을 고정하고 $n\ge m$에서 앞의 $m+1$개 항만 남기면 $a_n\ge\sum_{k=0}^m\frac1{k!}(1-\frac1n)\cdots(1-\frac{k-1}n)$이다. $n\to\infty$이면 $e\ge\sum_{k=0}^m\frac1{k!}$이고, $m\to\infty$로 보내면 된다.
+:::
+
+::: {.exercise}
+$e$가 무리수임을 보여라.
+:::
+
+::: {.solution}
+$e=\frac pq$라 하고 $x=q!\bigl(e-\sum_{k=0}^q\frac1{k!}\bigr)$라 하자. $q!\,e$와 $\frac{q!}{k!}$이 정수이므로 $x$는 정수다. 한편 $x=\frac1{q+1}+\frac1{(q+1)(q+2)}+\cdots$이므로 $0<x<\frac1{q+1}+\frac1{(q+1)^2}+\cdots=\frac1q\le1$이다. $0$과 $1$ 사이에는 정수가 없으므로 모순이다.
+:::
+
+::: {.exercise}
+$a_n\ge0$이고 $\sum a_n$이 수렴하면 $\sum a_n^2$도 수렴함을 보여라. $a_n\ge0$이라는 조건이 없으면 어떻게 되는가?
+:::
+
+::: {.solution}
+$a_n\to0$이므로 큰 $n$에서 $a_n\le1$이고 $a_n^2\le a_n$이다. 비교하면 된다. 조건이 없으면 성립하지 않는다. $a_n=\frac{(-1)^n}{\sqrt n}$은 교대급수로 수렴하지만 $a_n^2=\frac1n$의 합은 발산한다.
+:::

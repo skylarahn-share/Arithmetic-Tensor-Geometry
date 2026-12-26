@@ -22,8 +22,8 @@ page-navigation: false
     <a class="card-subject" href="analysis/index.html">
       <img src="assets/analysis.svg" alt="">
       <h2>해석학</h2>
-      <p>수열과 극한, 연속, 미분과 적분</p>
-      <span class="state">준비 중</span>
+      <p>극한과 연속, 미적분, 르베그 적분, 복소해석</p>
+      <span class="state">8장 작성</span>
     </a>
     <a class="card-subject" href="number-theory/index.html">
       <img src="assets/number-theory.svg" alt="">

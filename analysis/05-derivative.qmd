@@ -1,0 +1,257 @@
+---
+title: "[5장]{.chapter-no} 미분"
+pagetitle: "5장 미분"
+chapter: 5
+jupyter: python3
+---
+
+미분은 함수를 한 점 근처에서 **일차함수로 바꾸어 보는 일**입니다. 곡선을 확대하면 직선처럼 보인다는 뜻입니다. 이 장에서는 이 관점으로 계산 규칙을 다시 증명하고, 한 점에서의 정보를 구간 전체의 정보로 바꾸어 주는 **평균값 정리**와, 다항식으로 더 정밀하게 다가가는 **테일러 정리**를 증명합니다.
+
+## 미분계수
+
+::: {#def-derivative}
+## 미분계수와 도함수
+$f$가 $a$를 포함하는 열린구간에서 정의되고 극한
+$$f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}$$
+가 있으면 $f$가 $a$에서 **미분가능**하다고 하고 $f'(a)$를 **미분계수**라 한다. 열린구간의 모든 점에서 미분가능하면 $x$에 $f'(x)$를 대응시킨 함수를 **도함수**라 한다. $f$가 $n$번 미분가능할 때 $n$번째 도함수를 $f^{(n)}$으로 쓴다.
+:::
+
+분수의 극한을 직접 다루면 분모가 $0$이 되는 경우를 늘 걱정해야 합니다. 다음처럼 바꾸어 쓰면 편합니다.
+
+::: {#prp-caratheodory}
+## 분수 없이 쓰기
+$f$가 $a$에서 미분가능할 필요충분조건은, $a$에서 연속인 함수 $\varphi$가 있어
+$$f(x)=f(a)+\varphi(x)(x-a)$$
+로 쓸 수 있는 것이다. 이때 $f'(a)=\varphi(a)$다. 특히 미분가능하면 연속이다.
+:::
+
+::: {.proof}
+$x\ne a$이면 $\varphi(x)$는 $\frac{f(x)-f(a)}{x-a}$일 수밖에 없다. 이 함수가 $a$에서 연속이 되도록 $\varphi(a)$를 정할 수 있다는 것은 $x\to a$일 때 극한이 있다는 말이고, 그 값이 $f'(a)$다. 오른쪽은 연속함수들의 곱과 합이므로 $f$는 $a$에서 연속이다. $\square$
+:::
+
+역은 성립하지 않습니다. $f(x)=|x|$는 $0$에서 연속이지만, 오른쪽에서 본 기울기는 $1$이고 왼쪽에서 본 기울기는 $-1$이라 미분가능하지 않습니다. 모든 점에서 연속이면서 **어느 점에서도 미분가능하지 않은** 함수도 있습니다(8장).
+
+::: {#thm-rules}
+## 미분의 계산 규칙
+$f,g$가 $a$에서 미분가능하면 다음이 성립한다.
+
+(가) $(f+g)'(a)=f'(a)+g'(a)$
+
+(나) $(fg)'(a)=f'(a)g(a)+f(a)g'(a)$
+
+(다) $g(a)\ne0$이면 $\bigl(\frac fg\bigr)'(a)=\dfrac{f'(a)g(a)-f(a)g'(a)}{g(a)^2}$
+
+(라) $g$가 $f(a)$에서 미분가능하면 $(g\circ f)'(a)=g'(f(a))\,f'(a)$
+:::
+
+::: {.proof}
+$f(x)=f(a)+\varphi(x)(x-a)$, $g(x)=g(a)+\psi(x)(x-a)$로 쓴다.
+
+(가), (나)
+
+:   더하면 $x-a$의 계수가 $\varphi+\psi$다. 곱하면
+    $$f(x)g(x)=f(a)g(a)+\bigl[\varphi(x)g(x)+f(a)\psi(x)\bigr](x-a)$$
+    이고, 대괄호 안은 $a$에서 연속이며 값이 $f'(a)g(a)+f(a)g'(a)$다.
+
+(다)
+
+:   $\frac1{g(x)}-\frac1{g(a)}=-\frac{\psi(x)}{g(x)g(a)}(x-a)$이므로 $\bigl(\frac1g\bigr)'(a)=-\frac{g'(a)}{g(a)^2}$이다. (나)를 $f\cdot\frac1g$에 쓴다.
+
+(라)
+
+:   $b=f(a)$라 하고 $g(y)=g(b)+\psi(y)(y-b)$로 쓴다. $y=f(x)$를 넣으면 $g(f(x))=g(b)+\psi(f(x))\varphi(x)(x-a)$다. $\psi(f(x))\varphi(x)$는 $a$에서 연속이고 값은 $g'(b)f'(a)$다. $\square$
+:::
+
+::: {#prp-inverse}
+## 역함수의 미분
+$f$가 열린구간에서 연속이고 계속 증가하거나 계속 감소하면 역함수 $g$도 연속이다. $f$가 $a$에서 미분가능하고 $f'(a)\ne0$이면 $g$는 $b=f(a)$에서 미분가능하고 $g'(b)=\frac1{f'(a)}$이다.
+:::
+
+::: {.proof}
+증가하는 경우만 보자.
+
+연속
+
+:   $\varepsilon>0$을 작게 잡아 $a\pm\varepsilon$이 구간 안에 있게 한다. $f(a-\varepsilon)<b<f(a+\varepsilon)$이고, $y$가 이 두 값 사이에 있으면 $a-\varepsilon<g(y)<a+\varepsilon$이다. 그러므로 $g$는 $b$에서 연속이다.
+
+미분
+
+:   $f(x)=b+\varphi(x)(x-a)$에 $x=g(y)$를 넣으면 $y-b=\varphi(g(y))(g(y)-a)$다. $\varphi(a)\ne0$이고 $f$가 일대일이므로 $\varphi$는 $0$이 되지 않는다. 그러므로 $g(y)=a+\frac1{\varphi(g(y))}(y-b)$이고, 계수는 $b$에서 연속이며 값이 $\frac1{f'(a)}$이다. $\square$
+:::
+
+::: {#exm-explog}
+## 지수함수와 로그함수
+[예 3.7.1](03-series.qmd#exp-exm)의 $e^x=\sum\frac{x^n}{n!}$을 미분하자. $|h|\le1$이면
+$$\Bigl|\frac{e^h-1}h-1\Bigr|\le\sum_{n\ge2}\frac{|h|^{n-1}}{n!}\le|h|\sum_{n\ge2}\frac1{n!}\le|h|$$
+이므로 $\frac{e^h-1}h\to1$이고, $\frac{e^{x+h}-e^x}h=e^x\frac{e^h-1}h\to e^x$다. 즉 $(e^x)'=e^x$이다.
+
+$e^x$은 증가하고 모든 양수를 값으로 가진다. 역함수를 $\ln x$라 하면 $(\ln x)'=\frac1{e^{\ln x}}=\frac1x$이다. $x>0$에서 $x^a=e^{a\ln x}$으로 정하면 $(x^a)'=ax^{a-1}$이다.
+:::
+
+삼각함수의 도함수 $(\sin x)'=\cos x$, $(\cos x)'=-\sin x$는 고등학교에서 배운 대로 쓰겠습니다. 8장에서 급수로 다시 정의합니다.
+
+## 극값과 평균값 정리
+
+::: {#thm-fermat}
+## 극값에서는 미분계수가 0이다
+$f$가 열린구간의 점 $c$에서 미분가능하고, $c$ 근처에서 $f(c)$가 가장 크거나 가장 작으면 $f'(c)=0$이다.
+:::
+
+::: {.proof}
+$f(c)$가 가장 크다고 하자. $x>c$이면 $\frac{f(x)-f(c)}{x-c}\le0$이므로 극한도 $f'(c)\le0$이다. $x<c$이면 같은 분수가 $0$ 이상이므로 $f'(c)\ge0$이다. $\square$
+:::
+
+::: {#thm-mvt}
+## 평균값 정리
+$f$가 $[a,b]$에서 연속이고 $(a,b)$에서 미분가능하면
+$$f(b)-f(a)=f'(c)(b-a)$$
+인 $c\in(a,b)$가 있다.
+:::
+
+::: {.proof}
+$f(a)=f(b)$인 경우(롤의 정리)
+
+:   최대·최소 정리([따름정리 4.10.1](04-continuity.qmd#extreme-cor))에 의해 $f$는 최댓값과 최솟값을 가진다. 둘 다 끝점에서 나오면 $f$는 상수이고 모든 점에서 $f'=0$이다. 아니면 적어도 하나가 안쪽 점 $c$에서 나오고, [@thm-fermat]에 의해 $f'(c)=0$이다.
+
+일반적인 경우
+
+:   두 끝점을 잇는 직선을 뺀 함수 $h(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a)$는 $h(a)=h(b)=f(a)$다. 롤의 정리에 의해 $h'(c)=0$인 $c$가 있고, 이것이 원하는 식이다. $\square$
+:::
+
+```{python}
+#| label: fig-mvt
+#| fig-cap: "평균값 정리. 두 끝점을 잇는 직선과 평행한 접선이 적어도 하나 있다."
+#| fig-alt: "곡선 위의 두 끝점을 잇는 선분과, 그와 평행한 접선 두 개"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+f = lambda x: .32 * x**3 - 1.35 * x**2 + 1.7 * x + .55; d = lambda x: .96 * x**2 - 2.7 * x + 1.7
+a, b = .1, 3; m = (f(b) - f(a)) / (b - a)
+fig, ax = plt.subplots(figsize=(6, 3.3)); x = np.linspace(0, 3.1, 300)
+ax.plot(x, f(x), color="black", lw=2.2); ax.plot([a, b], [f(a), f(b)], color=BLUE, lw=2)
+for c in np.roots([.96, -2.7, 1.7 - m]):
+    t = np.array([c - .7, c + .7]); ax.plot(t, f(c) + m * (t - c), color=RED, lw=2); ax.plot(c, f(c), "o", color=RED, ms=6)
+for p, n, dy in ((a, "$a$", -.32), (b, "$b$", -.32)): ax.plot(p, f(p), "o", color=BLUE, ms=6); ax.text(p + .03, f(p) + dy, n, fontsize=15)
+ax.axis("off"); plt.tight_layout(); plt.show()
+```
+
+평균값 정리는 **도함수의 정보를 함수의 정보로** 옮겨 줍니다.
+
+::: {#cor-monotone}
+## 도함수의 부호와 증감
+구간에서 $f$가 미분가능할 때, 항상 $f'=0$이면 $f$는 상수다. 항상 $f'\ge0$이면 $f$는 감소하지 않고, 항상 $f'>0$이면 증가한다. 항상 $|f'|\le M$이면 $|f(x)-f(y)|\le M|x-y|$다.
+:::
+
+::: {.proof}
+$x<y$에 대해 $f(y)-f(x)=f'(c)(y-x)$인 $c$가 있다. $f'(c)$의 부호와 크기를 넣으면 모두 나온다. $\square$
+:::
+
+::: {#thm-cauchymvt}
+## 코시의 평균값 정리와 로피탈의 정리
+(가) $f,g$가 $[a,b]$에서 연속이고 $(a,b)$에서 미분가능하면 $(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)$인 $c\in(a,b)$가 있다.
+
+(나) $x\to a^+$일 때 $f(x)\to0$, $g(x)\to0$이고, $a$의 오른쪽 가까이에서 $g'(x)\ne0$이며 $\frac{f'(x)}{g'(x)}\to L$이면 $\frac{f(x)}{g(x)}\to L$이다.
+:::
+
+::: {.proof}
+(가)
+
+:   $h(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)$는 $h(a)=h(b)$다. 롤의 정리를 쓴다.
+
+(나)
+
+:   $f(a)=g(a)=0$으로 정하면 $a$에서도 연속이다. 평균값 정리와 $g'\ne0$에 의해 $x>a$에서 $g(x)\ne0$이다. (가)에 의해 $\frac{f(x)}{g(x)}=\frac{f'(c)}{g'(c)}$인 $c\in(a,x)$가 있고, $x\to a^+$이면 $c\to a^+$이므로 $L$로 간다. $\square$
+:::
+
+## 테일러 정리
+
+일차함수보다 더 정밀하게 다가가려면 다항식의 차수를 높입니다. $a$에서 $f$와 $n$번째 미분계수까지 모두 같은 다항식은
+$$P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k$$
+이고, 이것을 $f$의 $n$차 **테일러 다항식**이라 합니다. 차이는 얼마나 될까요?
+
+::: {#thm-taylor}
+## 테일러 정리
+$f$가 $a$를 포함하는 열린구간에서 $n+1$번 미분가능하면, 그 구간의 $x\ne a$에 대해
+$$f(x)=P_n(x)+\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$$
+인 $c$가 $a$와 $x$ 사이에 있다.
+:::
+
+::: {.proof}
+$x$를 고정하고 $f(x)=P_n(x)+M(x-a)^{n+1}$이 되도록 수 $M$을 정한다. $g(t)=f(t)-P_n(t)-M(t-a)^{n+1}$이라 하자. $M=\frac{f^{(n+1)}(c)}{(n+1)!}$임을 보이면 된다. $P_n$은 $n$차 이하이므로 $g^{(n+1)}(t)=f^{(n+1)}(t)-(n+1)!\,M$이다. 즉 $g^{(n+1)}(c)=0$인 $c$를 찾으면 된다.
+
+$g(a)=g'(a)=\cdots=g^{(n)}(a)=0$이고 $g(x)=0$이다. 롤의 정리에 의해 $g'(c_1)=0$인 $c_1$이 $a$와 $x$ 사이에 있다. $g'(a)=g'(c_1)=0$이므로 $g''(c_2)=0$인 $c_2$가 $a$와 $c_1$ 사이에 있다. $n+1$번 되풀이하면 $c=c_{n+1}$을 얻는다. $\square$
+:::
+
+$n=0$이면 평균값 정리입니다. 차수를 올리며 $\sin x$에 다가가는 모습을 보세요.
+
+```{=html}
+<div class="lab" id="taylab">
+  <svg viewBox="0 0 520 260" role="img" aria-label="사인함수와 테일러 다항식"><g id="ta-g"></g></svg>
+  <div class="row-ctl"><label for="ta-n">차수</label><input id="ta-n" type="range" min="1" max="21" step="2" value="5"><output id="ta-o" style="min-width:2em;font-weight:700"></output></div>
+  <div class="read" id="ta-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),X=x=>260+29*x,Y=y=>130-58*y,P=(x,n)=>{let s=0,t=x;for(let k=1;k<=n;k+=2){s+=t;t*=-x*x/((k+1)*(k+2))}return s};
+  const line=f=>{let d='',on=false;for(let i=0;i<=360;i++){const x=-9+i/20,y=f(x);if(Math.abs(y)<3){d+=(on?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);on=true}else on=false}return d};
+  function draw(){
+    const n=+$('ta-n').value;let r=0;while(r<9&&Math.abs(P(r,n)-Math.sin(r))<.01)r+=.01;
+    $('ta-g').innerHTML=`<line x1="0" x2="520" y1="130" y2="130" stroke="#b9bcbe"/><rect x="${X(-r)}" width="${X(r)-X(-r)}" y="0" height="260" fill="#2f6f8f" fill-opacity=".1"/><path d="${line(Math.sin)}" fill="none" stroke="#1b1b1b" stroke-width="2.5"/><path d="${line(x=>P(x,n))}" fill="none" stroke="#c2513b" stroke-width="2.5"/>`;
+    $('ta-o').value=n;$('ta-t').textContent=`오차가 0.01보다 작은 범위는 약 −${r.toFixed(1)}부터 ${r.toFixed(1)}까지입니다.`;
+  }
+  $('ta-n').addEventListener('input',draw);draw();
+})();
+</script>
+```
+
+::: {#exm-taylor}
+## 테일러 급수
+
+(가) $\sin x$의 모든 도함수는 크기가 $1$ 이하이므로 나머지는 $\frac{|x|^{n+1}}{(n+1)!}$ 이하이고 $0$으로 간다. 따라서 모든 $x$에서 $\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots$다.
+
+(나) $f(x)=\ln(1+x)$는 $f^{(k)}(x)=(-1)^{k-1}\frac{(k-1)!}{(1+x)^k}$이다. $a=0$, $0\le x\le1$이면 나머지의 크기는 $\frac{x^{n+1}}{(n+1)(1+c)^{n+1}}\le\frac1{n+1}\to0$이다. $x=1$에서 $\ln2=1-\frac12+\frac13-\cdots$을 얻는다.
+:::
+
+나머지가 $0$으로 간다는 것은 **확인해야 할 일**입니다. 언제나 그렇지는 않습니다.
+
+::: {#exm-flat}
+## 테일러 급수가 함수와 다른 예
+$x\ne0$에서 $f(x)=e^{-1/x^2}$, $f(0)=0$이라 하자. 모든 $k$에 대해 $f^{(k)}(0)=0$이다. 그러므로 $0$에서의 테일러 급수는 $0$이지만, $x\ne0$에서 $f(x)>0$이다.
+:::
+
+::: {.proof note="위의 예에서 모든 미분계수가 0임을 보이기"}
+$x\ne0$에서 $f^{(k)}(x)$는 $q\bigl(\frac1x\bigr)e^{-1/x^2}$ 꼴이다($q$는 다항식). $t=\frac1x$로 두면 $e^{t^2}\ge\frac{t^{2m}}{m!}$이므로 어떤 거듭제곱에 대해서도 $|t|^je^{-t^2}\to0$ $(|t|\to\infty)$이다. $f^{(k)}(0)=0$이라 가정하면 $\frac{f^{(k)}(x)-0}x=\frac1x\,q\bigl(\frac1x\bigr)e^{-1/x^2}\to0$이므로 $f^{(k+1)}(0)=0$이다. 귀납법으로 끝난다. $\square$
+:::
+
+## 연습문제
+
+::: {.exercise}
+$x>0$에서 $\ln x\le x-1$이고 등호는 $x=1$일 때만 성립함을 보여라.
+:::
+
+::: {.solution}
+$f(x)=x-1-\ln x$는 $f'(x)=1-\frac1x$이므로 $(0,1)$에서 감소하고 $(1,\infty)$에서 증가한다. 따라서 $x=1$에서만 최솟값 $f(1)=0$을 가진다.
+:::
+
+::: {.exercise}
+$\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$를 두 가지 방법으로 구하라.
+:::
+
+::: {.solution}
+로피탈의 정리를 두 번 쓰면 $\frac{\sin x}{2x}$, $\frac{\cos x}2\to\frac12$이다. 테일러 정리로는 $\cos x=1-\frac{x^2}2+\frac{\cos c}{24}x^4$이므로 $\frac{1-\cos x}{x^2}=\frac12-\frac{\cos c}{24}x^2\to\frac12$이다.
+:::
+
+::: {.exercise}
+$f$가 $\mathbb R$에서 미분가능하고 모든 $x$에서 $f'(x)=f(x)$이면 $f(x)=Ce^x$ 꼴임을 보여라.
+:::
+
+::: {.solution}
+$g(x)=f(x)e^{-x}$는 $g'(x)=f'(x)e^{-x}-f(x)e^{-x}=0$이므로 상수 $C$다.
+:::
+
+::: {.exercise}
+도함수는 연속이 아닐 수 있다. $x\ne0$에서 $f(x)=x^2\sin\frac1x$, $f(0)=0$일 때 $f'$이 $0$에서 연속이 아님을 보여라.
+:::
+
+::: {.solution}
+$\bigl|\frac{f(x)}x\bigr|=|x\sin\frac1x|\le|x|\to0$이므로 $f'(0)=0$이다. $x\ne0$에서 $f'(x)=2x\sin\frac1x-\cos\frac1x$이고, $x=\frac1{2\pi n}\to0$에서 $f'(x)=-1$이므로 $f'(0)$으로 가지 않는다.
+:::

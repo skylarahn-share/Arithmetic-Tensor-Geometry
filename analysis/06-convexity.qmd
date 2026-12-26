@@ -1,0 +1,211 @@
+---
+title: "[6장]{.chapter-no} 볼록함수와 부등식"
+pagetitle: "6장 볼록함수와 부등식"
+chapter: 6
+jupyter: python3
+---
+
+그래프 위의 두 점을 이은 선분이 언제나 그래프보다 위에 있는 함수를 **볼록함수**라 합니다. 단순한 조건이지만 결과가 풍부합니다. 산술·기하 평균, 코시–슈바르츠, 횔더 같은 이름난 부등식이 모두 이 그림 하나에서 나옵니다. 학부 과정에서 빠지는 일이 많은 주제라 한 장을 따로 두었습니다.
+
+## 볼록함수
+
+::: {#def-convex}
+## 볼록함수
+구간 $I$에서 정의된 함수 $f$가 모든 $x,y\in I$와 $0\le t\le1$에 대해
+$$f\bigl((1-t)x+ty\bigr)\le(1-t)f(x)+tf(y)$$
+를 만족하면 **볼록**하다고 한다. $x\ne y$, $0<t<1$에서 항상 $<$이면 **강볼록**하다고 한다. $-f$가 볼록하면 $f$를 **오목**하다고 한다.
+:::
+
+$(1-t)x+ty$는 $x$에서 $y$까지 $t$만큼 간 점이고, 오른쪽은 같은 만큼 간 선분의 높이입니다. 우리말로 볼록이라 하면 위로 볼록한 모양을 떠올리기 쉽지만, 수학에서 볼록함수는 $x^2$처럼 **아래로 처진** 모양입니다. 그래프 윗부분이 볼록집합이기 때문입니다.
+
+볼록함수를 다루는 열쇠는 기울기입니다.
+
+::: {#lem-slopes}
+## 세 기울기
+$f$가 볼록하고 $x<y<z$이면
+$$\frac{f(y)-f(x)}{y-x}\le\frac{f(z)-f(x)}{z-x}\le\frac{f(z)-f(y)}{z-y}.$$
+:::
+
+::: {.proof}
+$y=(1-t)x+tz$로 쓰면 $t=\frac{y-x}{z-x}$다. 볼록성에서 $f(y)-f(x)\le t(f(z)-f(x))$이고, 양변을 $y-x=t(z-x)$로 나누면 첫 부등식이다. 또 $f(z)-f(y)\ge(1-t)(f(z)-f(x))$이고, $z-y=(1-t)(z-x)$로 나누면 둘째 부등식이다. $\square$
+:::
+
+```{python}
+#| label: fig-convex
+#| fig-cap: "왼쪽: 볼록함수의 그래프는 두 점을 이은 선분 아래에 있고, 오른쪽으로 갈수록 기울기가 커진다. 오른쪽: 어느 점에서든 그래프를 아래에서 받치는 직선이 있다. 뾰족한 점에서는 그런 직선이 여러 개다."
+#| fig-alt: "왼쪽은 볼록한 곡선과 세 개의 현, 오른쪽은 꺾인 점이 있는 볼록한 곡선과 그 점을 지나는 두 개의 받침 직선"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.3))
+ax = axs[0]; f = lambda x: .5 * x**2; x = np.linspace(-2.1, 2.5, 200); ax.plot(x, f(x), color="black", lw=2.2)
+P = [-1.7, .4, 2.2]
+for (i, j), c in zip(((0, 1), (0, 2), (1, 2)), (BLUE, GRAY, RED)): ax.plot([P[i], P[j]], [f(P[i]), f(P[j])], color=c, lw=2)
+for p, n, dx, dy in zip(P, "xyz", (-.32, .05, .12), (-.1, -.38, -.15)): ax.plot(p, f(p), "o", color="black", ms=6); ax.text(p + dx, f(p) + dy, f"${n}$", fontsize=15)
+ax.axis("off"); ax = axs[1]; g = lambda x: np.where(x < .3, .25 * (x - .3)**2 - .25 * (x - .3), .3 * (x - .3)**2 + .55 * (x - .3)); x = np.linspace(-2, 2.4, 300)
+ax.plot(x, g(x), color="black", lw=2.2); t = np.array([-1.5, 2.1])
+for m, c in ((-.1, BLUE), (.38, RED)): ax.plot(t, m * (t - .3), color=c, lw=2)
+ax.plot(.3, 0, "o", color="black", ms=6); ax.text(.22, -.42, "$a$", fontsize=15); ax.set_ylim(-1, 2.4); ax.axis("off")
+plt.tight_layout(); plt.show()
+```
+
+::: {#thm-support}
+## 연속성과 받침 직선
+$f$가 열린구간 $I$에서 볼록하고 $a\in I$라 하자.
+
+(가) 왼쪽 미분계수 $f'_-(a)$와 오른쪽 미분계수 $f'_+(a)$가 모두 있고 $f'_-(a)\le f'_+(a)$다.
+
+(나) $f$는 $a$에서 연속이다.
+
+(다) $f'_-(a)\le m\le f'_+(a)$이면 모든 $x\in I$에 대해 $f(x)\ge f(a)+m(x-a)$다.
+:::
+
+::: {.proof}
+$x\ne a$에 대해 $s(x)=\frac{f(x)-f(a)}{x-a}$라 하자. [@lem-slopes]에 의해 $s$는 감소하지 않는 함수다. ($a$의 양쪽에 있는 두 점, 같은 쪽에 있는 두 점 모두 그렇다.)
+
+(가)
+
+:   $x$가 오른쪽에서 $a$로 다가가면 $s(x)$는 줄어들고, 왼쪽 점에서의 값보다 작아지지 않으므로 극한이 있다. 그 극한이 $f'_+(a)=\inf_{x>a}s(x)$다. 마찬가지로 $f'_-(a)=\sup_{x<a}s(x)$이고, 왼쪽의 값은 모두 오른쪽의 값 이하이므로 $f'_-(a)\le f'_+(a)$다.
+
+(나)
+
+:   $f(x)=f(a)+s(x)(x-a)$이고 $a$ 근처에서 $s(x)$가 유계이므로 $x\to a$이면 $f(x)\to f(a)$다.
+
+(다)
+
+:   $x>a$이면 $s(x)\ge f'_+(a)\ge m$이고, $x<a$이면 $s(x)\le f'_-(a)\le m$이다. 두 경우 모두 $x-a$를 곱하면 $f(x)-f(a)\ge m(x-a)$다. $\square$
+:::
+
+(다)의 직선을 $a$에서의 **받침 직선**이라 합니다. 미분가능하면 접선 하나뿐입니다. 한 점 근처의 정보가 구간 전체를 아래에서 누른다는 점이 볼록함수의 힘입니다.
+
+::: {#cor-globalmin}
+## 볼록함수의 최솟값
+열린구간에서 볼록한 함수가 $a$에서 미분가능하고 $f'(a)=0$이면 $f(a)$는 전체의 최솟값이다.
+:::
+
+::: {.proof}
+$m=0$인 받침 직선이 $f(x)\ge f(a)$를 말한다. $\square$
+:::
+
+::: {#thm-second}
+## 볼록함수의 판정법
+$f$가 열린구간에서 미분가능하면, $f$가 볼록할 필요충분조건은 $f'$이 감소하지 않는 것이다. 두 번 미분가능하면 $f''\ge0$과 같다. 항상 $f''>0$이면 강볼록하다.
+:::
+
+::: {.proof}
+볼록하면
+
+:   $x<z$라 하자. 받침 직선에서 $f(z)\ge f(x)+f'(x)(z-x)$이고 $f(x)\ge f(z)+f'(z)(x-z)$다. 더하면 $0\ge(f'(x)-f'(z))(z-x)$이므로 $f'(x)\le f'(z)$다.
+
+$f'$이 감소하지 않으면
+
+:   $x<z$, $y=(1-t)x+tz$ $(0<t<1)$라 하자. 평균값 정리([정리 5.6](05-derivative.qmd#mvt-thm))에 의해 $\frac{f(y)-f(x)}{y-x}=f'(c)$, $\frac{f(z)-f(y)}{z-y}=f'(d)$이고 $c<y<d$이므로 $f'(c)\le f'(d)$다. $y-x=t(z-x)$, $z-y=(1-t)(z-x)$를 넣어 정리하면 $f(y)\le(1-t)f(x)+tf(z)$다. $f'(c)<f'(d)$이면 $<$가 된다.
+
+두 번 미분가능하면
+
+:   $f'$이 감소하지 않는 것은 $f''\ge0$과 같고, $f''>0$이면 $f'$이 증가한다. $\square$
+:::
+
+::: {#exm-convex}
+## 볼록함수의 예
+
+- $e^x$은 $f''=e^x>0$이므로 강볼록하다. $\ln x$는 $f''=-\frac1{x^2}<0$이므로 오목하다.
+- $x\ge0$에서 $x^p$은 $p>1$이면 강볼록하다. $x\ln x$는 $x>0$에서 $f''=\frac1x>0$이므로 강볼록하다.
+- $|x|$는 $0$에서 미분가능하지 않지만 볼록하다. 삼각부등식에서 바로 나온다.
+- 볼록함수의 합, 양의 상수배, 여러 볼록함수의 최댓값도 볼록하다.
+:::
+
+## 옌센 부등식
+
+볼록함수의 정의는 두 점을 $1-t$와 $t$의 무게로 섞은 것입니다. 점이 여럿이어도 마찬가지입니다.
+
+::: {#thm-jensen}
+## 옌센 부등식
+$f$가 구간 $I$에서 볼록하고, $x_1,\dots,x_n\in I$, $p_i\ge0$, $\sum p_i=1$이면
+$$f\Bigl(\sum_ip_ix_i\Bigr)\le\sum_ip_if(x_i)$$
+이다. $f$가 강볼록하면 등호는 $p_i>0$인 $x_i$가 모두 같을 때만 성립한다.
+:::
+
+::: {.proof}
+$a=\sum p_ix_i$라 하자. $a$가 $I$의 끝점이면 $p_i>0$인 $x_i$가 모두 $a$이므로 등식이다. 그렇지 않으면 $a$에서의 받침 직선 $f(x)\ge f(a)+m(x-a)$가 있다. $x=x_i$를 넣고 $p_i$를 곱해 더하면
+$$\sum_ip_if(x_i)\ge f(a)+m\Bigl(\sum_ip_ix_i-a\Bigr)=f(a).$$
+강볼록하면 받침 직선은 $a$에서만 그래프와 만난다. 다른 점 $b$에서도 만나면 $a$와 $b$ 사이에서 그래프가 직선보다 아래로 내려가기 때문이다. 그러므로 등호가 성립하려면 $p_i>0$인 모든 $i$에서 $x_i=a$여야 한다. $\square$
+:::
+
+**평균의 함숫값은 함숫값의 평균을 넘지 않습니다.** 확률의 말로 쓰면 $f(\mathbb E[X])\le\mathbb E[f(X)]$입니다.
+
+## 이름난 부등식들
+
+::: {#thm-amgm}
+## 산술평균과 기하평균
+$x_i>0$, $p_i\ge0$, $\sum p_i=1$이면
+$$x_1^{p_1}x_2^{p_2}\cdots x_n^{p_n}\le p_1x_1+p_2x_2+\cdots+p_nx_n.$$
+:::
+
+::: {.proof}
+$x_i=e^{y_i}$으로 쓰고 볼록함수 $e^x$에 옌센 부등식을 쓰면 $e^{\sum p_iy_i}\le\sum p_ie^{y_i}$이다. $\square$
+:::
+
+모든 $p_i=\frac1n$이면 익숙한 $\sqrt[n]{x_1\cdots x_n}\le\frac{x_1+\cdots+x_n}n$입니다. 두 개만 쓰면 다음 부등식입니다. $p,q>1$이고 $\frac1p+\frac1q=1$이면
+$$ab\le\frac{a^p}p+\frac{b^q}q\qquad(a,b\ge0).$$
+$x_1=a^p$, $x_2=b^q$, 무게를 $\frac1p,\frac1q$로 둔 것이고, **영의 부등식**이라 부릅니다.
+
+::: {#thm-holder}
+## 횔더 부등식
+$p,q>1$, $\frac1p+\frac1q=1$이면 실수 $a_i,b_i$에 대해
+$$\sum_i|a_ib_i|\le\Bigl(\sum_i|a_i|^p\Bigr)^{1/p}\Bigl(\sum_i|b_i|^q\Bigr)^{1/q}.$$
+:::
+
+::: {.proof}
+오른쪽의 두 인수를 $A,B$라 하자. 하나라도 $0$이면 양변이 $0$이다. 아니면 $a_i$를 $A$로, $b_i$를 $B$로 나누어 $\sum|a_i|^p=\sum|b_i|^q=1$이라 해도 된다. 양변이 같은 비율로 변하기 때문이다. 영의 부등식을 $i$마다 써서 더하면
+$$\sum_i|a_ib_i|\le\frac1p\sum_i|a_i|^p+\frac1q\sum_i|b_i|^q=\frac1p+\frac1q=1.\qquad\square$$
+:::
+
+$p=q=2$이면 [코시–슈바르츠 부등식](../linear-algebra/09-orthogonality.qmd)입니다. **크기를 $1$로 맞춘 뒤 항마다 부등식을 쓰는** 이 방법은 다른 곳에서도 자주 나옵니다.
+
+::: {#thm-minkowski}
+## 민코프스키 부등식
+$p\ge1$이면
+$$\Bigl(\sum_i|a_i+b_i|^p\Bigr)^{1/p}\le\Bigl(\sum_i|a_i|^p\Bigr)^{1/p}+\Bigl(\sum_i|b_i|^p\Bigr)^{1/p}.$$
+:::
+
+::: {.proof}
+오른쪽의 두 항을 $A,B$라 하자. $0$인 것이 있으면 분명하므로 둘 다 양수라 하자. $t=\frac B{A+B}$라 하면 $\frac{|a_i+b_i|}{A+B}\le(1-t)\frac{|a_i|}A+t\frac{|b_i|}B$다. $x^p$이 $x\ge0$에서 증가하고 볼록하므로
+$$\Bigl(\frac{|a_i+b_i|}{A+B}\Bigr)^p\le(1-t)\frac{|a_i|^p}{A^p}+t\frac{|b_i|^p}{B^p}$$
+이고, $i$에 대해 더하면 오른쪽은 $(1-t)+t=1$이다. $\square$
+:::
+
+$\|a\|_p=(\sum|a_i|^p)^{1/p}$로 쓰면 이것은 $\|a+b\|_p\le\|a\|_p+\|b\|_p$, 즉 **삼각부등식**입니다. 벡터의 크기를 재는 방법이 $p$마다 하나씩 있는 셈입니다. 합을 적분으로 바꾼 것이 13장의 $L^p$ 공간입니다.
+
+## 연습문제
+
+::: {.exercise}
+양수 $x_1,\dots,x_n$에 대해 $(x_1+\cdots+x_n)\bigl(\frac1{x_1}+\cdots+\frac1{x_n}\bigr)\ge n^2$임을 보여라.
+:::
+
+::: {.solution}
+$\frac1x$은 $x>0$에서 볼록하므로 $\frac1{\frac1n\sum x_i}\le\frac1n\sum\frac1{x_i}$이다. 정리하면 된다. 코시–슈바르츠 부등식을 $\sqrt{x_i}$와 $\frac1{\sqrt{x_i}}$에 써도 된다.
+:::
+
+::: {.exercise}
+$p_i>0$, $r_i>0$이고 $\sum p_i=\sum r_i=1$이면 $\sum p_i\ln\frac{p_i}{r_i}\ge0$임을 보여라.
+:::
+
+::: {.solution}
+$-\ln x$는 볼록하므로 $\sum p_i\bigl(-\ln\frac{r_i}{p_i}\bigr)\ge-\ln\bigl(\sum p_i\frac{r_i}{p_i}\bigr)=-\ln1=0$이다.
+:::
+
+::: {.exercise}
+$1\le p<q$이면 $\bigl(\frac1n\sum|a_i|^p\bigr)^{1/p}\le\bigl(\frac1n\sum|a_i|^q\bigr)^{1/q}$임을 보여라.
+:::
+
+::: {.solution}
+$x^{q/p}$은 $x\ge0$에서 볼록하므로 $\bigl(\frac1n\sum|a_i|^p\bigr)^{q/p}\le\frac1n\sum|a_i|^q$이다. 양변에 $\frac1q$제곱을 취한다.
+:::
+
+::: {.exercise}
+$f$가 연속이고 모든 $x,y$에서 $f\bigl(\frac{x+y}2\bigr)\le\frac{f(x)+f(y)}2$이면 볼록함을 보여라.
+:::
+
+::: {.solution}
+가운데 점을 되풀이해서 취하면 $t=\frac k{2^m}$ 꼴에 대해 부등식을 얻는다. 이런 수는 $[0,1]$에서 조밀하고, 양변이 $t$에 대해 연속이므로 모든 $t$에서 성립한다.
+:::

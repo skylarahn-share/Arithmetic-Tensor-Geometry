@@ -1,0 +1,253 @@
+---
+title: "[8장]{.chapter-no} 함수열과 균등수렴"
+pagetitle: "8장 함수열과 균등수렴"
+chapter: 8
+jupyter: python3
+---
+
+이제 수가 아니라 **함수들의 수열** $f_1,f_2,f_3,\dots$의 극한을 다룹니다. 연속함수들의 극한은 연속일까요? 극한과 적분의 순서를 바꾸어도 될까요? 아무렇게나 하면 둘 다 틀릴 수 있습니다. 이 장의 주인공 **균등수렴**은 이런 일을 안전하게 해 주는 조건입니다.
+
+## 두 가지 수렴
+
+::: {#def-uniformconv}
+## 점별수렴과 균등수렴
+$E$에서 정의된 함수 $f_n$과 $f$가 있다.
+
+- 각 $x\in E$에서 $f_n(x)\to f(x)$이면 $f_n$이 $f$로 **점별수렴한다**고 한다.
+- 모든 $\varepsilon>0$에 대해 $N$이 있어 $n\ge N$이면 **모든** $x\in E$에서 $|f_n(x)-f(x)|<\varepsilon$이면 $f_n$이 $f$로 **균등수렴한다**고 한다.
+:::
+
+차이는 $N$이 $x$에 따라 달라도 되는지입니다. $\|g\|_\infty=\sup_{x\in E}|g(x)|$라 하면 균등수렴은 $\|f_n-f\|_\infty\to0$이라는 말입니다. 그래프로는 $f$ 둘레에 폭 $\varepsilon$의 띠를 두를 때, $f_n$의 그래프 **전체**가 띠 안에 들어온다는 뜻입니다.
+
+$[0,1]$에서 $f_n(x)=x^n$을 보세요. 점마다 보면 $x<1$에서 $0$으로, $x=1$에서 $1$로 갑니다.
+
+```{=html}
+<div class="lab" id="uclab">
+  <svg viewBox="0 0 520 300" role="img" aria-label="x의 n제곱의 그래프와 극한 둘레의 띠"><g id="uc-g"></g></svg>
+  <div class="row-ctl"><label for="uc-n">n</label><input id="uc-n" type="range" min="1" max="100" value="6"><output id="uc-o" style="min-width:2.4em;font-weight:700"></output></div>
+  <div class="read" id="uc-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),X=x=>40+440*x,Y=y=>262-230*y,e=.2;
+  function draw(){
+    const n=+$('uc-n').value,b=Math.pow(e,1/n);let d='',q='';
+    for(let i=0;i<=300;i++){const x=i/300,s=X(x).toFixed(1)+' '+Y(Math.pow(x,n)).toFixed(1);d+=(i?'L':'M')+s;if(x>=b)q+=(q?'L':'M')+s}
+    $('uc-g').innerHTML=`<rect x="40" width="440" y="${Y(e)}" height="${Y(-e)-Y(e)+0}" fill="#1b1b1b" fill-opacity=".1"/><line x1="40" x2="480" y1="${Y(0)}" y2="${Y(0)}" stroke="#1b1b1b" stroke-width="2"/><circle cx="480" cy="${Y(1)}" r="5" fill="#1b1b1b"/><circle cx="480" cy="${Y(0)}" r="5" fill="#f2f2f0" stroke="#1b1b1b" stroke-width="2"/><path d="${d}" fill="none" stroke="#2f6f8f" stroke-width="2.8"/><path d="${q}" fill="none" stroke="#c2513b" stroke-width="3.6"/>`;
+    $('uc-o').value=n;$('uc-t').textContent=`띠를 벗어나는 x는 ${b.toFixed(3)}부터 1 사이입니다. n을 키우면 이 구간은 줄어들지만 사라지지는 않습니다.`;
+  }
+  $('uc-n').addEventListener('input',draw);draw();
+})();
+</script>
+```
+
+어떤 $n$에서도 $1$ 가까이에서 띠를 벗어납니다. 점별수렴하지만 균등수렴하지 않습니다. 그리고 $f_n$은 모두 연속인데 극한은 $1$에서 끊어집니다.
+
+## 균등수렴이 지켜 주는 것
+
+::: {#thm-contlimit}
+## 연속함수의 균등극한은 연속이다
+$f_n$이 모두 $a\in E$에서 연속이고 $E$에서 $f$로 균등수렴하면 $f$도 $a$에서 연속이다.
+:::
+
+::: {.proof}
+$\varepsilon>0$이라 하자. 모든 $x$에서 $|f_n(x)-f(x)|<\frac\varepsilon3$인 $n$을 하나 고정한다. $f_n$이 연속이므로 $|x-a|<\delta$이면 $|f_n(x)-f_n(a)|<\frac\varepsilon3$인 $\delta$가 있다. 그러면
+$$|f(x)-f(a)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(a)|+|f_n(a)-f(a)|<\varepsilon.\qquad\square$$
+:::
+
+첫째 항에서 $x$가 움직여도 같은 $n$을 쓸 수 있어야 합니다. 균등수렴이 필요한 자리입니다. 세 토막으로 나누는 이 방법은 **$\frac\varepsilon3$ 논법**이라 불리며 계속 나옵니다.
+
+::: {#thm-intlimit}
+## 극한과 적분
+$f_n$이 $[a,b]$에서 적분가능하고 $f$로 균등수렴하면 $f$도 적분가능하고 $\int_a^bf_n\to\int_a^bf$다.
+:::
+
+::: {.proof}
+$\varepsilon_n=\|f_n-f\|_\infty$라 하면 $f_n-\varepsilon_n\le f\le f_n+\varepsilon_n$이다. 어떤 분할에서도 $f$의 상합과 하합의 차이는 $f_n$의 것보다 많아야 $2\varepsilon_n(b-a)$ 크다. $n$을 크게 잡고 분할을 잘게 하면 얼마든지 작아지므로 $f$는 적분가능하다. 또 $\bigl|\int f_n-\int f\bigr|\le\int|f_n-f|\le\varepsilon_n(b-a)\to0$이다. $\square$
+:::
+
+::: {#exm-escape}
+## 넓이가 달아나는 예
+$[0,1]$에서 $f_n$을 밑변이 $[0,\frac2n]$이고 높이가 $n$인 삼각형 모양의 함수라 하자. 넓이는 언제나 $1$이다. 그런데 각 $x$에서 $f_n(x)\to0$이다. $x>0$이면 큰 $n$에서 삼각형이 $x$ 왼쪽으로 지나가 버리기 때문이다. $\int f_n=1$이지만 $\int0=0$이다.
+:::
+
+미분은 더 조심해야 합니다. $f_n(x)=\frac{\sin nx}{\sqrt n}$는 $0$으로 균등수렴하지만 $f_n'(0)=\sqrt n\to\infty$입니다. **도함수가** 균등수렴해야 합니다.
+
+::: {#thm-difflimit}
+## 극한과 미분
+$f_n$이 $[a,b]$에서 연속적으로 미분가능하고, 어떤 $x_0$에서 $f_n(x_0)$이 수렴하고, $f_n'$이 $g$로 균등수렴한다고 하자. 그러면 $f_n$은 미분가능한 함수 $f$로 균등수렴하고 $f'=g$다.
+:::
+
+::: {.proof}
+$f_n(x)=f_n(x_0)+\int_{x_0}^xf_n'(t)\,dt$이다. $c=\lim f_n(x_0)$이라 하고 $f(x)=c+\int_{x_0}^xg(t)\,dt$라 하자. [@thm-contlimit]에 의해 $g$는 연속이므로 미적분학의 기본정리([정리 7.5](07-riemann-integral.qmd#ftc-thm))에 의해 $f'=g$다. 그리고
+$$|f_n(x)-f(x)|\le|f_n(x_0)-c|+(b-a)\|f_n'-g\|_\infty$$
+이고 오른쪽은 $x$와 상관없이 $0$으로 간다. $\square$
+:::
+
+## 함수의 급수
+
+::: {#thm-mtest}
+## 바이어슈트라스 판정법
+모든 $x\in E$에서 $|f_n(x)|\le M_n$이고 $\sum M_n$이 수렴하면 $\sum f_n$은 $E$에서 균등수렴하고 절대수렴한다.
+:::
+
+::: {.proof}
+각 $x$에서 비교판정법에 의해 절대수렴한다. 합을 $f(x)$라 하면 $\bigl|f(x)-\sum_{n\le N}f_n(x)\bigr|\le\sum_{n>N}M_n$이고, 오른쪽은 $x$와 상관없이 $0$으로 간다. $\square$
+:::
+
+::: {#thm-power}
+## 멱급수의 미분과 적분
+$f(x)=\sum_{n\ge0}c_nx^n$의 수렴반지름이 $R>0$이면, $|x|<R$에서 $f$는 몇 번이든 미분가능하고
+$$f'(x)=\sum_{n\ge1}nc_nx^{n-1},\qquad\int_0^xf(t)\,dt=\sum_{n\ge0}\frac{c_n}{n+1}x^{n+1}$$
+이다. 이 두 급수의 수렴반지름도 $R$이다. 특히 $c_n=\frac{f^{(n)}(0)}{n!}$이다.
+:::
+
+::: {.proof}
+수렴반지름
+
+:   [예 2.4.1](02-sequences.qmd#basic-exm)에 의해 $\sqrt[n]n\to1$이므로 $\sqrt[n]{n|c_n|}$과 $\sqrt[n]{|c_n|}$의 상극한이 같다. $x$를 한 번 곱하거나 나누어도 수렴하는지는 변하지 않는다. 적분한 급수도 같다.
+
+항마다 계산하기
+
+:   $0<r<R$을 고정한다. $|x|\le r$에서 $|nc_nx^{n-1}|\le n|c_n|r^{n-1}$이고 오른쪽의 합이 수렴하므로 [@thm-mtest]에 의해 도함수의 급수가 균등수렴한다. 부분합에 [@thm-difflimit]을 쓰면 $f'$의 공식이 나온다. 적분은 [@thm-intlimit]을 쓴다. $r$은 $R$에 얼마든지 가깝게 잡을 수 있다.
+
+계수
+
+:   $n$번 미분하고 $x=0$을 넣으면 $f^{(n)}(0)=n!\,c_n$이다. $\square$
+:::
+
+::: {#exm-trig}
+## 삼각함수를 급수로 정의하기
+$$\sin x=\sum_{k\ge0}\frac{(-1)^kx^{2k+1}}{(2k+1)!},\qquad\cos x=\sum_{k\ge0}\frac{(-1)^kx^{2k}}{(2k)!}$$
+으로 정하면 항마다 미분해서 $(\sin x)'=\cos x$, $(\cos x)'=-\sin x$를 얻는다. $\sin^2x+\cos^2x$의 도함수가 $0$이므로 상수이고, $x=0$에서 $1$이다. 도형 없이 삼각함수를 정의하고 성질을 증명할 수 있다.
+:::
+
+## 어디에서도 미분할 수 없는 연속함수
+
+균등수렴을 쓰면 상상하기 어려운 함수도 만들 수 있습니다.
+
+::: {#thm-nowhere}
+## 바이어슈트라스의 함수
+$\mathbb R$에서 연속이면서 어느 점에서도 미분가능하지 않은 함수가 있다.
+:::
+
+::: {.proof}
+함수 만들기
+
+:   $|x|\le1$에서 $\varphi(x)=|x|$이고 $\varphi(x+2)=\varphi(x)$인 톱니 모양의 함수를 생각한다. $|\varphi(s)-\varphi(t)|\le|s-t|$다.
+    $$f(x)=\sum_{n=0}^\infty\Bigl(\frac34\Bigr)^n\varphi(4^nx)$$
+    라 하자. $0\le\varphi\le1$이므로 [@thm-mtest]에 의해 균등수렴하고, $f$는 연속이다.
+
+기울기가 커지는 방향 고르기
+
+:   $x$와 $m\ge1$을 고정한다. $\delta_m=\pm\frac12\cdot4^{-m}$에서 부호를 골라 $4^mx$와 $4^m(x+\delta_m)$ 사이에 정수가 없게 한다. 두 수의 차이가 $\frac12$이므로 언제나 할 수 있다. $\gamma_n=\frac{\varphi(4^n(x+\delta_m))-\varphi(4^nx)}{\delta_m}$이라 하자.
+
+크기 재기
+
+:   $n>m$이면 $4^n\delta_m$이 짝수인 정수이므로 $\gamma_n=0$이다. $n<m$이면 $|\gamma_n|\le4^n$이다. $n=m$이면 사이에 정수가 없어 $\varphi$가 일차함수이므로 $|\gamma_m|=4^m$이다. 그러므로
+    $$\Bigl|\frac{f(x+\delta_m)-f(x)}{\delta_m}\Bigr|=\Bigl|\sum_{n=0}^m\Bigl(\frac34\Bigr)^n\gamma_n\Bigr|\ge3^m-\sum_{n=0}^{m-1}3^n=\frac{3^m+1}2$$
+    이다. $m\to\infty$이면 $\delta_m\to0$이지만 기울기는 무한히 커진다. 그러므로 $f'(x)$가 없다. $\square$
+:::
+
+```{python}
+#| label: fig-nowhere
+#| fig-cap: "톱니를 점점 잘게 더해 가는 모습. 왼쪽부터 1개, 3개, 7개 항까지의 합이다. 확대할수록 더 잔 톱니가 나타나므로 직선처럼 보이는 곳이 없다."
+#| fig-alt: "점점 거칠어지는 세 개의 그래프"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+fig, axs = plt.subplots(1, 3, figsize=(9, 2.6)); x = np.linspace(-1, 1, 24001)
+phi = lambda t: np.abs((t + 1) % 2 - 1)
+for ax, k in zip(axs, (1, 3, 7)):
+    ax.plot(x, sum(.75**n * phi(4**n * x) for n in range(k)), color=BLUE, lw=1.6 if k < 4 else .7); ax.axis("off")
+plt.tight_layout(); plt.show()
+```
+
+## 다항식으로 다가가기
+
+모든 연속함수가 미분가능하지는 않으므로 테일러 급수로 쓸 수는 없습니다. 하지만 **다항식으로 균등하게 다가갈 수는** 있습니다.
+
+::: {#thm-weierstrass}
+## 바이어슈트라스 근사 정리
+$f$가 $[a,b]$에서 연속이면, 모든 $\varepsilon>0$에 대해 $\|f-p\|_\infty<\varepsilon$인 다항식 $p$가 있다.
+:::
+
+::: {.proof note="베른시테인의 증명"}
+$x$를 일차식으로 바꾸면 되므로 $[0,1]$에서 보인다. $b_k(x)=\binom nkx^k(1-x)^{n-k}$이라 하고
+$$B_n(x)=\sum_{k=0}^nf\Bigl(\frac kn\Bigr)b_k(x)$$
+라 하자. 앞면이 나올 확률이 $x$인 동전을 $n$번 던져 앞면의 비율 $\frac kn$에서 $f$를 읽은 값의 평균이다. $n$이 크면 비율은 거의 $x$이므로 $B_n(x)\approx f(x)$일 것이다.
+
+세 가지 합
+
+:   이항정리에서 $\sum b_k=1$이다. $k\binom nk=n\binom{n-1}{k-1}$을 쓰면 $\sum kb_k=nx$, $\sum k(k-1)b_k=n(n-1)x^2$이다. 세 식을 모으면
+    $$\sum_k\Bigl(\frac kn-x\Bigr)^2b_k(x)=\frac{x(1-x)}n\le\frac1{4n}.$$
+
+나누어 재기
+
+:   $\varepsilon>0$에 대해 균등연속에서 $|s-t|<\delta$이면 $|f(s)-f(t)|<\frac\varepsilon2$인 $\delta$를 잡고, $|f|\le C$라 하자. 모든 $s,t$에서 $|f(s)-f(t)|\le\frac\varepsilon2+\frac{2C}{\delta^2}(s-t)^2$이다. $|s-t|\ge\delta$이면 둘째 항이 $2C$ 이상이기 때문이다. 그러므로
+    $$|B_n(x)-f(x)|\le\sum_k\Bigl|f\Bigl(\frac kn\Bigr)-f(x)\Bigr|b_k(x)\le\frac\varepsilon2+\frac{2C}{\delta^2}\cdot\frac1{4n}$$
+    이고, $n$이 크면 모든 $x$에서 $\varepsilon$보다 작다. $\square$
+:::
+
+## 함수들의 볼차노–바이어슈트라스 정리
+
+유계인 수열에는 수렴하는 부분수열이 있었습니다. 함수열에서도 그럴까요? $f_n(x)=\sin nx$는 모두 $1$ 이하이지만 점점 심하게 흔들리기만 합니다. 흔들림을 **함께** 누르는 조건이 필요합니다.
+
+::: {#def-equicont}
+## 동등연속
+$E$에서 정의된 함수들의 모임 $\mathcal F$가 **동등연속**이라는 것은, 모든 $\varepsilon>0$에 대해 $\delta>0$이 있어 $|x-y|<\delta$이면 모든 $f\in\mathcal F$에서 $|f(x)-f(y)|<\varepsilon$인 것이다.
+:::
+
+::: {#thm-arzela}
+## 아르젤라–아스콜리 정리
+$[a,b]$에서 정의된 함수열 $f_n$이 동등연속이고 각 점 $x$에서 $f_n(x)$가 유계이면, 균등수렴하는 부분수열이 있다.
+:::
+
+::: {.proof}
+유리수에서 수렴하게 하기
+
+:   $[a,b]$의 유리수를 $r_1,r_2,\dots$로 늘어놓는다. $f_n(r_1)$은 유계이므로 $r_1$에서 수렴하는 부분수열 $f_{1,1},f_{1,2},\dots$가 있다. 그 안에서 $r_2$에서도 수렴하는 부분수열 $f_{2,1},f_{2,2},\dots$를 고른다. 되풀이한 다음 **대각선** $g_k=f_{k,k}$를 잡는다. $g_k$는 $j$번째부터는 $j$번째 부분수열의 부분수열이므로 모든 $r_j$에서 수렴한다.
+
+모든 점에서 균등하게
+
+:   $\varepsilon>0$에 대해 동등연속의 $\delta$를 $\frac\varepsilon3$에 대해 잡는다. $[a,b]$를 길이가 $\delta$보다 짧은 유한개의 구간으로 나누고 구간마다 유리수를 하나씩 골라 $s_1,\dots,s_m$이라 한다. 유한개이므로 $N$이 있어 $k,l\ge N$이면 모든 $i$에서 $|g_k(s_i)-g_l(s_i)|<\frac\varepsilon3$이다. 임의의 $x$에 대해 같은 구간의 $s_i$를 쓰면
+    $$|g_k(x)-g_l(x)|\le|g_k(x)-g_k(s_i)|+|g_k(s_i)-g_l(s_i)|+|g_l(s_i)-g_l(x)|<\varepsilon$$
+    이다. 그러므로 각 $x$에서 코시수열이고, $l\to\infty$로 보내면 극한과의 차이가 모든 $x$에서 $\varepsilon$ 이하다. $\square$
+:::
+
+예를 들어 $|f_n|\le C$이고 $|f_n'|\le C$이면 평균값 정리에 의해 동등연속이므로 균등수렴하는 부분수열이 있습니다. 미분방정식의 해나 최솟값을 주는 함수가 **존재한다**는 증명에 널리 쓰입니다.
+
+이것으로 한 변수 해석학을 마칩니다. 다음 장부터는 수직선을 벗어나 거리가 있는 모든 공간으로 갑니다. 균등수렴이 함수들 사이의 **거리** $\|f-g\|_\infty$로 쓰인다는 사실이 다리가 됩니다.
+
+## 연습문제
+
+::: {.exercise}
+$f_n(x)=\frac{x}{1+nx^2}$이 $\mathbb R$에서 $0$으로 균등수렴함을 보여라. $f_n'(0)$은 어떤가?
+:::
+
+::: {.solution}
+산술·기하 평균에 의해 $1+nx^2\ge2\sqrt n|x|$이므로 $|f_n(x)|\le\frac1{2\sqrt n}$이다. $f_n'(0)=1$이므로 도함수의 극한이 극한의 도함수 $0$과 다르다.
+:::
+
+::: {.exercise}
+$|x|<1$에서 $\sum_{n\ge1}nx^n$의 합을 구하라.
+:::
+
+::: {.solution}
+$\frac1{1-x}=\sum x^n$을 항마다 미분하면 $\frac1{(1-x)^2}=\sum_{n\ge1}nx^{n-1}$이다. $x$를 곱하면 $\frac x{(1-x)^2}$이다.
+:::
+
+::: {.exercise}
+$f$가 $[0,1]$에서 연속이고 모든 $n\ge0$에서 $\int_0^1f(x)x^n\,dx=0$이면 $f=0$임을 보여라.
+:::
+
+::: {.solution}
+모든 다항식 $p$에서 $\int fp=0$이다. $f$로 균등수렴하는 다항식 $p_k$를 잡으면 $\int f^2=\lim\int fp_k=0$이다. $f^2$은 연속이고 음이 아니므로 $f=0$이다.
+:::
+
+::: {.exercise}
+$\displaystyle\frac\pi4=1-\frac13+\frac15-\frac17+\cdots$임을 보여라.
+:::
+
+::: {.solution}
+$\frac1{1+t^2}=\sum_{k=0}^{n-1}(-1)^kt^{2k}+\frac{(-1)^nt^{2n}}{1+t^2}$을 $[0,1]$에서 적분한다. 왼쪽은 $\arctan1=\frac\pi4$이고, 마지막 항의 크기는 $\int_0^1t^{2n}\,dt=\frac1{2n+1}$ 이하이므로 $0$으로 간다.
+:::

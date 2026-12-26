@@ -1,0 +1,57 @@
+---
+title: "선형대수학"
+toc: false
+page-navigation: false
+---
+
+선형대수학을 처음 배운다고 생각하고 읽는 노트입니다. 고등학교 수학만 알면 시작할 수 있습니다.
+
+증명과 풀이는 접혀 있습니다. 먼저 스스로 생각해 본 뒤 펼쳐 보세요.
+
+## 계산의 언어
+
+```{=html}
+<ul class="chapters">
+<li><a href="01-linear-systems.html"><span class="ch-no">1</span><span class="ch-title">연립일차방정식과 소거법</span><span class="ch-topics">가우스 소거법, 행사다리꼴, 해의 개수</span></a></li>
+<li><a href="02-matrices.html"><span class="ch-no">2</span><span class="ch-title">행렬과 역행렬</span><span class="ch-topics">행렬의 곱, 전치, 역행렬, 기본행렬</span></a></li>
+</ul>
+```
+
+## 벡터공간과 선형변환
+
+```{=html}
+<ul class="chapters">
+<li><a href="03-vector-spaces.html"><span class="ch-no">3</span><span class="ch-title">벡터공간과 부분공간</span><span class="ch-topics">벡터공간의 공리, 부분공간, 생성</span></a></li>
+<li><a href="04-basis-dimension.html"><span class="ch-no">4</span><span class="ch-title">선형독립, 기저, 차원</span><span class="ch-topics">독립과 종속, 좌표, 차원</span></a></li>
+<li><div class="todo"><span class="ch-no">5</span><span class="ch-title">랭크와 네 부분공간</span><span class="ch-topics">열공간, 행공간, 영공간, 랭크 정리</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">6</span><span class="ch-title">선형변환</span><span class="ch-topics">핵과 상, 행렬표현, 기저변환</span><span class="ch-todo">준비 중</span></div></li>
+</ul>
+```
+
+## 행렬식과 고윳값
+
+```{=html}
+<ul class="chapters">
+<li><div class="todo"><span class="ch-no">7</span><span class="ch-title">행렬식</span><span class="ch-topics">정의와 성질, 여인수 전개, 부피</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">8</span><span class="ch-title">고윳값과 대각화</span><span class="ch-topics">특성다항식, 고유공간, 대각화 조건</span><span class="ch-todo">준비 중</span></div></li>
+</ul>
+```
+
+## 내적공간
+
+```{=html}
+<ul class="chapters">
+<li><div class="todo"><span class="ch-no">9</span><span class="ch-title">내적과 직교성</span><span class="ch-topics">정사영, 그람–슈미트, 최소제곱법</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">10</span><span class="ch-title">대칭행렬과 스펙트럼 정리</span><span class="ch-topics">직교대각화, 이차형식, 양의 정부호</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">11</span><span class="ch-title">특잇값 분해</span><span class="ch-topics">SVD, 저랭크 근사</span><span class="ch-todo">준비 중</span></div></li>
+</ul>
+```
+
+## 더 깊이
+
+```{=html}
+<ul class="chapters">
+<li><div class="todo"><span class="ch-no">12</span><span class="ch-title">조르당 표준형</span><span class="ch-topics">케일리–해밀턴, 최소다항식, 일반화 고유벡터</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">13</span><span class="ch-title">쌍대공간과 쌍선형형식</span><span class="ch-topics">선형범함수, 쌍대기저, 쌍선형형식</span><span class="ch-todo">준비 중</span></div></li>
+</ul>
+```

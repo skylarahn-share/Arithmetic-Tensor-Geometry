@@ -1,0 +1,43 @@
+---
+pagetitle: "산술 텐서 기하학으로 가는 길"
+sidebar: false
+toc: false
+page-layout: custom
+page-navigation: false
+---
+
+```{=html}
+<div class="home">
+  <header>
+    <h1>산술 텐서 기하학으로 가는 길</h1>
+    <p>대학수학을 다시 공부하며 정리하는 노트입니다.</p>
+  </header>
+  <nav class="cards" aria-label="과목">
+    <a class="card-subject" href="linear-algebra/index.html">
+      <img src="assets/linear-algebra.svg" alt="">
+      <h2>선형대수학</h2>
+      <p>연립방정식에서 벡터공간, 고윳값, 특잇값 분해까지</p>
+      <span class="state">1–4장 작성</span>
+    </a>
+    <a class="card-subject" href="analysis/index.html">
+      <img src="assets/analysis.svg" alt="">
+      <h2>해석학</h2>
+      <p>수열과 극한, 연속, 미분과 적분</p>
+      <span class="state">준비 중</span>
+    </a>
+    <a class="card-subject" href="number-theory/index.html">
+      <img src="assets/number-theory.svg" alt="">
+      <h2>정수론</h2>
+      <p>소수, 합동식, 정수의 구조</p>
+      <span class="state">준비 중</span>
+    </a>
+    <a class="card-subject wide" href="arithmetic-tensor-geometry/index.html">
+      <img src="assets/arithmetic-tensor-geometry.svg" alt="">
+      <h2>산술 텐서 기하학</h2>
+      <p>앞의 과목들을 바탕으로 설명하는 최종 목표</p>
+      <span class="state">준비 중</span>
+    </a>
+  </nav>
+  <footer>본문은 AI로 작성하고 검토하며 고쳐 나갑니다. 오류가 남아 있을 수 있습니다.</footer>
+</div>
+```

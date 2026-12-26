@@ -1,0 +1,138 @@
+/*-- scss:defaults --*/
+@import url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5.2.8/korean-700.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5.2.8/latin-700.css");
+$web-font-path: false;
+$ink: #1b1b1b;
+$muted: #666;
+$line: #d9d9d7;
+$fill: #f2f2f0;
+$accent: #1f5a7a;
+$serif: "Gowun Batang", "AppleMyungjo", "Batang", serif;
+$font-family-sans-serif: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+$body-color: $ink;
+$body-bg: #fff;
+$link-color: $accent;
+$font-size-root: 17px;
+
+/*-- scss:rules --*/
+body { word-break: keep-all; overflow-wrap: break-word; line-height: 1.8; }
+main.content p, main.content li { line-height: 1.8; }
+a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid $accent; outline-offset: 3px; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+/* 1. 장 제목 > 절 제목 > 본문 */
+#title-block-header { margin: 1.5rem 0 2.5rem; padding-bottom: 1.6rem; border-bottom: 1px solid $ink; }
+#title-block-header .title {
+  font-family: $serif; font-weight: 700; font-size: 2.3rem; line-height: 1.3; letter-spacing: -.01em; margin: 0;
+}
+.title .chapter-no { display: block; font-family: $font-family-sans-serif; font-size: 1rem; font-weight: 600; color: $muted; letter-spacing: 0; margin-bottom: .35rem; }
+main.content h2 { font-size: 1.55rem; font-weight: 700; border: 0; padding: 0; margin: 4rem 0 1.1rem; opacity: 1; letter-spacing: -.01em; }
+
+/* 2. 정의: 회색 면. 정리: 검은 테두리. 딸린 항목: 한 단 들여쓰기 */
+.env { margin: 1.8rem 0; }
+.env > :last-child { margin-bottom: 0; }
+.env-head p { margin: 0 0 .5rem; line-height: 1.5; }
+.env-label { font-weight: 700; margin-right: .5rem; white-space: nowrap; }
+.env-title { font-weight: 600; }
+.env-def { background: $fill; padding: 1.2rem 1.5rem 1.3rem; }
+.env-thm, .env-prp, .env-lem, .env-cor { border: 1px solid #000; padding: 1.2rem 1.5rem 1.3rem; }
+.env-thm > .env-head { font-size: 1.1rem; }
+.env-lem, .env-cor, .env-exm { margin-left: 2rem; }
+.env-exm { font-size: .97rem; }
+.env-exm > .env-head .env-label { color: $accent; }
+.env-ref { text-decoration: none; font-weight: 600; }
+.env-ref:hover { text-decoration: underline; }
+.env:target { outline: 2px solid $accent; outline-offset: 4px; }
+
+/* 3. 증명과 풀이: 바로 앞 항목에 딸린다 */
+details.proof, details.solution { margin: 0 0 2.2rem 2rem; }
+.env + details.proof { margin-top: -.7rem; }
+.env-lem + details.proof, .env-cor + details.proof { margin-left: 4rem; }
+details > summary { cursor: pointer; font-weight: 700; list-style: none; padding: .35rem 0; width: fit-content; color: $ink; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after { content: "펼치기"; font-weight: 400; font-size: .82rem; color: $muted; margin-left: .6rem; }
+details[open] > summary::after { content: "접기"; }
+.fold-note { font-weight: 400; font-size: .88rem; color: $muted; }
+.fold-body { border-left: 1px solid $line; padding: .3rem 0 .3rem 1.4rem; margin-top: .3rem; }
+.fold-body > :last-child { margin-bottom: 0; }
+.fold-body dl { margin: 0; }
+.fold-body dt { font-weight: 600; margin-top: 1.3rem; }
+.fold-body dl:first-child > dt:first-child { margin-top: 0; }
+.fold-body dd { margin: .3rem 0 0; padding-left: 1.6rem; }
+.fold-body dd > p { margin-bottom: .7rem; }
+.exercise { margin: 2rem 0 .3rem; }
+.exercise > p { margin-bottom: .2rem; }
+
+/* 4. 그림과 표 */
+.quarto-figure, .quarto-float { margin: 2.4rem 0; }
+figcaption, .quarto-float-caption { font-size: .88rem !important; color: $muted; line-height: 1.6; }
+main.content table { border-top: 1px solid $ink; border-bottom: 1px solid $ink; font-size: .95rem; margin: 2rem 0; }
+main.content table > thead { border-bottom: 1px solid $ink; }
+
+/* 5. 사이드바와 장 안의 목차 */
+#quarto-sidebar { background: #fff; border-right: 1px solid $line; font-size: .92rem; }
+.sidebar-title a { font-family: $serif; font-weight: 700; font-size: .95rem; letter-spacing: -.03em; line-height: 1.45; color: $ink !important; }
+#quarto-sidebar .sidebar-menu-container > ul > li { margin-bottom: .9rem; }
+.sidebar-section > .sidebar-item-container .sidebar-item-text, #quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container .sidebar-item-text { font-weight: 700; color: $ink; font-size: .98rem; }
+#quarto-sidebar .sidebar-section .sidebar-section .sidebar-item-text { font-weight: 400; }
+#quarto-sidebar li li .sidebar-item-text { font-weight: 400 !important; font-size: .9rem !important; line-height: 1.5; color: $ink; }
+#quarto-sidebar li li .sidebar-item-container > span, #quarto-sidebar li li span.menu-text:not(a > span) { color: #757575; }
+#quarto-sidebar a.active { color: $accent !important; font-weight: 700 !important; }
+#TOC { border: 0; }
+#TOC > ul.collapse { display: block; }
+#toc-title { font-size: .88rem; font-weight: 700; }
+.sidebar nav[role="doc-toc"] ul > li > a { font-size: .85rem; border-left: 0; padding-left: 0; color: $muted; }
+.sidebar nav[role="doc-toc"] ul > li > a.active { color: $ink; font-weight: 700; border-left: 0; }
+.nav-page a { color: $ink; }
+
+/* 좁은 화면의 위쪽 막대: 목차 여는 단추 */
+.quarto-secondary-nav { background: #fff !important; border-bottom: 1px solid $line; }
+.quarto-secondary-nav .quarto-secondary-nav-title { font-size: .95rem; font-weight: 600; margin: 0; padding: 0; line-height: 1.5; align-self: center; color: $ink; }
+#title-block-header .quarto-title .title { display: block !important; }
+
+/* 6. 과목 첫 화면: 장 목록 */
+.chapters { list-style: none; padding: 0; margin: 0; border-top: 1px solid $ink; }
+.chapters li { border-bottom: 1px solid $line; }
+.chapters li > * { display: grid; grid-template-columns: 2.6rem 1fr auto; padding: .85rem .3rem; color: $ink; text-decoration: none; }
+.chapters a:hover { background: $fill; }
+.chapters a:hover .ch-title { text-decoration: underline; text-underline-offset: 4px; }
+.ch-no { grid-row: 1 / 3; font-weight: 700; }
+.ch-title { font-weight: 700; }
+.ch-topics { grid-column: 2; font-size: .9rem; color: $muted; line-height: 1.6; }
+.ch-todo { grid-column: 3; grid-row: 1; font-size: .82rem; color: $muted; }
+.chapters .todo .ch-title, .chapters .todo .ch-no { font-weight: 400; color: $muted; }
+
+/* 7. 홈 */
+.home { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 3rem !important; }
+.home h1 { font-family: $serif; font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.25; letter-spacing: -.015em; margin: 0 0 .7rem; }
+.home header { padding-top: 4rem; }
+.home header p { color: $muted; margin: 0 0 3rem; font-size: 1.08rem; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.8rem 1.6rem; }
+.card-subject { color: $ink; text-decoration: none; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-content: start; }
+.card-subject img { grid-column: 1 / -1; width: 100%; aspect-ratio: 5 / 3; object-fit: cover; background: $fill; display: block; margin-bottom: 1rem; }
+.card-subject.wide { grid-column: 1 / -1; }
+.card-subject.wide img { aspect-ratio: 4 / 1; }
+.card-subject h2 { font-family: $serif; font-weight: 700; font-size: 1.45rem; margin: 0; border: 0; padding: 0; line-height: 1.4; }
+.card-subject p { grid-column: 1 / -1; margin: .3rem 0 0; color: $muted; font-size: .95rem; line-height: 1.6; }
+.card-subject .state { grid-row: 2; grid-column: 2; align-self: center; font-size: .85rem; color: $muted; }
+.card-subject:hover { color: $ink; }
+.card-subject:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.card-subject:hover img { background: #e8e8e5; }
+.home footer { margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid $line; color: $muted; font-size: .85rem; }
+
+@media (max-width: 767px) {
+  .home header { padding-top: 2.5rem; }
+  #title-block-header { margin-bottom: 2rem !important; }
+  .home header p { margin-bottom: 2rem; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .card-subject.wide img { aspect-ratio: 5 / 3; object-position: 20% 50%; }
+  #title-block-header .title { font-size: 1.8rem; }
+  main.content h2 { font-size: 1.35rem; margin-top: 3rem; }
+  .env-def, .env-thm, .env-prp, .env-lem, .env-cor { padding: 1rem 1.1rem; }
+  .env-lem, .env-cor, .env-exm { margin-left: .8rem; }
+  details.proof, details.solution { margin-left: .8rem; }
+  .env-lem + details.proof, .env-cor + details.proof { margin-left: 1.6rem; }
+  .fold-body { padding-left: .9rem; }
+  .fold-body dd { padding-left: .9rem; }
+}

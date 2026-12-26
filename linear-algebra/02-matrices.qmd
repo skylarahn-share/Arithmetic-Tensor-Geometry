@@ -1,0 +1,283 @@
+---
+title: "[2장]{.chapter-no} 행렬과 역행렬"
+pagetitle: "2장 행렬과 역행렬"
+chapter: 2
+jupyter: python3
+---
+
+1장에서 행렬은 수를 적어 두는 표였습니다. 이 장에서는 행렬을 더하고 곱합니다. 그러면 연립방정식 전체를 $A\mathbf x=\mathbf b$라는 한 줄로 쓸 수 있고, $ax=b$를 $x=a^{-1}b$로 풀듯이 다룰 수 있습니다.
+
+## 행렬과 벡터
+
+$m$개의 행과 $n$개의 열로 수를 늘어놓은 것을 **$m\times n$ 행렬**이라 합니다. $i$행 $j$열의 성분을 $a_{ij}$로 쓰고, 행렬 전체를 $A=[a_{ij}]$로 씁니다. 열이 하나뿐인 행렬을 **열벡터**라 하고, 성분이 $n$개인 열벡터 전체를 $\mathbb R^n$으로 씁니다.
+
+크기가 같은 행렬은 성분끼리 더하고, 상수배는 모든 성분에 곱합니다.
+
+::: {#def-ax}
+## 행렬과 벡터의 곱
+$A$의 열을 $\mathbf a_1,\dots,\mathbf a_n$이라 할 때
+$$A\mathbf x=\begin{bmatrix}\mathbf a_1&\cdots&\mathbf a_n\end{bmatrix}\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}=x_1\mathbf a_1+\cdots+x_n\mathbf a_n$$
+으로 정의한다.
+:::
+
+즉 **$A\mathbf x$는 $A$의 열들을 $\mathbf x$의 비율로 섞은 것**입니다. 예를 들면
+$$\begin{bmatrix}1&2\\3&4\end{bmatrix}\begin{bmatrix}5\\6\end{bmatrix}=5\begin{bmatrix}1\\3\end{bmatrix}+6\begin{bmatrix}2\\4\end{bmatrix}=\begin{bmatrix}17\\39\end{bmatrix}.$$
+
+이 정의에서 바로 $A(\mathbf x+\mathbf y)=A\mathbf x+A\mathbf y$, $A(c\mathbf x)=c(A\mathbf x)$가 나옵니다. 그리고 연립방정식은
+$$\begin{aligned}x+y&=3\\x-y&=1\end{aligned}\qquad\Longleftrightarrow\qquad\begin{bmatrix}1&1\\1&-1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}3\\1\end{bmatrix}$$
+처럼 $A\mathbf x=\mathbf b$ 꼴이 됩니다.
+
+## 행렬의 곱
+
+벡터에 $B$를 곱한 다음 $A$를 곱하는 일을 한 번에 하는 행렬이 있으면 좋겠습니다. 즉 $A(B\mathbf x)=(AB)\mathbf x$가 되도록 $AB$를 정하고 싶습니다. $B$의 열을 $\mathbf b_1,\dots,\mathbf b_p$라 하면
+$$A(B\mathbf x)=A(x_1\mathbf b_1+\cdots+x_p\mathbf b_p)=x_1(A\mathbf b_1)+\cdots+x_p(A\mathbf b_p)$$
+이므로, $AB$의 열은 $A\mathbf b_1,\dots,A\mathbf b_p$여야 합니다.
+
+::: {#def-ab}
+## 행렬의 곱
+$A$가 $m\times n$, $B$가 $n\times p$ 행렬일 때 $AB$는 다음 $m\times p$ 행렬이다.
+$$AB=\begin{bmatrix}A\mathbf b_1&\cdots&A\mathbf b_p\end{bmatrix},\qquad (AB)_{ij}=\sum_{k=1}^n a_{ik}b_{kj}$$
+:::
+
+오른쪽 식은 "$A$의 $i$행과 $B$의 $j$열을 차례로 곱해 더한다"는 뜻입니다. $A$의 열 수와 $B$의 행 수가 같아야 곱할 수 있습니다.
+
+::: {#exm-noncomm}
+## 곱의 순서
+$A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$, $B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$이면
+$$AB=\begin{bmatrix}2&1\\4&3\end{bmatrix},\qquad BA=\begin{bmatrix}3&4\\1&2\end{bmatrix}.$$
+$AB$는 $A$의 열을, $BA$는 $A$의 행을 맞바꾼 것이다. 이처럼 **$AB$와 $BA$는 대개 다르다.**
+:::
+
+::: {#prp-mult}
+## 곱의 성질
+크기가 맞아 곱할 수 있을 때 다음이 성립한다.
+
+(가) $(AB)C=A(BC)$
+
+(나) $A(B+C)=AB+AC$, $\ (A+B)C=AC+BC$
+
+(다) $I_mA=A=AI_n$. 여기서 $I_n$은 대각선이 $1$, 나머지가 $0$인 $n\times n$ **단위행렬**이다.
+:::
+
+::: {.proof}
+양변의 $(i,j)$ 성분이 같은지 확인한다.
+
+(가)
+
+:   $$\begin{aligned}
+    ((AB)C)_{ij}&=\sum_l (AB)_{il}\,c_{lj}=\sum_l\sum_k a_{ik}b_{kl}c_{lj}\\
+    &=\sum_k a_{ik}\sum_l b_{kl}c_{lj}=\sum_k a_{ik}(BC)_{kj}=(A(BC))_{ij}
+    \end{aligned}$$
+    유한합이므로 더하는 순서를 바꿀 수 있다.
+
+(나)
+
+:   $$\sum_k a_{ik}(b_{kj}+c_{kj})=\sum_k a_{ik}b_{kj}+\sum_k a_{ik}c_{kj}$$
+    나머지 식도 같은 방법으로 확인한다.
+
+(다)
+
+:   $I_m$의 $(i,k)$ 성분은 $k=i$일 때만 $1$이므로 $\sum_k (I_m)_{ik}a_{kj}=a_{ij}$다. $AI_n$도 같다. $\square$
+:::
+
+수의 곱셈과 다른 점 두 가지를 기억하세요.
+
+- $AB\ne BA$일 수 있습니다.
+- $AB=O$여도 $A=O$나 $B=O$가 아닐 수 있습니다. $\begin{bmatrix}0&1\\0&0\end{bmatrix}^2=O$가 그 예입니다. 여기서 $O$는 모든 성분이 $0$인 **영행렬**입니다.
+
+::: {#def-transpose}
+## 전치행렬
+$A$의 행과 열을 맞바꾼 행렬을 $A^{\mathsf T}$로 쓴다. 즉 $(A^{\mathsf T})_{ij}=a_{ji}$다. $A^{\mathsf T}=A$인 행렬을 **대칭행렬**이라 한다.
+:::
+
+::: {#prp-transpose}
+## 곱의 전치
+$(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$. 순서가 뒤집힌다.
+:::
+
+::: {.proof}
+$$((AB)^{\mathsf T})_{ij}=(AB)_{ji}=\sum_k a_{jk}b_{ki}=\sum_k (B^{\mathsf T})_{ik}(A^{\mathsf T})_{kj}=(B^{\mathsf T}A^{\mathsf T})_{ij}\qquad\square$$
+:::
+
+## $A\mathbf x=\mathbf b$의 해의 모양
+
+::: {#thm-structure}
+## 해의 구조
+$A\mathbf p=\mathbf b$인 $\mathbf p$가 하나 있다고 하자. 그러면 $A\mathbf x=\mathbf b$의 해 전체는
+$$\{\mathbf p+\mathbf h : A\mathbf h=\mathbf 0\}$$
+이다.
+:::
+
+::: {.proof}
+$\mathbf p+\mathbf h$는 해다
+
+:   $A(\mathbf p+\mathbf h)=A\mathbf p+A\mathbf h=\mathbf b+\mathbf 0=\mathbf b$.
+
+모든 해는 이런 꼴이다
+
+:   $A\mathbf x=\mathbf b$라 하고 $\mathbf h=\mathbf x-\mathbf p$로 두자. 그러면
+    $$A\mathbf h=A\mathbf x-A\mathbf p=\mathbf b-\mathbf b=\mathbf 0$$
+    이고 $\mathbf x=\mathbf p+\mathbf h$다. $\square$
+:::
+
+말로 하면 **(전체 해) = (해 하나) + (동차방정식의 해)** 입니다. 그림으로는 $A\mathbf x=\mathbf 0$의 해를 $\mathbf p$만큼 평행이동한 것입니다.
+
+```{python}
+#| label: fig-affine
+#| fig-cap: "$x+2y=4$의 해(빨강)는 $x+2y=0$의 해(파랑)를 $\\mathbf{p}=(2,1)$만큼 옮긴 것이다."
+#| fig-alt: "원점을 지나는 직선과, 그것을 벡터 p만큼 평행이동한 직선"
+from _fig import *
+fig, ax = plt.subplots(figsize=(5.2, 3.6)); plane(ax, (-4, 5), (-2.5, 3.8))
+x = np.array([-4, 5])
+ax.plot(x, -x / 2, color=BLUE, lw=2.5); ax.plot(x, 2 - x / 2, color=RED, lw=2.5)
+arrow(ax, (0, 0), (2, 1), "black"); ax.text(1.05, .1, r"$\mathbf{p}$", fontsize=15)
+h = np.array([-2.6, 1.3]); arrow(ax, (0, 0), h, BLUE); arrow(ax, (2, 1), h + [2, 1], GRAY)
+ax.text(-1.9, .35, r"$\mathbf{h}$", color=BLUE, fontsize=15); ax.text(-1.1, 2.75, r"$\mathbf{p}+\mathbf{h}$", color=RED, fontsize=15)
+plt.tight_layout(); plt.show()
+```
+
+## 역행렬
+
+::: {#def-inv}
+## 역행렬
+$n\times n$ 행렬 $A$에 대해 $AB=BA=I$인 $B$가 있으면 $A$를 **가역**이라 하고, $B$를 $A$의 **역행렬**이라 하여 $A^{-1}$로 쓴다.
+:::
+
+$A$가 가역이면 $A\mathbf x=\mathbf b$의 양변 왼쪽에 $A^{-1}$을 곱해 $\mathbf x=A^{-1}\mathbf b$를 얻습니다. 해가 하나뿐입니다.
+
+::: {#prp-inv}
+## 역행렬의 성질
+
+(가) 역행렬은 있다면 하나뿐이다.
+
+(나) $A,B$가 가역이면 $AB$도 가역이고 $(AB)^{-1}=B^{-1}A^{-1}$이다.
+
+(다) $A$가 가역이면 $A^{\mathsf T}$도 가역이고 $(A^{\mathsf T})^{-1}=(A^{-1})^{\mathsf T}$이다.
+:::
+
+::: {.proof}
+(가)
+
+:   $B,C$가 모두 $A$의 역행렬이면
+    $$B=BI=B(AC)=(BA)C=IC=C.$$
+
+(나)
+
+:   $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I$이고, 반대 순서로 곱해도 마찬가지로 $I$다.
+
+(다)
+
+:   $A^{\mathsf T}(A^{-1})^{\mathsf T}=(A^{-1}A)^{\mathsf T}=I^{\mathsf T}=I$이고, 반대 순서도 같다. $\square$
+:::
+
+(나)는 양말과 신발에 비유할 수 있습니다. 양말을 신고 신발을 신었다면, 벗을 때는 신발부터 벗습니다.
+
+::: {#prp-two}
+## $2\times2$ 행렬의 역행렬
+$A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$는 $ad-bc\neq0$일 때, 그리고 그때만 가역이고
+$$A^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.$$
+:::
+
+::: {.proof}
+$B=\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$라 하면, 직접 곱해서 $AB=BA=(ad-bc)I$임을 확인할 수 있다.
+
+$ad-bc\ne0$일 때
+
+:   양변을 $ad-bc$로 나누면 $\frac1{ad-bc}B$가 $A$의 역행렬이다.
+
+$ad-bc=0$일 때
+
+:   $AB=O$다. 만약 $A$가 가역이면 $B=A^{-1}(AB)=O$이므로 $a=b=c=d=0$, 즉 $A=O$다. 영행렬에는 무엇을 곱해도 $I$가 되지 않으므로 모순이다. 따라서 $A$는 가역이 아니다. $\square$
+:::
+
+## 행연산은 행렬의 곱이다
+
+::: {#def-elem}
+## 기본행렬
+단위행렬에 기본행연산을 한 번 해서 얻은 행렬을 **기본행렬**이라 한다.
+:::
+
+$A$에 행연산을 하는 것은 그 연산에 해당하는 기본행렬 $E$를 **왼쪽에** 곱하는 것과 같습니다. 예를 들어 $R_2-3R_1$은
+$$\begin{bmatrix}1&0\\-3&1\end{bmatrix}\begin{bmatrix}1&2\\3&7\end{bmatrix}=\begin{bmatrix}1&2\\0&1\end{bmatrix}$$
+입니다. 행연산은 되돌릴 수 있으므로 기본행렬은 모두 가역입니다.
+
+::: {#thm-imt}
+## 가역행렬의 여러 얼굴
+$n\times n$ 행렬 $A$에 대해 다음은 모두 같은 말이다.
+
+(가) $A$는 가역이다.
+
+(나) $A\mathbf x=\mathbf 0$의 해는 $\mathbf x=\mathbf 0$뿐이다.
+
+(다) $A$의 기약행사다리꼴은 $I$다.
+
+(라) $A$는 기본행렬들의 곱이다.
+:::
+
+::: {.proof}
+(가)⇒(나)⇒(다)⇒(라)⇒(가)를 차례로 보이면 넷이 모두 같은 말이 된다.
+
+(가) ⇒ (나)
+
+:   $A\mathbf x=\mathbf 0$이면 $\mathbf x=A^{-1}(A\mathbf x)=A^{-1}\mathbf 0=\mathbf 0$.
+
+(나) ⇒ (다)
+
+:   해가 하나뿐이므로 자유변수가 없다. 따라서 $n$개의 열이 모두 피벗열이다. 행도 $n$개이므로 모든 행에 피벗이 있고, 피벗은 대각선에 놓인다. 이런 기약행사다리꼴은 $I$다.
+
+(다) ⇒ (라)
+
+:   행연산을 거쳐 $I$가 되므로 기본행렬 $E_1,\dots,E_k$가 있어 $E_k\cdots E_1A=I$다. 그러면
+    $$A=E_1^{-1}\cdots E_k^{-1}$$
+    이다. 행연산을 되돌리는 것도 행연산이므로 $E_i^{-1}$도 기본행렬이다.
+
+(라) ⇒ (가)
+
+:   기본행렬은 가역이고, 가역행렬의 곱은 가역이다. $\square$
+:::
+
+::: {#cor-oneside}
+## 한쪽만 확인하면 된다
+$n\times n$ 행렬 $A,B$가 $BA=I$이면 $A$와 $B$는 가역이고 서로 역행렬이다. 따라서 $AB=I$이기도 하다.
+:::
+
+::: {.proof}
+$A\mathbf x=\mathbf 0$이면 $\mathbf x=BA\mathbf x=\mathbf 0$이다. [@thm-imt]의 (나)에 의해 $A$는 가역이다. $BA=I$의 오른쪽에 $A^{-1}$을 곱하면 $B=A^{-1}$이다. $\square$
+:::
+
+**역행렬 계산법.** $E_k\cdots E_1A=I$이면 $E_k\cdots E_1=A^{-1}$입니다. 그러니 $A$를 $I$로 만드는 행연산을 $I$에 똑같이 하면 $A^{-1}$이 나옵니다. 둘을 나란히 적고 함께 계산합니다.
+
+::: {#exm-inv}
+## 역행렬 구하기
+$$\left[\begin{array}{cc|cc}1&2&1&0\\3&7&0&1\end{array}\right]
+\xrightarrow{R_2-3R_1}\left[\begin{array}{cc|cc}1&2&1&0\\0&1&-3&1\end{array}\right]
+\xrightarrow{R_1-2R_2}\left[\begin{array}{cc|cc}1&0&7&-2\\0&1&-3&1\end{array}\right]$$
+
+따라서 $\begin{bmatrix}1&2\\3&7\end{bmatrix}^{-1}=\begin{bmatrix}7&-2\\-3&1\end{bmatrix}$이다. 왼쪽이 $I$가 되지 않으면 가역이 아니다.
+:::
+
+## 연습문제
+
+::: {.exercise}
+$A=\begin{bmatrix}2&1\\5&3\end{bmatrix}$의 역행렬을 구하고, $A\mathbf x=\begin{bmatrix}1\\2\end{bmatrix}$를 풀어라.
+:::
+
+::: {.solution}
+$ad-bc=6-5=1$이므로 $A^{-1}=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}$. 해는 $\mathbf x=A^{-1}\begin{bmatrix}1\\2\end{bmatrix}=\begin{bmatrix}1\\-1\end{bmatrix}$.
+:::
+
+::: {.exercise}
+$(A+B)^2=A^2+2AB+B^2$은 항상 성립하는가?
+:::
+
+::: {.solution}
+아니다. $(A+B)^2=A^2+AB+BA+B^2$이므로 $AB=BA$일 때만 성립한다.
+:::
+
+::: {.exercise}
+$A^2=O$이면 $I-A$는 가역임을 보여라.
+:::
+
+::: {.solution}
+$(I-A)(I+A)=I+A-A-A^2=I$이고 순서를 바꿔도 같다. 따라서 $(I-A)^{-1}=I+A$다.
+:::

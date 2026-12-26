@@ -1,0 +1,297 @@
+---
+title: "[3장]{.chapter-no} 벡터공간과 부분공간"
+pagetitle: "3장 벡터공간과 부분공간"
+chapter: 3
+jupyter: python3
+---
+
+화살표도 더할 수 있고, 다항식도 더할 수 있고, 함수도 더할 수 있습니다. 겉모습은 달라도 더하고 상수배하는 규칙은 같습니다. 그 공통 규칙만 뽑아낸 것이 **벡터공간**입니다. 규칙만 써서 정리를 증명해 두면, 규칙을 따르는 모든 대상에 한꺼번에 적용됩니다.
+
+이 노트의 앞부분에서는 스칼라(곱하는 수)를 실수로 두겠습니다.
+
+## 화살표에서 시작하기
+
+$\mathbb R^2$의 벡터는 원점에서 출발하는 화살표로 그릴 수 있습니다. 더하기는 두 화살표를 이어 붙이는 것이고, 상수배는 늘이거나 줄이거나 뒤집는 것입니다.
+
+```{python}
+#| label: fig-arrows
+#| fig-cap: "왼쪽: 덧셈은 평행사변형의 대각선이다. 오른쪽: 상수배는 같은 직선 위에서 늘이거나 뒤집는다."
+#| fig-alt: "평행사변형으로 나타낸 두 벡터의 합과, 한 벡터의 2배 및 -1배"
+from _fig import *
+fig, axs = plt.subplots(1, 2, figsize=(8, 3.6))
+ax = axs[0]; plane(ax, (-1.5, 4), (-1, 3.4))
+u, v = np.array([2.2, .6]), np.array([.7, 1.8]); s = u + v
+arrow(ax, (0, 0), u, BLUE); arrow(ax, (0, 0), v, GREEN); arrow(ax, (0, 0), s, RED)
+ax.plot(*np.array([u, s, v]).T, color=GRAY, ls="--", lw=1.3)
+ax.text(1.3, -.1, r"$\mathbf{u}$", color=BLUE, fontsize=15); ax.text(-.1, 1.05, r"$\mathbf{v}$", color=GREEN, fontsize=15)
+ax.text(3, 2.45, r"$\mathbf{u}+\mathbf{v}$", color=RED, fontsize=15)
+ax = axs[1]; plane(ax, (-2.2, 3.6), (-1.6, 3))
+w = np.array([1.4, .9])
+arrow(ax, (0, 0), 2 * w, RED); arrow(ax, (0, 0), w, BLUE); arrow(ax, (0, 0), -w, GREEN)
+ax.text(.95, .2, r"$\mathbf{v}$", color=BLUE, fontsize=15); ax.text(2.75, 1.3, r"$2\mathbf{v}$", color=RED, fontsize=15)
+ax.text(-1.35, -.35, r"$-\mathbf{v}$", color=GREEN, fontsize=15)
+plt.tight_layout(); plt.show()
+```
+
+## 벡터공간의 정의
+
+::: {#def-vs}
+## 벡터공간
+집합 $V$의 원소끼리 더할 수 있고, 실수를 곱할 수 있으며, 그 결과가 다시 $V$에 속한다고 하자. 모든 $\mathbf u,\mathbf v,\mathbf w\in V$와 실수 $a,b$에 대해 다음이 성립하면 $V$를 **벡터공간**, 그 원소를 **벡터**라 한다.
+
+1. $\mathbf u+\mathbf v=\mathbf v+\mathbf u$
+2. $(\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)$
+3. $\mathbf v+\mathbf 0=\mathbf v$인 벡터 $\mathbf 0$이 있다.
+4. 각 $\mathbf v$마다 $\mathbf v+(-\mathbf v)=\mathbf 0$인 벡터 $-\mathbf v$가 있다.
+5. $a(\mathbf u+\mathbf v)=a\mathbf u+a\mathbf v$
+6. $(a+b)\mathbf v=a\mathbf v+b\mathbf v$
+7. $(ab)\mathbf v=a(b\mathbf v)$
+8. $1\mathbf v=\mathbf v$
+:::
+
+외울 필요는 없습니다. **"평소처럼 더하고 상수배할 수 있다"** 는 말을 빠짐없이 적은 것입니다.
+
+::: {#exm-vs}
+## 벡터공간인 것
+
+- **$\mathbb R^n$**: 성분끼리 더하고 상수배한다.
+- **$\mathbb R^{m\times n}$**: $m\times n$ 행렬 전체. $\mathbf 0$은 영행렬이다.
+- **$P_n$**: 차수가 $n$ 이하인 다항식 전체. 예를 들어 $(1+x)+(2-x+x^2)=3+x^2$이다.
+- **실수 전체에서 정의된 함수 전체**: $(f+g)(x)=f(x)+g(x)$로 더한다. $\mathbf 0$은 항상 $0$인 함수다.
+:::
+
+::: {#exm-nvs}
+## 벡터공간이 아닌 것
+
+- **성분이 모두 $0$ 이상인 $\mathbb R^2$의 점들**: $(1,1)$에 $-1$을 곱하면 벗어난다.
+- **차수가 정확히 $2$인 다항식들**: $x^2+(-x^2+x)=x$는 차수가 $1$이다.
+:::
+
+공리에 없는 당연해 보이는 사실도 공리에서 끌어내야 합니다.
+
+::: {#prp-basic}
+## 기본 성질
+벡터 $\mathbf v$와 실수 $a$에 대해
+
+(가) $0\mathbf v=\mathbf 0$
+
+(나) $a\mathbf 0=\mathbf 0$
+
+(다) $(-1)\mathbf v=-\mathbf v$
+
+(라) $a\mathbf v=\mathbf 0$이면 $a=0$이거나 $\mathbf v=\mathbf 0$이다.
+:::
+
+::: {.proof}
+(가)
+
+:   $0=0+0$이므로 공리 6에 의해 $0\mathbf v=0\mathbf v+0\mathbf v$다. 양변에 $-(0\mathbf v)$를 더하면 $\mathbf 0=0\mathbf v$다.
+
+(나)
+
+:   $\mathbf 0=\mathbf 0+\mathbf 0$이므로 공리 5에 의해 $a\mathbf 0=a\mathbf 0+a\mathbf 0$이다. 양변에 $-(a\mathbf 0)$을 더하면 $\mathbf 0=a\mathbf 0$이다.
+
+(다)
+
+:   $\mathbf v+(-1)\mathbf v=(1+(-1))\mathbf v=0\mathbf v=\mathbf 0$이다. 양변에 $-\mathbf v$를 더하면 $(-1)\mathbf v=-\mathbf v$다.
+
+(라)
+
+:   $a=0$이면 더 보일 것이 없다. $a\ne0$이면
+    $$\mathbf v=1\mathbf v=\tfrac1a(a\mathbf v)=\tfrac1a\mathbf 0=\mathbf 0. \qquad\square$$
+:::
+
+## 부분공간
+
+벡터공간 안에 들어 있는 더 작은 벡터공간을 생각합니다.
+
+::: {#def-sub}
+## 부분공간
+벡터공간 $V$의 부분집합 $U$가 $V$의 덧셈과 상수배로 그 자체가 벡터공간일 때, $U$를 $V$의 **부분공간**이라 한다.
+:::
+
+공리 여덟 개를 매번 확인할 필요는 없습니다.
+
+::: {#thm-subtest}
+## 부분공간 판정법
+$U$가 부분공간이라는 것은 다음 세 가지가 성립한다는 것과 같다.
+
+1. $\mathbf 0\in U$
+2. $\mathbf u,\mathbf w\in U$이면 $\mathbf u+\mathbf w\in U$
+3. $\mathbf u\in U$이고 $a$가 실수이면 $a\mathbf u\in U$
+:::
+
+::: {.proof}
+부분공간이면 세 조건이 성립한다
+
+:   $U$가 벡터공간이므로 더하기와 상수배의 결과가 $U$에 속한다. 이것이 조건 2, 3이다. 또 벡터공간에는 원소가 적어도 하나 있으므로 $\mathbf u\in U$를 잡으면 $\mathbf 0=0\mathbf u\in U$다.
+
+세 조건이 성립하면 부분공간이다
+
+:   조건 2, 3에 의해 $U$ 안에서 더하고 상수배할 수 있다. 공리를 확인하자.
+
+    - 공리 3: 조건 1에서 나온다.
+    - 공리 4: $-\mathbf u=(-1)\mathbf u$이므로 조건 3에서 나온다.
+    - 나머지 공리: $V$의 모든 벡터에 대해 성립하므로 그 일부인 $U$에서도 성립한다. $\square$
+:::
+
+```{python}
+#| label: fig-subspace
+#| fig-cap: "왼쪽: 원점을 지나는 직선은 부분공간이다. 오른쪽: 원점을 지나지 않는 직선은 아니다. 두 벡터를 더하면 직선을 벗어난다."
+#| fig-alt: "원점을 지나는 직선에서는 두 벡터의 합이 직선 위에 있고, 평행이동한 직선에서는 합이 직선 밖에 있다."
+fig, axs = plt.subplots(1, 2, figsize=(8, 3.6))
+t = np.array([-4, 4])
+for ax, c in zip(axs, (0, 1)):
+    plane(ax); ax.plot(t, .5 * t + c, color=BLUE, lw=2)
+    u, w = (np.array([-1.6, .2]), np.array([1, 1.5])) if c else (np.array([-1, -.5]), np.array([2.4, 1.2]))
+    s = u + w
+    arrow(ax, (0, 0), u, GRAY); arrow(ax, (0, 0), w, GRAY); arrow(ax, (0, 0), s, RED)
+    ax.text(*(u + [-.15, .25]), r"$\mathbf{u}$"); ax.text(*(w + [.05, .25]), r"$\mathbf{w}$")
+    ax.text(*(s + ([-.5, .25] if c else [-.3, -.65])), r"$\mathbf{u}+\mathbf{w}$", color=RED)
+plt.tight_layout(); plt.show()
+```
+
+$\mathbb R^2$의 부분공간은 $\{\mathbf 0\}$, 원점을 지나는 직선, $\mathbb R^2$ 전체뿐입니다. 이유는 4장에서 차원을 배우면 분명해집니다.
+
+::: {#def-null}
+## 영공간
+$m\times n$ 행렬 $A$에 대해 $A\mathbf x=\mathbf 0$의 해 전체를 $A$의 **영공간**이라 하고 $N(A)$로 쓴다.
+:::
+
+::: {#prp-null}
+## 영공간은 부분공간이다
+$m\times n$ 행렬 $A$의 영공간 $N(A)$는 $\mathbb R^n$의 부분공간이다.
+:::
+
+::: {.proof}
+[@thm-subtest]의 세 조건을 확인한다.
+
+- $A\mathbf 0=\mathbf 0$이므로 $\mathbf 0\in N(A)$다.
+- $A\mathbf x=\mathbf 0$, $A\mathbf y=\mathbf 0$이면 $A(\mathbf x+\mathbf y)=\mathbf 0+\mathbf 0=\mathbf 0$이다.
+- $A\mathbf x=\mathbf 0$이면 $A(c\mathbf x)=c\,\mathbf 0=\mathbf 0$이다. $\square$
+:::
+
+반면 $\mathbf b\neq\mathbf 0$일 때 $A\mathbf x=\mathbf b$의 해 전체는 $\mathbf 0$을 포함하지 않으므로 부분공간이 아닙니다.
+
+::: {#prp-cap}
+## 교집합과 합
+$U,W$가 $V$의 부분공간이면 다음 둘도 부분공간이다.
+$$U\cap W,\qquad U+W=\{\mathbf u+\mathbf w : \mathbf u\in U,\ \mathbf w\in W\}$$
+:::
+
+::: {.proof}
+[@thm-subtest]의 세 조건을 확인한다.
+
+교집합
+
+:   $\mathbf 0$은 $U$와 $W$ 모두에 속한다. $\mathbf x,\mathbf y\in U\cap W$이면 $\mathbf x+\mathbf y$와 $a\mathbf x$는 $U$에도 속하고 $W$에도 속한다.
+
+합
+
+:   $\mathbf 0=\mathbf 0+\mathbf 0\in U+W$다. 또
+    $$(\mathbf u+\mathbf w)+(\mathbf u'+\mathbf w')=(\mathbf u+\mathbf u')+(\mathbf w+\mathbf w'),\qquad a(\mathbf u+\mathbf w)=a\mathbf u+a\mathbf w$$
+    이고, 두 식의 우변은 모두 ($U$의 원소) $+$ ($W$의 원소) 꼴이다. $\square$
+:::
+
+합집합은 대개 부분공간이 아닙니다. $\mathbb R^2$의 $x$축과 $y$축을 합친 집합에는 $(1,0)$과 $(0,1)$이 있지만 그 합 $(1,1)$은 없습니다.
+
+## 생성
+
+몇 개의 벡터에서 시작해 더하기와 상수배만으로 만들 수 있는 벡터를 모두 모아 봅시다.
+
+::: {#def-span}
+## 선형결합과 생성
+$a_1\mathbf v_1+\cdots+a_n\mathbf v_n$ 꼴의 벡터를 $\mathbf v_1,\dots,\mathbf v_n$의 **선형결합**이라 한다. 선형결합 전체의 집합을
+$$\operatorname{span}(\mathbf v_1,\dots,\mathbf v_n)$$
+으로 쓰고, $\mathbf v_1,\dots,\mathbf v_n$이 **생성하는** 공간이라 한다.
+:::
+
+아래에서 $a,b$를 움직여 보세요. 두 벡터의 방향이 다르면 평면 어디든 갈 수 있지만, 나란하면 한 직선을 벗어나지 못합니다.
+
+```{=html}
+<div id="spanlab" style="max-width:460px;margin:1rem auto">
+  <svg viewBox="-5 -4 10 8" style="width:100%;border:1px solid #8a8f9455;border-radius:6px" role="img" aria-label="두 벡터의 일차결합">
+    <g id="sl-trail"></g>
+    <line x1="-5" x2="5" y1="0" y2="0" stroke="#8a8f94" stroke-width=".02"/>
+    <line y1="-4" y2="4" x1="0" x2="0" stroke="#8a8f94" stroke-width=".02"/>
+    <path id="sl-par" fill="none" stroke="#8a8f94" stroke-width=".04" stroke-dasharray=".12 .1"/>
+    <line id="sl-v" stroke="#2f6f8f" stroke-width=".09"/><line id="sl-w" stroke="#3f8f5f" stroke-width=".09"/>
+    <circle id="sl-p" r=".14" fill="#c2513b"/>
+  </svg>
+  <label style="display:flex;gap:.6rem">a <input id="sl-a" type="range" min="-1.5" max="1.5" step=".1" value="1" style="flex:1"><output id="sl-ao" style="width:3em"></output></label>
+  <label style="display:flex;gap:.6rem">b <input id="sl-b" type="range" min="-1.5" max="1.5" step=".1" value="1" style="flex:1"><output id="sl-bo" style="width:3em"></output></label>
+  <label><input id="sl-d" type="checkbox"> v와 w를 나란하게</label>
+  <div id="sl-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i), v=[2,1];
+  function draw(){
+    const a=+$('sl-a').value,b=+$('sl-b').value,dep=$('sl-d').checked,w=dep?[-1,-.5]:[-1,1.5];
+    const p=[a*v[0]+b*w[0],a*v[1]+b*w[1]];
+    const seg=(id,q)=>{const e=$(id);e.setAttribute('x1',0);e.setAttribute('y1',0);e.setAttribute('x2',q[0]);e.setAttribute('y2',-q[1])};
+    seg('sl-v',v);seg('sl-w',w);
+    $('sl-par').setAttribute('d',`M0 0L${a*v[0]} ${-a*v[1]}L${p[0]} ${-p[1]}L${b*w[0]} ${-b*w[1]}Z`);
+    $('sl-p').setAttribute('cx',p[0]);$('sl-p').setAttribute('cy',-p[1]);
+    $('sl-ao').value=a.toFixed(1);$('sl-bo').value=b.toFixed(1);
+    $('sl-trail').innerHTML=dep?'<line x1="-10" y1="5" x2="10" y2="-5" stroke="#c2513b" stroke-opacity=".3" stroke-width=".22"/>':'<rect x="-5" y="-4" width="10" height="8" fill="#c2513b" fill-opacity=".08"/>';
+    $('sl-t').textContent=`v = (2, 1), w = (${w.join(', ')}), av + bw = (${p.map(x=>x.toFixed(2)).join(', ')}). 붉은 영역이 span(v, w)입니다.`;
+  }
+  ['sl-a','sl-b','sl-d'].forEach(i=>$(i).addEventListener('input',draw));draw();
+})();
+</script>
+```
+
+::: {#prp-span}
+## 생성하는 공간은 가장 작은 부분공간이다
+$\operatorname{span}(\mathbf v_1,\dots,\mathbf v_n)$은 부분공간이다. 또 $\mathbf v_1,\dots,\mathbf v_n$을 모두 포함하는 부분공간은 반드시 이것을 포함한다.
+:::
+
+::: {.proof}
+부분공간이다
+
+:   계수를 모두 $0$으로 두면 $\mathbf 0$이다. 또
+    $$\sum a_i\mathbf v_i+\sum b_i\mathbf v_i=\sum(a_i+b_i)\mathbf v_i,\qquad c\sum a_i\mathbf v_i=\sum(ca_i)\mathbf v_i$$
+    이므로 덧셈과 상수배의 결과도 선형결합이다.
+
+가장 작다
+
+:   부분공간 $U$가 $\mathbf v_1,\dots,\mathbf v_n$을 포함한다고 하자. $U$는 상수배와 덧셈에 닫혀 있으므로 모든 선형결합 $\sum a_i\mathbf v_i$도 $U$에 속한다. $\square$
+:::
+
+::: {#exm-inspan}
+## 어떤 벡터가 span에 속하는지 알아보기
+$\mathbf b=(3,5,1)$은 $\mathbf v_1=(1,2,0)$, $\mathbf v_2=(1,1,1)$의 선형결합인가?
+
+$a\mathbf v_1+b\mathbf v_2=\mathbf b$는 연립방정식 $a+b=3,\ 2a+b=5,\ b=1$이다. $a=2,\ b=1$이 세 식을 모두 만족하므로 $\mathbf b=2\mathbf v_1+\mathbf v_2$, 즉 속한다.
+
+$\mathbf b$를 $(3,5,2)$로 바꾸면 $b=2$, $a=1$이 되어 둘째 식이 $4\neq5$로 어긋난다. 이때는 속하지 않는다.
+:::
+
+## 연습문제
+
+::: {.exercise}
+다음이 $\mathbb R^2$의 부분공간인지 판정하라. (가) $\{(x,y):x=3y\}$, (나) $\{(x,y):xy=0\}$
+:::
+
+::: {.solution}
+(가) 부분공간이다. $\begin{bmatrix}1&-3\end{bmatrix}$의 영공간이다.
+
+(나) 아니다. $(1,0)$과 $(0,1)$은 속하지만 합 $(1,1)$은 속하지 않는다.
+:::
+
+::: {.exercise}
+$n\times n$ 대칭행렬 전체는 $\mathbb R^{n\times n}$의 부분공간인가?
+:::
+
+::: {.solution}
+그렇다. 영행렬은 대칭이다. $A,B$가 대칭이면 $(A+B)^{\mathsf T}=A^{\mathsf T}+B^{\mathsf T}=A+B$이고 $(cA)^{\mathsf T}=cA^{\mathsf T}=cA$다.
+:::
+
+::: {.exercise}
+$P_2$에서 $1+x$와 $1-x$가 생성하는 공간을 구하라.
+:::
+
+::: {.solution}
+$P_1=\{a+bx\}$다. $\frac12(1+x)+\frac12(1-x)=1$이고 $\frac12(1+x)-\frac12(1-x)=x$이므로 $1$과 $x$를 만들 수 있다. 거꾸로 두 다항식의 선형결합은 모두 1차 이하다.
+:::

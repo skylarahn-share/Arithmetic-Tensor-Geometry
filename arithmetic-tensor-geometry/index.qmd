@@ -37,9 +37,9 @@ page-navigation: false
 
 ```{=html}
 <ul class="chapters">
-<li><div class="todo"><span class="ch-no">8</span><span class="ch-title">비용은 평균 너비다</span><span class="ch-topics">주정리의 뜻, 볼록껍질과 평균 너비</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">9</span><span class="ch-title">거리에서 곡률로</span><span class="ch-topics">삼각부등식, 볼록성, 비양곡률</span><span class="ch-todo">준비 중</span></div></li>
-<li><div class="todo"><span class="ch-no">10</span><span class="ch-title">평평한 공간은 왜 있는가</span><span class="ch-topics">계산을 지나치게 압축하면 생기는 모순</span><span class="ch-todo">준비 중</span></div></li>
+<li><a href="08-mean-width.html"><span class="ch-no">8</span><span class="ch-title">비용은 평균 너비다</span><span class="ch-topics">주정리의 뜻, 볼록껍질과 평균 너비</span></a></li>
+<li><a href="09-curvature.html"><span class="ch-no">9</span><span class="ch-title">거리에서 곡률로</span><span class="ch-topics">삼각부등식, 볼록성, 비양곡률</span></a></li>
+<li><a href="10-existence.html"><span class="ch-no">10</span><span class="ch-title">평평한 공간은 왜 있는가</span><span class="ch-topics">계산을 지나치게 압축하면 생기는 모순</span></a></li>
 </ul>
 ```
 

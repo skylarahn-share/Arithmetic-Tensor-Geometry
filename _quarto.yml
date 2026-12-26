@@ -72,8 +72,11 @@ website:
           - text: "7. 첫 응용: 행렬의 곱셈"
             href: arithmetic-tensor-geometry/07-matrix-multiplication.qmd
           - text: "8. 비용은 평균 너비다"
+            href: arithmetic-tensor-geometry/08-mean-width.qmd
           - text: "9. 거리에서 곡률로"
+            href: arithmetic-tensor-geometry/09-curvature.qmd
           - text: "10. 평평한 공간은 왜 있는가"
+            href: arithmetic-tensor-geometry/10-existence.qmd
           - text: "11. 두 가지 오차"
           - text: "12. 소수마다 다른 크기"
           - text: "13. 아델 비교 정리"

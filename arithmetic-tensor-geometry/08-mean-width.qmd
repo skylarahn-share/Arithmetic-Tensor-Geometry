@@ -1,0 +1,277 @@
+---
+title: "[8장]{.chapter-no} 비용은 평균 너비다"
+pagetitle: "8장 비용은 평균 너비다"
+chapter: 8
+jupyter: python3
+---
+
+2부에서 가격은 스펙트럼 점의 로그라고 했습니다. 그리고 거리에 맞는 스펙트럼 점에서는 공유 라벨의 가격이 **둘레의 절반**이 되도록 단위를 정했습니다. 그런데 이것은 정말 정해야 하는 값일까요, 아니면 저절로 정해지는 값일까요?
+
+이 장의 답은 이렇습니다. 전선의 가격이 거리와 같다는 것을 **평면 전체에서** 요구하면, 공유 라벨의 가격은 다른 선택의 여지 없이 둘레의 절반이 됩니다. 높은 차원에서도 같은 일이 생기고, 둘레의 절반 자리에는 **평균 너비**가 들어갑니다.
+
+3부는 학부 고학년 이상을 위한 부분입니다. 증명은 OpenAI의 [유클리드 텐서 기하학 원고](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md)를 따르되, 평면의 경우는 더 짧게 고쳐 썼습니다.
+
+## 그림자의 길이를 평균하기
+
+::: {#def-width}
+## 지지함수와 너비
+$\mathbb R^D$의 볼록다면체 $K$와 단위벡터 $u$에 대해 $h_K(u)=\max_{x\in K}x\cdot u$를 $K$의 **지지함수**라 한다. $K$를 $u$ 방향의 직선에 드리운 그림자의 길이 $h_K(u)+h_K(-u)$를 $u$ 방향의 **너비**라 한다.
+:::
+
+방향을 바꾸면 그림자의 길이도 달라집니다. 정삼각형을 돌려 보세요. 아래 그래프는 방향에 따른 그림자의 길이이고, 가로선은 모든 방향에 대한 평균입니다.
+
+```{=html}
+<div class="lab" id="shlab">
+  <svg viewBox="0 0 520 400" role="img" aria-label="정삼각형의 그림자와 방향에 따른 그림자 길이의 그래프">
+    <g transform="translate(260,112)">
+      <path id="sh-tri" fill="#1b1b1b" fill-opacity=".08" stroke="#1b1b1b" stroke-width="2.5"/>
+      <g id="sh-ray"></g>
+      <line x1="-200" x2="200" y1="108" y2="108" stroke="#b9bcbe" stroke-width="1.5"/>
+      <line id="sh-seg" y1="108" y2="108" stroke="#c2513b" stroke-width="7"/>
+    </g>
+    <path id="sh-curve" fill="none" stroke="#2f6f8f" stroke-width="2.5"/>
+    <line id="sh-avg" x1="40" x2="480" stroke="#1b1b1b" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <line x1="40" x2="480" y1="380" y2="380" stroke="#b9bcbe" stroke-width="1.5"/>
+    <circle id="sh-dot" r="6" fill="#c2513b"/>
+  </svg>
+  <div class="row-ctl"><label for="sh-a">각도</label><input id="sh-a" type="range" min="0" max="180" value="10"><output id="sh-o" style="min-width:3em;font-weight:700"></output></div>
+  <div class="read" id="sh-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),h=Math.sqrt(3)/2,P=[[-.5,-h/3],[.5,-h/3],[0,2*h/3]],S=150;
+  const W=t=>{const q=P.map(p=>p[0]*Math.cos(t)-p[1]*Math.sin(t));return Math.max(...q)-Math.min(...q)};
+  const X=d=>40+440*d/180,Y=w=>380-130*w;
+  let d='';for(let a=0;a<=180;a++)d+=(a?'L':'M')+X(a)+' '+Y(W(a*Math.PI/180)).toFixed(2);
+  $('sh-curve').setAttribute('d',d);const m=3/Math.PI;$('sh-avg').setAttribute('y1',Y(m));$('sh-avg').setAttribute('y2',Y(m));
+  function draw(){
+    const a=+$('sh-a').value,t=a*Math.PI/180,R=P.map(p=>[S*(p[0]*Math.cos(t)-p[1]*Math.sin(t)),-S*(p[0]*Math.sin(t)+p[1]*Math.cos(t))]);
+    $('sh-tri').setAttribute('d','M'+R.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+'Z');
+    const x=R.map(p=>p[0]),l=Math.min(...x),r=Math.max(...x),yl=R[x.indexOf(l)][1],yr=R[x.indexOf(r)][1];
+    $('sh-seg').setAttribute('x1',l);$('sh-seg').setAttribute('x2',r);
+    $('sh-ray').innerHTML=`<line x1="${l}" x2="${l}" y1="${yl}" y2="108" stroke="#c2513b" stroke-dasharray="4 4"/><line x1="${r}" x2="${r}" y1="${yr}" y2="108" stroke="#c2513b" stroke-dasharray="4 4"/>`;
+    $('sh-dot').setAttribute('cx',X(a));$('sh-dot').setAttribute('cy',Y(W(t)));$('sh-o').value=a+'°';
+    $('sh-t').textContent=`지금 그림자의 길이는 ${W(t).toFixed(3)}입니다. 평균은 3/π ≈ ${m.toFixed(3)}이고, 여기에 π/2를 곱하면 1.5입니다.`;
+  }
+  $('sh-a').addEventListener('input',draw);draw();
+})();
+</script>
+```
+
+길이 $1$인 선분도 돌리면 그림자의 평균이 $1$보다 작습니다. 평면에서는 $\frac2\pi$입니다. 그래서 **선분의 값이 자기 길이가 되도록** 상수를 곱해 둡니다.
+
+::: {#def-meanwidth}
+## 평균 너비
+$\mathbb R^D$의 볼록다면체 $K$의 너비를 모든 방향에서 평균한 다음, 길이 $1$인 선분에서 $1$이 되도록 상수 $c_D$를 곱한 것을 $K$의 **평균 너비**라 하고 $W(K)$로 쓴다. 유한집합 $S$에 대해서는 볼록껍질의 평균 너비를 $W(S)$로 쓴다.
+:::
+
+$c_2=\frac\pi2$이고 $c_3=2$입니다.
+
+::: {.prereq}
+## 민코프스키 합
+두 집합의 **민코프스키 합**은 $K+L=\{x+y:x\in K,\ y\in L\}$입니다. 선분 두 개의 합은 평행사변형이고, 도형에 선분을 더하면 도형을 선분 방향으로 쓸고 지나간 자국이 됩니다.
+
+**여기서 쓰이는 곳.** 평균 너비는 민코프스키 합에서 더해집니다. 가격도 그렇다는 것을 보이면, 선분의 가격만 알고도 다른 도형의 가격을 알아낼 수 있습니다.
+:::
+
+::: {#prp-widthprops status="standard"}
+## 평균 너비의 성질
+(가) $W(K+L)=W(K)+W(L)$이고, 옮기거나 돌려도 $W$는 변하지 않는다.
+
+(나) $K\subseteq L$이면 $W(K)\le W(L)$이다.
+
+(다) 평면의 볼록다각형에서 $W(K)$는 둘레의 절반이다.
+:::
+
+::: {.proof}
+(가), (나)
+
+:   $h_{K+L}=h_K+h_L$이고, $K\subseteq L$이면 $h_K\le h_L$이다. 평균을 취하면 된다. 옮기면 $h(u)$와 $h(-u)$의 변화가 상쇄되고, 돌리면 평균할 방향의 순서만 바뀐다.
+
+(다)
+
+:   다각형을 직선에 비추면 둘레를 따라 한 번은 가고 한 번은 온다. 그래서 그림자의 길이는 변 벡터 $e_i$들의 그림자의 합의 절반, 즉 $\frac12\sum_i|e_i\cdot u|$다. 평균하고 상수를 곱하면 각 변은 자기 길이가 되므로 $\frac12\sum_i|e_i|$다. $\square$
+:::
+
+::: {#exm-cube status="standard"}
+## 정사각형과 정육면체
+한 변이 $1$인 정사각형은 수직인 두 선분의 합이므로 $W=2$이고, 정육면체는 세 선분의 합이므로 $W=3$이다.
+:::
+
+## 스펙트럼 공간
+
+지금까지는 점들의 집합 $S$를 하나 정하고 그 위의 스펙트럼 점을 보았습니다. 이제 **공간 전체**에서 한꺼번에 가격을 매깁니다.
+
+::: {#def-space}
+## 스펙트럼 공간
+거리공간 $X$의 유한한 점들에 배치된 모든 텐서 $T\neq0$에 가격 $H(T)$가 정해져 다음을 만족하면 $X$를 **스펙트럼 공간**이라 한다.
+
+1. 두 점 이상인 유한집합 $S\subset X$마다 $S$의 스펙트럼 점 $\varphi_S$와 양수 $\delta(S)$가 있어, $S$에 배치된 텐서에서 $H(T)=\delta(S)\log_2\varphi_S(T)$다.
+2. 가격은 $S$에 점을 더 넣어도 변하지 않는다.
+3. 전선의 가격은 거리다. 즉 $H(E_{xy}(2))=d(x,y)$다.
+
+한 점에만 놓인 텐서의 가격은 $0$으로 정한다. $X$가 유클리드 공간 $\mathbb R^D$이면 $D$차원 **스펙트럼 평면**이라 부르겠다.
+:::
+
+$\varphi_S(D_S(2))=2$이므로 $\delta(S)=H(D_S(2))$, 즉 $\delta(S)$는 **$S$가 1비트를 나누는 가격**입니다. 2부에서는 이 값을 둘레의 절반 $w$로 정해 두었습니다. 이번에는 정하지 않고 구해 봅시다.
+
+::: {#thm-exist status="lean"}
+## 스펙트럼 평면의 존재
+모든 체와 모든 차원 $D$에 대해 $D$차원 스펙트럼 평면이 있다.
+:::
+
+::: {#thm-law status="lean"}
+## 평균 너비 법칙
+스펙트럼 평면 $\mathbb R^D$에서 유한집합 $S$가 $q$가지 값을 나누는 공유 라벨의 가격은 반드시
+$$H(D_S(q))=W(S)\log_2q$$
+이다.
+:::
+
+[@thm-exist]는 10장의 주제입니다. 이 장의 나머지에서는 스펙트럼 평면이 있다고 하고 **평면의 경우에 [@thm-law]를 증명**합니다. [공개된 Lean의 범위](https://github.com/openai/math/blob/main/lean/docs/379.md)는 두 정리의 유한차원 경우를 다룹니다.
+
+## 증명에 쓰는 두 도구
+
+두 가지 사실이 필요합니다. 첫째는 가격이 **첨자의 위치에 대해 볼록하다**는 것입니다.
+
+::: {#prp-convex status="claim"}
+## 위치에 대한 볼록성
+스펙트럼 평면에서 텐서 $T$의 첨자들이 $x_1,\dots,x_r$에 놓였을 때의 가격을 $H(T;x)$라 하면, $H(T;x)$는 $x=(x_1,\dots,x_r)$의 볼록함수다.
+:::
+
+첨자들을 동시에 직선을 따라 움직일 때, 중간 지점의 가격은 양 끝의 가격의 평균을 넘지 않는다는 뜻입니다. 첨자 하나를 움직이는 경우를 9장에서 증명합니다.
+
+둘째는 이미 여러 점이 가진 라벨을 한 점에 더 복사하는 비용입니다. 증명에는 1장에서 $\varepsilon$을 $0$으로 보냈던 방법을 정리한 다음 명제를 씁니다.
+
+::: {#prp-degen status="standard"}
+## 극한으로 얻은 텐서의 가격
+체가 무한하다고 하자. 텐서 $T(\varepsilon)=T_0+\varepsilon T_1+\cdots+\varepsilon^eT_e$가 $0$이 아닌 모든 $\varepsilon$에서 $Y$의 제한이면 $H(T_0)\le H(Y)$다.
+:::
+
+::: {.proof}
+$T(\varepsilon)^{\otimes n}$은 $\varepsilon$에 대해 $ne$차 이하의 다항식이고 상수항이 $T_0^{\otimes n}$이다. 서로 다른 $ne+1$개의 $\varepsilon$ 값을 넣어 보간하면, $T_0^{\otimes n}$은 $Y^{\otimes n}$의 제한 $ne+1$개의 일차결합이다. 합의 규칙([명제 6.10](06-spectral-points.qmd#price-prp))에서
+$$nH(T_0)\le nH(Y)+\delta(S)\log_2(ne+1)$$
+이고, $n$으로 나누어 $n\to\infty$로 보내면 된다. $\square$
+:::
+
+::: {#thm-copy status="claim"}
+## 복사 비용
+텐서 $T$에서 점들의 집합 $I$가 같은 $q$가지 값의 라벨을 나누어 갖고 있다고 하자. 이 라벨을 점 $z\notin I$에도 복사한 텐서를 $T'$이라 하면
+$$H(T')\le H(T)+\bigl(\delta(I\cup\{z\})-\delta(I)\bigr)\log_2q.$$
+:::
+
+::: {.proof note="I가 두 점일 때를 증명한다. 점이 더 많으면 비슷한 단계를 한 번 더 거친다"}
+$I=\{1,2\}$이고 라벨을 $h$라 하자. $T\otimes D_{\{1,2,z\}}(L)$에서 출발해 $T'\otimes D_{\{1,2\}}(q)$를 만든다. 여기서 $L=4(q-1)+1$이다. 체는 필요하면 무한한 체로 넓힌다.
+
+1단계. 등식 하나를 강제하기
+
+:   점 $1$에 새 첨자 $v_1$, 점 $2$에 $v_2$, 점 $z$에 $g$를 둔다. 모두 $0$부터 $q-1$까지 움직인다. 세 점에서 각각
+    $$t^{\,q-1-h+v_1},\qquad t^{\,q-1-v_2},\qquad t^{\,g}$$
+    을 곱하면 전체 지수는 $2(q-1)+(g-h-v_2+v_1)$이다. 따라서 $t^{2(q-1)}$의 계수만 뽑으면
+    $$g=h+v_2-v_1$$
+    인 항만 남는다. 지수는 $4(q-1)$을 넘지 않으므로 계수는 $t$의 값 $L$개에서 보간해 얻는다. 세 점이 같은 $t$를 쓰도록 공유 라벨 $D_{\{1,2,z\}}(L)$을 쓴다.
+
+2단계. $g=h$만 남기기
+
+:   남은 항에서는
+    $$(g-h)^2=g^2+h^2-2hg=\underbrace{g^2}_{z}+\underbrace{(2hv_1-h^2)}_{1}+\underbrace{(-2hv_2)}_{2}$$
+    이다. 각 부분은 한 점에서 아는 값만으로 계산된다. 각 점에서 $\varepsilon$의 그만큼의 거듭제곱을 곱하면 전체에 $\varepsilon^{(g-h)^2}$이 곱해지고, $\varepsilon\to0$이면 $g=h$인 항만 남는다. 이때 $v_1=v_2$이므로, $z$는 라벨 $h$를 갖게 되고 점 $1,2$는 새 공유 라벨 $v_1=v_2$를 나누어 갖는다. 이것이 $T'\otimes D_{\{1,2\}}(q)$다.
+
+3단계. 가격 비교하기
+
+:   [@prp-degen]에 의해
+    $$H(T')+\delta(I)\log_2q\le H(T)+\delta(I\cup\{z\})\log_2L$$
+    이다. $T$ 대신 $T^{\otimes m}$, $q$ 대신 $q^m$을 넣고 $m$으로 나눈 뒤 $m\to\infty$로 보내면 $\log_2L$이 $\log_2q$로 바뀐다. $\square$
+:::
+
+1장의 슈트라센의 방법과 똑 닮았습니다. **제곱을 각 점이 아는 조각으로 나누어, 원하는 등식만 살려 내는 것**입니다.
+
+::: {#cor-submod status="claim"}
+## 많이 가진 쪽에 복사하는 것이 싸다
+$I\subseteq A$이고 $z\notin A$이면
+$$\delta(A\cup\{z\})-\delta(A)\le\delta(I\cup\{z\})-\delta(I).$$
+:::
+
+::: {.proof}
+$T=D_A(2)$에 [@thm-copy]를 쓴다. $T$에서는 $I$의 점들도 라벨을 나누어 갖고 있고, 복사한 결과는 $D_{A\cup\{z\}}(2)$다. $\square$
+:::
+
+## 평면에서의 증명
+
+::: {.proof note="정리 8.6의 평면 경우"}
+$q$에 대한 부분은 [명제 6.3](06-spectral-points.qmd#exponent-prp)과 같은 논법으로 나오므로 $\delta(S)=W(S)$만 보이면 된다. 먼저 **크기를 $t$배 하면 가격도 $t$배가 된다고 가정**하고, 마지막에 이 가정을 없앤다.
+
+1단계. 볼록껍질만 중요하다
+
+:   $S$가 라벨을 나누고 있을 때 첨자 하나를 더 두어 라벨을 복사하자. 그 첨자의 위치에 대해 가격은 볼록하고, $S$의 점에서는 그 자리에서 복사하므로 값이 $\delta(S)$다. 따라서 볼록껍질 안에서는 $\delta(S)$ 이하이고, 첨자를 지우면 원래 텐서이므로 $\delta(S)$ 이상이다. 그러므로 볼록껍질이 $K$인 집합의 값을 $\delta(K)$로 써도 된다.
+
+2단계. 옮겨도 같고, 합에서는 넘지 않는다
+
+:   $S$를 한 방향으로 옮길 때의 가격은 볼록함수이면서 위로 막혀 있으므로(모든 첨자를 한 점으로 모으는 비용은 상대적인 위치에만 달려 있다) 상수다.
+
+    $K$의 꼭짓점 $x_i$와 $L$의 꼭짓점 $y_j$의 쌍마다 첨자를 하나씩 둔 공유 라벨을 생각하자. 첨자 $(i,j)$를 $x_i$에 두면 가격은 $\delta(K)$, $y_j$에 두면 $\delta(L)$이고, 중점에 두면 볼록껍질이 $\frac12(K+L)$이다. 볼록성에서 $\delta(\frac12(K+L))\le\frac12\delta(K)+\frac12\delta(L)$이고, 크기를 $2$배 하면
+    $$\delta(K+L)\le\delta(K)+\delta(L)$$
+    이다.
+
+3단계. 선분을 더하면 정확히 그 길이만큼 늘어난다
+
+:   꼭짓점 집합이 $S$인 $K$에 선분 $[0,v]$를 더하자. $S,\ S+v,\ S+2v,\dots,S+mv$를 차례로 덧붙이면, 매번 바로 앞의 것과 겹치므로 [@cor-submod]에 의해 늘어나는 양은 처음에 늘어난 양을 넘지 않는다. 따라서
+    $$m|v|\le\delta(K+[0,mv])\le\delta(K)+m\bigl(\delta(K+[0,v])-\delta(K)\bigr)$$
+    이다. 왼쪽은 거리가 $m|v|$인 두 점이 들어 있기 때문이다. $m$으로 나누어 $m\to\infty$로 보내면 $\delta(K+[0,v])\ge\delta(K)+|v|$이고, 2단계와 합치면 등호다.
+
+4단계. 둘레의 절반을 넘지 않는다
+
+:   삼각형에서는 1장의 [정리 1.6](01-sharing-cost.qmd#reach-thm)이 $\delta\le\frac12(\text{둘레})$를 준다. 다각형에서는 꼭짓점을 차례로 하나씩 더하자. 새 꼭짓점 $z$의 이웃이 $a,b$이면 [@cor-submod]에 의해 늘어나는 양은
+    $$\delta(\{a,b,z\})-\delta(\{a,b\})\le\tfrac12\bigl(|az|+|zb|-|ab|\bigr)$$
+    이하다. 이는 둘레의 절반이 늘어난 양과 정확히 같다. 모두 더하면 $\delta(K)\le\frac12(\text{둘레})$다.
+
+5단계. 뒤집은 것을 더하기
+
+:   $K$의 변 벡터를 $e_1,\dots,e_n$이라 하자. $K+(-K)$는 점대칭인 다각형이고, 옮기면 선분들의 합 $[0,e_1]+\cdots+[0,e_n]$과 같다. 3단계에 의해 그 가격은 $|e_1|+\cdots+|e_n|$, 즉 $K$의 둘레다. 그러므로
+    $$(\text{둘레})=\delta(K+(-K))\le\delta(K)+\delta(-K)\le\tfrac12(\text{둘레})+\tfrac12(\text{둘레})$$
+    이다. 모든 부등식이 등식이어야 하므로 $\delta(K)=\frac12(\text{둘레})$다.
+
+6단계. 크기에 대한 가정 없애기
+
+:   일반적으로 $\delta(tK)$는 $t$의 볼록함수이고 $t=0$에서 $0$이므로 $\delta(tK)/t$는 줄어들지 않는다. $t\to0$과 $t\to\infty$의 극한은 각각 크기에 비례하는 가격을 주고(모든 텐서의 가격을 같은 방법으로 극한을 취해도 스펙트럼 평면이 된다), 앞의 단계에 의해 두 극한이 모두 $\frac12(\text{둘레})$다. 그 사이에 낀 $t=1$의 값도 같다. $\square$
+:::
+
+5단계가 증명의 핵심입니다. 위에서는 전선으로 만드는 방법이, 아래에서는 선분의 합이 가격을 눌러 **빠져나갈 틈이 없습니다.**
+
+차원이 $3$ 이상이면 $K+(-K)$가 선분들의 합이 아닐 수 있어 5단계가 통하지 않습니다. 원고는 삼각형들의 지지함수로 모든 지지함수를 근사할 수 있다는 정리를 써서 일반 차원을 처리합니다.
+
+## 평면 전체가 필요한 이유
+
+이 법칙은 삼각형 하나만으로는 성립하지 않습니다. 3단계에서 $S$를 계속 옮겨 가며 **무한히 넓은 평면**을 썼기 때문입니다.
+
+::: {#exm-tripod status="standard"}
+## 삼각대에서는 더 싸다
+길이가 $1$인 세 팔이 한 점에서 만나는 삼각대의 세 끝점을 생각하자. 끝점끼리의 거리는 모두 $2$다. 평면의 정삼각형이라면 $1$비트의 가격은 둘레의 절반 $3$이어야 한다. 하지만 삼각대에서는 가운데 점에 모으는 네트워크의 비용이 $1+1+1=3$이므로 가격은 $3$ 이하이고, 더 작아질 여지가 있다.
+:::
+
+7장의 행렬곱 지수 $\frac94$와 비교해 보면, 세 변의 지수가 모두 $\frac34$일 때 합이 $\frac94$입니다. 끝점끼리의 거리가 $2$이므로 이는 공유 라벨의 가격이 $2\div\frac34=\frac83$이라는 뜻이고, $3$보다 작습니다. **공간이 휘면 가격도 달라집니다.** 다음 장에서는 스펙트럼 공간이 어떻게 휠 수 있는지 알아봅니다.
+
+## 연습문제
+
+::: {.exercise}
+세 변의 길이가 $a,b,c$인 직육면체의 여덟 꼭짓점이 $1$비트를 나누는 가격은?
+:::
+
+::: {.solution}
+직육면체는 수직인 세 선분의 민코프스키 합이므로 $W=a+b+c$다. 꼭짓점을 잇는 나무 모양 네트워크보다 훨씬 싸다. 정육면체라면 나무는 변 일곱 개, 비용 $7$이 필요하지만 가격은 $3$이다.
+:::
+
+::: {.exercise}
+반지름 $r$인 원의 평균 너비를 구하고 둘레의 절반과 비교하라.
+:::
+
+::: {.solution}
+모든 방향의 그림자가 $2r$이므로 $W=\frac\pi2\cdot2r=\pi r$이고, 둘레 $2\pi r$의 절반과 같다.
+:::
+
+::: {.exercise}
+스펙트럼 평면에서 두 점 $a,b$가 이미 라벨을 나누고 있을 때, 점 $z$에 복사하는 비용이 $0$이 되는 $z$를 모두 구하라.
+:::
+
+::: {.solution}
+늘어나는 가격은 $\frac12(|az|+|zb|-|ab|)$이고, 이것이 $0$인 것은 $z$가 선분 $ab$ 위에 있을 때뿐이다.
+:::

@@ -1,0 +1,234 @@
+---
+title: "[10장]{.chapter-no} 대칭행렬과 스펙트럼 정리"
+pagetitle: "10장 대칭행렬과 스펙트럼 정리"
+chapter: 10
+jupyter: python3
+---
+
+8장에서 보았듯이 행렬은 대각화되지 않을 수도 있고, 실수 고윳값이 없을 수도 있습니다. 그런데 $A^{\mathsf T}=A$인 **대칭행렬**에서는 이런 일이 생기지 않습니다. 언제나 대각화되고, 고유벡터를 서로 직각이 되게 고를 수도 있습니다. 이것이 **스펙트럼 정리**입니다.
+
+## 직교대각화
+
+::: {#def-orthdiag}
+## 직교대각화
+$Q^{\mathsf T}AQ=D$가 대각행렬이 되는 직교행렬 $Q$가 있으면 $A$를 **직교대각화 가능**하다고 한다.
+:::
+
+$Q^{\mathsf T}=Q^{-1}$이므로 이것도 대각화입니다. 다만 고유벡터로 이루어진 기저가 정규직교이기까지 합니다.
+
+::: {#prp-symnec}
+## 직교대각화되면 대칭이다
+$A$가 직교대각화 가능하면 $A^{\mathsf T}=A$다.
+:::
+
+::: {.proof}
+$A=QDQ^{\mathsf T}$이므로 $A^{\mathsf T}=QD^{\mathsf T}Q^{\mathsf T}=QDQ^{\mathsf T}=A$다. $\square$
+:::
+
+놀라운 것은 거꾸로도 성립한다는 점입니다.
+
+::: {#prp-symeig}
+## 대칭행렬의 고윳값과 고유벡터
+$A$가 실수 성분의 대칭행렬이라 하자.
+
+(가) $A$의 고윳값은 모두 실수다.
+
+(나) 서로 다른 고윳값에 대한 고유벡터는 직교한다.
+:::
+
+::: {.proof}
+(가)
+
+:   복소수까지 넓혀 $A\mathbf v=\lambda\mathbf v$, $\mathbf v\neq\mathbf 0$이라 하자. $\bar{\mathbf v}$를 성분마다 켤레를 취한 벡터라 하면 $\bar{\mathbf v}^{\mathsf T}\mathbf v=|v_1|^2+\cdots+|v_n|^2>0$이다.
+
+    $A$가 실수 행렬이므로 $A\bar{\mathbf v}=\bar\lambda\bar{\mathbf v}$다. $\bar{\mathbf v}^{\mathsf T}A\mathbf v$를 두 가지로 계산하면
+    $$\bar{\mathbf v}^{\mathsf T}(A\mathbf v)=\lambda\,\bar{\mathbf v}^{\mathsf T}\mathbf v,\qquad (A\bar{\mathbf v})^{\mathsf T}\mathbf v=\bar\lambda\,\bar{\mathbf v}^{\mathsf T}\mathbf v$$
+    이다. $A$가 대칭이므로 두 값은 같고, $\lambda=\bar\lambda$, 즉 $\lambda$는 실수다.
+
+(나)
+
+:   $A\mathbf u=\lambda\mathbf u$, $A\mathbf v=\mu\mathbf v$, $\lambda\ne\mu$라 하자.
+    $$\lambda(\mathbf u\cdot\mathbf v)=(A\mathbf u)^{\mathsf T}\mathbf v=\mathbf u^{\mathsf T}(A\mathbf v)=\mu(\mathbf u\cdot\mathbf v)$$
+    이므로 $(\lambda-\mu)(\mathbf u\cdot\mathbf v)=0$이고, $\mathbf u\cdot\mathbf v=0$이다. $\square$
+:::
+
+::: {#thm-spectral}
+## 스펙트럼 정리
+실수 성분의 정사각행렬 $A$가 직교대각화 가능하다는 것은 $A$가 대칭이라는 것과 같다.
+:::
+
+::: {.proof}
+한쪽은 [@prp-symnec]이다. $A$가 $n\times n$ 대칭행렬이면 직교대각화된다는 것을 $n$에 대한 귀납법으로 보인다. $n=1$은 분명하다.
+
+1단계. 고유벡터 하나 찾기
+
+:   복소수까지 넓히면 고윳값이 적어도 하나 있고, [@prp-symeig]에 의해 그 값 $\lambda$는 실수다. $\lambda I-A$는 가역이 아닌 실수 행렬이므로 실수 고유벡터가 있다. 길이를 $1$로 맞춘 것을 $\mathbf q_1$이라 하자.
+
+2단계. 크기 줄이기
+
+:   $\mathbf q_1$에 벡터를 더해 $\mathbb R^n$의 정규직교기저를 만들고, 이를 열로 하는 직교행렬을 $Q_1$이라 하자. $Q_1^{\mathsf T}AQ_1$의 1열은 $Q_1^{\mathsf T}A\mathbf q_1=\lambda Q_1^{\mathsf T}\mathbf q_1=\lambda\mathbf e_1$이다. $Q_1^{\mathsf T}AQ_1$도 대칭이므로 1행도 정해져
+    $$Q_1^{\mathsf T}AQ_1=\begin{bmatrix}\lambda&\mathbf 0^{\mathsf T}\\\mathbf 0&B\end{bmatrix}$$
+    이고, $B$는 $(n-1)\times(n-1)$ 대칭행렬이다.
+
+3단계. 귀납 가정 쓰기
+
+:   직교행렬 $Q_2$가 있어 $Q_2^{\mathsf T}BQ_2$가 대각행렬이다. $Q=Q_1\begin{bmatrix}1&\mathbf 0^{\mathsf T}\\\mathbf 0&Q_2\end{bmatrix}$로 두면 $Q$는 직교행렬이고 $Q^{\mathsf T}AQ$는 대각행렬이다. $\square$
+:::
+
+::: {#cor-specdec}
+## 스펙트럼 분해
+$A$가 대칭이고 $\mathbf q_1,\dots,\mathbf q_n$이 고윳값 $\lambda_1,\dots,\lambda_n$에 대한 고유벡터로 된 정규직교기저이면
+$$A=\lambda_1\mathbf q_1\mathbf q_1^{\mathsf T}+\cdots+\lambda_n\mathbf q_n\mathbf q_n^{\mathsf T}.$$
+:::
+
+::: {.proof}
+우변을 $S$라 하자. $\mathbf q_i^{\mathsf T}\mathbf q_j$는 $i=j$일 때만 $1$이므로 $S\mathbf q_j=\lambda_j\mathbf q_j=A\mathbf q_j$다. 기저에서 같으므로 $S=A$다. $\square$
+:::
+
+$\mathbf q_i\mathbf q_i^{\mathsf T}\mathbf x=(\mathbf q_i\cdot\mathbf x)\mathbf q_i$는 $\mathbf q_i$ 방향으로의 정사영입니다. 즉 대칭행렬은 **서로 직각인 방향으로 정사영한 뒤 각각 $\lambda_i$배 해서 더하는 것**입니다.
+
+::: {#exm-orthdiag}
+## 고윳값이 겹칠 때의 직교대각화
+$A=\begin{bmatrix}0&1&1\\1&0&1\\1&1&0\end{bmatrix}$의 특성다항식은 $(\lambda-2)(\lambda+1)^2$이다.
+
+- $\lambda=2$: 고유공간은 $\operatorname{span}((1,1,1))$이다.
+- $\lambda=-1$: 고유공간은 평면 $x+y+z=0$이다. 기저 $(1,-1,0),(1,0,-1)$은 직교하지 않으므로 그람–슈미트 과정을 써서 $(1,-1,0)$, $(1,1,-2)$로 바꾼다.
+
+길이로 나누면 $\frac1{\sqrt3}(1,1,1)$, $\frac1{\sqrt2}(1,-1,0)$, $\frac1{\sqrt6}(1,1,-2)$가 $Q$의 열이다. 순서대로 고윳값은 $2,-1,-1$이다.
+:::
+
+## 이차형식
+
+$5x^2+4xy+2y^2$처럼 모든 항이 2차인 식은 대칭행렬로 쓸 수 있습니다.
+
+::: {#def-quad}
+## 이차형식
+대칭행렬 $A$에 대해 $q(\mathbf x)=\mathbf x^{\mathsf T}A\mathbf x$를 $A$의 **이차형식**이라 한다.
+:::
+
+$x_i^2$의 계수는 대각성분 $a_{ii}$에, $x_ix_j$의 계수는 반씩 나누어 $a_{ij}$와 $a_{ji}$에 넣습니다. 그래서
+$$5x^2+4xy+2y^2=\begin{bmatrix}x&y\end{bmatrix}\begin{bmatrix}5&2\\2&2\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}$$
+입니다. $xy$ 같은 섞인 항은 다루기 까다로운데, 좌표축을 돌리면 없앨 수 있습니다.
+
+::: {#thm-axes}
+## 주축 정리
+$A$가 대칭이고 $Q^{\mathsf T}AQ=D$가 직교대각화이면, $\mathbf x=Q\mathbf y$로 좌표를 바꿀 때
+$$\mathbf x^{\mathsf T}A\mathbf x=\lambda_1y_1^2+\cdots+\lambda_ny_n^2.$$
+:::
+
+::: {.proof}
+$\mathbf x^{\mathsf T}A\mathbf x=(Q\mathbf y)^{\mathsf T}A(Q\mathbf y)=\mathbf y^{\mathsf T}(Q^{\mathsf T}AQ)\mathbf y=\mathbf y^{\mathsf T}D\mathbf y$ $\square$
+:::
+
+::: {#exm-ellipse}
+## 기울어진 타원
+$5x^2+4xy+2y^2=6$은 어떤 곡선인가? 행렬의 고윳값은 $6$과 $1$이고 고유벡터는 $(2,1)$과 $(1,-2)$다. 이 방향을 축으로 삼으면 식은
+$$6y_1^2+y_2^2=6,\qquad\text{즉}\quad y_1^2+\frac{y_2^2}6=1$$
+이 된다. $(2,1)$ 방향의 반지름이 $1$, $(1,-2)$ 방향의 반지름이 $\sqrt6$인 타원이다.
+:::
+
+```{python}
+#| label: fig-ellipse
+#| fig-cap: "타원 $5x^2+4xy+2y^2=6$. 두 축은 행렬의 고유벡터 방향이다."
+#| fig-alt: "기울어진 타원과 서로 직각인 두 축"
+from _fig import *
+fig, ax = plt.subplots(figsize=(4.6, 4.4)); plane(ax, (-2.7, 2.7), (-2.6, 2.6))
+q1, q2 = np.array([2, 1]) / 5**.5, np.array([1, -2]) / 5**.5
+t = np.linspace(0, 2 * np.pi, 300)
+E = np.outer(np.cos(t), q1) + 6**.5 * np.outer(np.sin(t), q2)
+ax.fill(*E.T, color=BLUE, alpha=.1); ax.plot(*E.T, color=BLUE, lw=2.2)
+arrow(ax, (0, 0), q1, RED); arrow(ax, (0, 0), 6**.5 * q2, "black")
+ax.text(1, .5, r"$\mathbf{q}_1$", color=RED, fontsize=15); ax.text(-.35, -1.35, r"$\sqrt{6}\,\mathbf{q}_2$", fontsize=15)
+plt.tight_layout(); plt.show()
+```
+
+## 양의 정부호
+
+::: {#def-pd}
+## 양의 정부호
+대칭행렬 $A$가
+
+- 모든 $\mathbf x\ne\mathbf 0$에 대해 $\mathbf x^{\mathsf T}A\mathbf x>0$이면 **양의 정부호**라 한다.
+- 모든 $\mathbf x$에 대해 $\mathbf x^{\mathsf T}A\mathbf x\ge0$이면 **양의 준정부호**라 한다.
+:::
+
+그래프로 보면 양의 정부호 이차형식은 원점이 바닥인 그릇 모양입니다. 미적분에서 극소를 판정할 때 쓰입니다.
+
+::: {#thm-pd}
+## 양의 정부호 판정
+$n\times n$ 대칭행렬 $A$에 대해 다음은 모두 같은 말이다.
+
+(가) $A$는 양의 정부호다.
+
+(나) $A$의 고윳값이 모두 양수다.
+
+(다) 모든 $k=1,\dots,n$에 대해 $A$의 왼쪽 위 $k\times k$ 부분행렬 $A_k$의 행렬식이 양수다.
+:::
+
+::: {.proof}
+(가) ⇔ (나)
+
+:   주축 정리에 의해 $\mathbf x^{\mathsf T}A\mathbf x=\sum\lambda_iy_i^2$이다. $\lambda_i$가 모두 양수이면 $\mathbf x\ne\mathbf 0$일 때 이 값은 양수다. 어떤 $\lambda_i\le0$이면 그 고유벡터 $\mathbf q_i$에서 값이 $\lambda_i\le0$이다.
+
+(가) ⇒ (다)
+
+:   $\mathbb R^k$의 벡터 $\mathbf z\neq\mathbf 0$에 $0$을 덧붙인 벡터를 $\mathbf x$라 하면 $\mathbf z^{\mathsf T}A_k\mathbf z=\mathbf x^{\mathsf T}A\mathbf x>0$이다. 따라서 $A_k$도 양의 정부호이고 고윳값이 모두 양수다. $\det A_k$는 고윳값의 곱이므로 양수다.
+
+(다) ⇒ (가)
+
+:   $n$에 대한 귀납법을 쓴다. $n=1$은 분명하다. 귀납 가정에 의해 $A_{n-1}$은 양의 정부호다.
+
+    $A$가 양의 정부호가 아니라고 하자. $\det A>0$이므로 고윳값에 $0$은 없고 음수의 개수는 짝수다. 따라서 음의 고윳값이 적어도 둘이고, 대응하는 정규직교 고유벡터 $\mathbf u,\mathbf v$를 잡을 수 있다(고윳값을 $\lambda,\mu<0$이라 하자).
+
+    둘의 선형결합 가운데 마지막 성분이 $0$인 $\mathbf w=a\mathbf u+b\mathbf v\neq\mathbf 0$이 있다. 그러면
+    $$\mathbf w^{\mathsf T}A\mathbf w=\lambda a^2+\mu b^2<0$$
+    이다. 그런데 마지막 성분이 $0$이므로 이 값은 $A_{n-1}$의 이차형식의 값이고 양수여야 한다. 모순이다. $\square$
+:::
+
+::: {#prp-gram}
+## $A^{\mathsf T}A$는 양의 준정부호다
+모든 $m\times n$ 행렬 $A$에 대해 $A^{\mathsf T}A$는 대칭이고 양의 준정부호다. $A$의 열이 선형독립이라는 것은 $A^{\mathsf T}A$가 양의 정부호라는 것과 같다.
+:::
+
+::: {.proof}
+$\mathbf x^{\mathsf T}A^{\mathsf T}A\mathbf x=\|A\mathbf x\|^2\ge0$이다. 이 값이 $\mathbf x\neq\mathbf 0$일 때 항상 양수라는 것은 $N(A)=\{\mathbf 0\}$, 즉 열이 독립이라는 것과 같다. $\square$
+:::
+
+이 명제가 다음 장 특잇값 분해의 출발점입니다.
+
+::: {#thm-rayleigh}
+## 이차형식의 최댓값과 최솟값
+대칭행렬 $A$의 가장 큰 고윳값을 $\lambda_{\max}$, 가장 작은 고윳값을 $\lambda_{\min}$이라 하자. 단위벡터 $\mathbf x$에 대해
+$$\lambda_{\min}\le\mathbf x^{\mathsf T}A\mathbf x\le\lambda_{\max}$$
+이고, 등호는 각각의 고유벡터에서 성립한다.
+:::
+
+::: {.proof}
+$\mathbf x=Q\mathbf y$로 쓰면 $\|\mathbf y\|=\|\mathbf x\|=1$이고 $\mathbf x^{\mathsf T}A\mathbf x=\sum\lambda_iy_i^2$이다. $\sum y_i^2=1$이므로 이 값은 $\lambda_i$들의 가중평균이고 최솟값과 최댓값 사이에 있다. 단위 고유벡터를 넣으면 그 고윳값이 나온다. $\square$
+:::
+
+## 연습문제
+
+::: {.exercise}
+$A=\begin{bmatrix}2&2\\2&5\end{bmatrix}$를 직교대각화하라.
+:::
+
+::: {.solution}
+$p_A(\lambda)=\lambda^2-7\lambda+6=(\lambda-6)(\lambda-1)$이다. 고유벡터는 $\lambda=6$에서 $(1,2)$, $\lambda=1$에서 $(2,-1)$이고 서로 직교한다. 따라서 $Q=\dfrac1{\sqrt5}\begin{bmatrix}1&2\\2&-1\end{bmatrix}$, $D=\begin{bmatrix}6&0\\0&1\end{bmatrix}$이다.
+:::
+
+::: {.exercise}
+$x^2+4xy+y^2$은 항상 $0$ 이상인가?
+:::
+
+::: {.solution}
+아니다. 행렬 $\begin{bmatrix}1&2\\2&1\end{bmatrix}$의 행렬식이 $-3<0$이므로 고윳값 하나가 음수다. 실제로 $(1,-1)$을 넣으면 $1-4+1=-2$다.
+:::
+
+::: {.exercise}
+$A$가 양의 정부호이면 가역이고 $A^{-1}$도 양의 정부호임을 보여라.
+:::
+
+::: {.solution}
+고윳값이 모두 양수이므로 $0$이 고윳값이 아니고 $A$는 가역이다. $A^{-1}=QD^{-1}Q^{\mathsf T}$는 대칭이고 고윳값이 $1/\lambda_i>0$이므로 양의 정부호다.
+:::

@@ -1,0 +1,271 @@
+---
+title: "[13장]{.chapter-no} 쌍대공간과 쌍선형형식"
+pagetitle: "13장 쌍대공간과 쌍선형형식"
+chapter: 13
+jupyter: python3
+---
+
+벡터를 직접 보는 대신, 벡터를 넣으면 수가 나오는 **측정 도구**들을 모아 봅시다. 이 도구들도 더하고 상수배할 수 있으므로 벡터공간을 이룹니다. 이것이 **쌍대공간**입니다. 이어서 벡터 두 개를 넣어 수를 얻는 **쌍선형형식**을 다룹니다. 내적은 그 특별한 경우입니다.
+
+이 장에서는 다시 스칼라를 실수로 둡니다.
+
+## 선형범함수
+
+::: {#def-dual}
+## 선형범함수와 쌍대공간
+벡터공간 $V$에서 $\mathbb R$로 가는 선형변환 $\varphi:V\to\mathbb R$을 $V$의 **선형범함수**라 한다. 선형범함수 전체가 $(\varphi+\psi)(\mathbf v)=\varphi(\mathbf v)+\psi(\mathbf v)$, $(c\varphi)(\mathbf v)=c\,\varphi(\mathbf v)$로 이루는 벡터공간을 $V$의 **쌍대공간**이라 하고 $V^*$로 쓴다.
+:::
+
+::: {#exm-functional}
+## 선형범함수의 예
+
+- $\mathbb R^2$에서 $\varphi(x,y)=x+2y$
+- 다항식에서 $\varphi(p)=p(1)$, $\ \psi(p)=\int_0^1p(x)\,dx$
+- $n\times n$ 행렬에서 대각합 $\operatorname{tr}$
+:::
+
+$\mathbb R^n$의 선형범함수는 $1\times n$ 행렬, 즉 **행벡터**입니다. 벡터를 열로 쓴다면 범함수는 행으로 쓰고, 둘을 곱하면 수가 나옵니다.
+
+```{python}
+#| label: fig-levels
+#| fig-cap: "선형범함수 $\\varphi(x,y)=x+2y$는 값이 같은 점들을 이은 간격이 고른 평행선으로 볼 수 있다. $\\varphi(\\mathbf{v})$는 $\\mathbf{v}$가 넘는 선의 수를 세는 것과 같다. 그림에서는 $\\varphi(\\mathbf{v})=4$다."
+#| fig-alt: "평행한 등위선들과 그 선을 네 개 넘어가는 벡터"
+from _fig import *
+fig, ax = plt.subplots(figsize=(5.6, 3.7)); plane(ax, (-3, 4.4), (-1.9, 2.9))
+x = np.array([-8, 9])
+for k in range(-6, 10):
+    ax.plot(x, (k - x) / 2, color="black" if k == 0 else BLUE, lw=1.8 if k == 0 else 1, alpha=1 if k == 0 else .55)
+for k in range(5):
+    ax.text(k / 5 - 2, 2 * k / 5 + 1, f"${k}$", fontsize=12, ha="center", va="center", color=BLUE if k else "black",
+            bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
+    if k:
+        ax.plot(k / 2, k / 4, "o", color=RED, ms=5)
+arrow(ax, (0, 0), (2, 1), RED); ax.text(2.1, 1.1, r"$\mathbf{v}$", color=RED, fontsize=16, bbox=dict(facecolor="white", edgecolor="none", pad=1))
+plt.tight_layout(); plt.show()
+```
+
+::: {#thm-dualbasis}
+## 쌍대기저
+$\mathbf v_1,\dots,\mathbf v_n$이 $V$의 기저이면
+$$\varphi_i(\mathbf v_j)=\begin{cases}1&(i=j)\\0&(i\ne j)\end{cases}$$
+인 선형범함수 $\varphi_1,\dots,\varphi_n$이 꼭 하나씩 있고, 이들은 $V^*$의 기저다. 이를 **쌍대기저**라 한다. 특히 $\dim V^*=\dim V$다.
+:::
+
+::: {.proof}
+있다
+
+:   [정리 6.3](06-linear-maps.qmd#basisdet-thm)에 의해 기저에서의 값을 정하면 선형변환이 하나 정해진다.
+
+독립이다
+
+:   $\sum c_i\varphi_i=0$이라 하고 $\mathbf v_j$를 넣으면 $c_j=0$이다.
+
+생성한다
+
+:   $\varphi\in V^*$에 대해 $\sum_i\varphi(\mathbf v_i)\varphi_i$는 모든 $\mathbf v_j$에서 $\varphi$와 값이 같다. 기저에서 같으므로 $\varphi=\sum_i\varphi(\mathbf v_i)\varphi_i$다. $\square$
+:::
+
+$\varphi_i$는 **$i$번째 좌표를 읽는 도구**입니다. $\mathbf v=\sum c_j\mathbf v_j$이면 $\varphi_i(\mathbf v)=c_i$이기 때문입니다.
+
+::: {#exm-dualbasis}
+## 쌍대기저 구하기
+$\mathbb R^2$의 기저 $(1,1),(1,-1)$의 쌍대기저를 구하자. 기저를 열로 하는 행렬을 $P$라 하면, 조건 $\varphi_i(\mathbf v_j)=1$ 또는 $0$은 ($\varphi_i$를 행으로 하는 행렬)$\,P=I$라는 뜻이다. 따라서 $P^{-1}$의 행이 쌍대기저다.
+$$P^{-1}=\begin{bmatrix}1&1\\1&-1\end{bmatrix}^{-1}=\frac12\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad\varphi_1(x,y)=\frac{x+y}2,\quad\varphi_2(x,y)=\frac{x-y}2$$
+:::
+
+## 전치의 정체
+
+2장에서 전치행렬은 행과 열을 맞바꾼 것이었습니다. 왜 그런 연산이 자연스러운지 이제 알 수 있습니다.
+
+::: {#def-transmap}
+## 전치사상
+선형변환 $T:V\to W$에 대해 $T^*:W^*\to V^*$, $T^*(\psi)=\psi\circ T$를 $T$의 **전치사상**이라 한다.
+:::
+
+$W$의 측정 도구 $\psi$가 있으면, $V$의 벡터를 $T$로 보낸 뒤 재서 $V$의 측정 도구로 쓸 수 있습니다. 방향이 $W^*\to V^*$로 뒤집힌다는 점이 중요합니다.
+
+::: {#thm-transmap}
+## 전치사상의 행렬
+$V,W$의 기저에 대한 $T$의 행렬이 $A$이면, 쌍대기저에 대한 $T^*$의 행렬은 $A^{\mathsf T}$다.
+:::
+
+::: {.proof}
+$V$의 기저를 $\mathbf v_1,\dots,\mathbf v_n$, $W$의 기저를 $\mathbf w_1,\dots,\mathbf w_m$이라 하고 쌍대기저를 각각 $\varphi_j$, $\psi_i$라 하자. $T(\mathbf v_j)=\sum_ka_{kj}\mathbf w_k$이므로
+$$(T^*\psi_i)(\mathbf v_j)=\psi_i(T(\mathbf v_j))=a_{ij}$$
+이다. 따라서 $T^*\psi_i=\sum_ja_{ij}\varphi_j$다. 즉 $T^*$의 행렬의 $i$열은 $(a_{i1},\dots,a_{in})$, 곧 $A$의 $i$행이다. $\square$
+:::
+
+::: {#def-ann}
+## 소멸자
+$V$의 부분공간 $U$에 대해 $U$ 전체를 $0$으로 보내는 선형범함수들의 집합
+$$U^0=\{\varphi\in V^* : \text{모든 }\mathbf u\in U\text{에 대해 }\varphi(\mathbf u)=0\}$$
+을 $U$의 **소멸자**라 한다.
+:::
+
+소멸자는 $V^*$의 부분공간입니다. 9장의 직교여공간과 닮았지만 내적 없이도 정의됩니다.
+
+::: {#prp-ann}
+## 소멸자의 차원
+$V$가 유한차원이면
+
+(가) $\dim U+\dim U^0=\dim V$
+
+(나) $T:V\to W$가 선형변환이면 $\ker T^*=(\operatorname{im}T)^0$이다.
+:::
+
+::: {.proof}
+(가)
+
+:   $U$의 기저 $\mathbf v_1,\dots,\mathbf v_k$를 $V$의 기저 $\mathbf v_1,\dots,\mathbf v_n$으로 확장하고 쌍대기저를 $\varphi_1,\dots,\varphi_n$이라 하자. $\varphi=\sum c_i\varphi_i$가 $U^0$에 속한다는 것은 $c_1=\varphi(\mathbf v_1)=0,\dots,c_k=\varphi(\mathbf v_k)=0$이라는 것과 같다. 따라서 $\varphi_{k+1},\dots,\varphi_n$이 $U^0$의 기저이고 차원은 $n-k$다.
+
+(나)
+
+:   $T^*\psi=0$이라는 것은 모든 $\mathbf v$에 대해 $\psi(T(\mathbf v))=0$이라는 것이고, 이는 $\psi$가 $\operatorname{im}T$를 $0$으로 보낸다는 뜻이다. $\square$
+:::
+
+(나)를 행렬로 쓰면 $N(A^{\mathsf T})$와 $C(A)$의 관계, 즉 9장의 네 부분공간 정리입니다.
+
+::: {#thm-bidual}
+## 쌍대의 쌍대
+$V$가 유한차원이면, $\mathbf v\in V$를 "$\mathbf v$에서 값 구하기" $\operatorname{ev}_{\mathbf v}(\varphi)=\varphi(\mathbf v)$로 보내는 함수 $V\to V^{**}$는 동형사상이다.
+:::
+
+::: {.proof}
+선형이다
+
+:   $\operatorname{ev}_{a\mathbf u+b\mathbf v}(\varphi)=\varphi(a\mathbf u+b\mathbf v)=a\operatorname{ev}_{\mathbf u}(\varphi)+b\operatorname{ev}_{\mathbf v}(\varphi)$다.
+
+단사다
+
+:   $\mathbf v\neq\mathbf 0$이면 $\mathbf v$를 포함하는 기저를 잡고 그 쌍대기저를 생각하자. $\mathbf v$의 좌표를 읽는 범함수 $\varphi$는 $\varphi(\mathbf v)=1$이므로 $\operatorname{ev}_{\mathbf v}\ne0$이다. 즉 핵은 $\{\mathbf 0\}$이다.
+
+전단사다
+
+:   $\dim V^{**}=\dim V^*=\dim V$이므로 단사이면 전단사다. $\square$
+:::
+
+$V$와 $V^*$도 차원이 같아 동형이지만, 동형사상을 정하려면 기저를 골라야 합니다. 반면 $V\to V^{**}$는 아무것도 고르지 않고 정해집니다. 이런 동형을 **자연스럽다**고 합니다.
+
+## 쌍선형형식
+
+::: {#def-bilinear}
+## 쌍선형형식
+함수 $B:V\times V\to\mathbb R$이 각 변수에 대해 선형이면, 즉
+$$\begin{aligned}B(a\mathbf u+b\mathbf u',\mathbf v)&=aB(\mathbf u,\mathbf v)+bB(\mathbf u',\mathbf v)\\B(\mathbf u,a\mathbf v+b\mathbf v')&=aB(\mathbf u,\mathbf v)+bB(\mathbf u,\mathbf v')\end{aligned}$$
+이면 $B$를 $V$의 **쌍선형형식**이라 한다. $V$의 기저 $\mathbf v_1,\dots,\mathbf v_n$에 대해 $G=[B(\mathbf v_i,\mathbf v_j)]$를 $B$의 **행렬**이라 한다.
+:::
+
+::: {#exm-bilinear}
+## 쌍선형형식의 예
+
+- 내적 $\mathbf x\cdot\mathbf y$. 표준기저에 대한 행렬은 $I$다.
+- $\mathbb R^2$에서 $B(\mathbf x,\mathbf y)=x_1y_1-x_2y_2$. 행렬은 $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$이다.
+- $\mathbb R^2$에서 $B(\mathbf x,\mathbf y)=x_1y_2-x_2y_1$. 두 벡터가 만드는 평행사변형의 부호 있는 넓이이고, 행렬은 $\begin{bmatrix}0&1\\-1&0\end{bmatrix}$이다.
+:::
+
+::: {#prp-bimat}
+## 쌍선형형식의 계산과 기저변환
+$B$의 행렬이 $G$이면 $B(\mathbf u,\mathbf v)=[\mathbf u]^{\mathsf T}G[\mathbf v]$다. $P$가 새 기저에서 옛 기저로 가는 기저변환행렬이면 새 기저에 대한 행렬은 $P^{\mathsf T}GP$다.
+:::
+
+::: {.proof}
+첫째 식
+
+:   $\mathbf u=\sum a_i\mathbf v_i$, $\mathbf v=\sum b_j\mathbf v_j$이면 $B(\mathbf u,\mathbf v)=\sum_{i,j}a_ib_jB(\mathbf v_i,\mathbf v_j)=[\mathbf u]^{\mathsf T}G[\mathbf v]$다.
+
+둘째 식
+
+:   옛 좌표는 새 좌표에 $P$를 곱한 것이므로 $(P\mathbf a)^{\mathsf T}G(P\mathbf b)=\mathbf a^{\mathsf T}(P^{\mathsf T}GP)\mathbf b$다. $\square$
+:::
+
+6장의 선형변환에서는 $P^{-1}AP$였는데 여기서는 $P^{\mathsf T}GP$입니다. 똑같이 정사각행렬로 적어도 **변환인지 형식인지에 따라 기저를 바꾸는 방법이 다릅니다.**
+
+::: {#def-nondeg}
+## 대칭과 비퇴화
+쌍선형형식 $B$가
+
+- 모든 $\mathbf u,\mathbf v$에 대해 $B(\mathbf u,\mathbf v)=B(\mathbf v,\mathbf u)$이면 **대칭**이라 한다.
+- "모든 $\mathbf v$에 대해 $B(\mathbf u,\mathbf v)=0$이면 $\mathbf u=\mathbf 0$"을 만족하면 **비퇴화**라 한다.
+:::
+
+::: {#thm-riesz}
+## 비퇴화 형식과 쌍대공간
+$V$가 유한차원이고 $B$의 행렬이 $G$이면 다음은 모두 같은 말이다.
+
+(가) $B$는 비퇴화다.
+
+(나) $G$는 가역이다.
+
+(다) $\mathbf u\mapsto B(\mathbf u,\,\cdot\,)$는 $V$에서 $V^*$로 가는 동형사상이다.
+:::
+
+::: {.proof}
+(가) ⇔ (나)
+
+:   모든 $\mathbf v$에 대해 $[\mathbf u]^{\mathsf T}G[\mathbf v]=0$이라는 것은 $G^{\mathsf T}[\mathbf u]=\mathbf 0$이라는 것과 같다. 따라서 비퇴화라는 것은 $N(G^{\mathsf T})=\{\mathbf 0\}$, 즉 $G^{\mathsf T}$가 가역이라는 것이고, 이는 $G$가 가역이라는 것과 같다.
+
+(가) ⇔ (다)
+
+:   (다)의 함수는 선형이고, 그 핵이 $\{\mathbf 0\}$이라는 것이 비퇴화의 정의다. $\dim V=\dim V^*$이므로 단사이면 동형사상이다. $\square$
+:::
+
+내적은 비퇴화이므로($B(\mathbf u,\mathbf u)=0$이면 $\mathbf u=\mathbf 0$), $\mathbb R^n$의 모든 선형범함수는 $\varphi(\mathbf x)=\mathbf a\cdot\mathbf x$ 꼴로 꼭 한 가지 방법으로 쓸 수 있습니다. 내적이 있으면 벡터와 측정 도구를 같은 것으로 볼 수 있는 셈입니다.
+
+## 실베스터의 관성법칙
+
+::: {#thm-sylvester}
+## 실베스터의 관성법칙
+$B$가 $n$차원 실수 벡터공간 $V$의 대칭 쌍선형형식이라 하자.
+
+(가) $B$의 행렬이 대각행렬이고 대각성분이 $1$ $p$개, $-1$ $q$개, $0$ $n-p-q$개인 기저가 있다.
+
+(나) $p$와 $q$는 기저를 어떻게 골라도 같다. $(p,q)$를 $B$의 **부호수**라 한다.
+:::
+
+::: {.proof}
+(가)
+
+:   아무 기저에 대한 행렬 $G$는 대칭이므로 스펙트럼 정리에 의해 직교행렬 $Q$로 $Q^{\mathsf T}GQ$가 대각행렬 $D$가 된다. 이는 $Q$로 기저를 바꾼 것이다. 이제 $\lambda_i\neq0$인 기저벡터를 $\sqrt{|\lambda_i|}$로 나누면 대각성분이 $\pm1$이 된다.
+
+(나)
+
+:   두 기저에서 $1$, $-1$의 개수가 각각 $(p,q)$, $(p',q')$이라 하자.
+
+    - 첫째 기저에서 대각성분이 $1$인 벡터들이 생성하는 공간을 $V_+$라 하자. $\dim V_+=p$이고, $V_+$의 $\mathbf 0$이 아닌 모든 벡터에서 $B(\mathbf v,\mathbf v)>0$이다.
+    - 둘째 기저에서 대각성분이 $-1$이나 $0$인 벡터들이 생성하는 공간을 $W_-$라 하자. $\dim W_-=n-p'$이고, $W_-$의 모든 벡터에서 $B(\mathbf v,\mathbf v)\le0$이다.
+
+    따라서 $V_+\cap W_-=\{\mathbf 0\}$이고 $p+(n-p')\le n$, 즉 $p\le p'$이다. 두 기저의 역할을 바꾸면 $p'\le p$이므로 $p=p'$이다. $-B$에 같은 논의를 하면 $q=q'$이다. $\square$
+:::
+
+::: {#exm-signature}
+## 부호수 구하기
+$xy$에 해당하는 대칭 쌍선형형식의 행렬은 $\begin{bmatrix}0&\frac12\\\frac12&0\end{bmatrix}$이고 고윳값은 $\pm\frac12$이다. 부호수는 $(1,1)$이다. 실제로 $xy=\left(\frac{x+y}2\right)^2-\left(\frac{x-y}2\right)^2$이다.
+:::
+
+부호수는 고윳값의 부호를 세면 됩니다. 양의 정부호라는 것은 부호수가 $(n,0)$이라는 뜻이고, 이런 대칭 쌍선형형식이 바로 내적입니다.
+
+## 연습문제
+
+::: {.exercise}
+$\mathbb R^2$의 기저 $(1,2),(0,1)$의 쌍대기저를 구하라.
+:::
+
+::: {.solution}
+$P=\begin{bmatrix}1&0\\2&1\end{bmatrix}$이고 $P^{-1}=\begin{bmatrix}1&0\\-2&1\end{bmatrix}$이다. 행을 읽으면 $\varphi_1(x,y)=x$, $\varphi_2(x,y)=-2x+y$다.
+:::
+
+::: {.exercise}
+이차형식 $x^2+4xy+y^2$에 해당하는 대칭 쌍선형형식의 부호수를 구하라.
+:::
+
+::: {.solution}
+행렬 $\begin{bmatrix}1&2\\2&1\end{bmatrix}$의 고윳값은 $3$과 $-1$이므로 부호수는 $(1,1)$이다.
+:::
+
+::: {.exercise}
+$\mathbb R^{n\times n}$에서 $B(X,Y)=\operatorname{tr}(XY)$가 비퇴화 대칭 쌍선형형식임을 보여라.
+:::
+
+::: {.solution}
+$\operatorname{tr}(XY)=\sum_{i,j}x_{ij}y_{ji}$이므로 각 변수에 대해 선형이고 대칭이다. $X\ne O$이면 $Y=X^{\mathsf T}$로 둘 때 $B(X,X^{\mathsf T})=\sum_{i,j}x_{ij}^2>0$이므로 비퇴화다.
+:::

@@ -35,7 +35,7 @@ page-navigation: false
       <img src="assets/arithmetic-tensor-geometry.svg" alt="">
       <h2>산술 텐서 기하학</h2>
       <p>앞의 과목들을 바탕으로 설명하는 최종 목표</p>
-      <span class="state">준비 중</span>
+      <span class="state">1부 작성</span>
     </a>
   </nav>
   <footer>본문은 AI로 작성하고 검토하며 고쳐 나갑니다. 오류가 남아 있을 수 있습니다.</footer>

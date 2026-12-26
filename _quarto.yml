@@ -54,8 +54,31 @@ website:
         href: analysis/index.qmd
       - text: "정수론"
         href: number-theory/index.qmd
-      - text: "산술 텐서 기하학"
+      - section: "산술 텐서 기하학"
         href: arithmetic-tensor-geometry/index.qmd
+        contents:
+          - text: "1. 정보를 나누는 비용"
+            href: arithmetic-tensor-geometry/01-sharing-cost.qmd
+          - text: "2. 배수는 작을 수 없다"
+            href: arithmetic-tensor-geometry/02-multiples.qmd
+          - text: "3. 둘을 합치면"
+            href: arithmetic-tensor-geometry/03-big-picture.qmd
+          - text: "4. 텐서를 점 위에 놓기"
+          - text: "5. 랭크만으로는 부족하다"
+          - text: "6. 스펙트럼 점"
+          - text: "7. 첫 응용"
+          - text: "8. 비용은 평균 너비다"
+          - text: "9. 거리에서 곡률로"
+          - text: "10. 평평한 공간은 왜 있는가"
+          - text: "11. 두 가지 오차"
+          - text: "12. 소수마다 다른 크기"
+          - text: "13. 아델 비교 정리"
+          - text: "14. 증명의 흐름"
+          - text: "15. 계산 복잡도"
+          - text: "16. 리만 가설"
+          - text: "17. abc 추측"
+          - text: "18. 주기와 초월수"
+          - text: "19. 검증 현황과 남은 질문"
 
 filters:
   - at: pre-ast

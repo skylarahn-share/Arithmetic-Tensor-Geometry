@@ -64,6 +64,34 @@ details[open] > summary::after { content: "접기"; }
 .exercise { margin: 2rem 0 .3rem; }
 .exercise > p { margin-bottom: .2rem; }
 
+/* 검증 상태 */
+.env-head p { display: flex; flex-wrap: wrap; align-items: baseline; }
+.status { margin-left: auto; padding-left: 1rem; font-size: .8rem; font-weight: 500; color: $muted; white-space: nowrap; }
+.status-claim { color: #a8402b; }
+.status-lean { color: $accent; }
+
+/* 선행지식 블록 */
+details.prereq { border: 1px solid $line; padding: .55rem 1.2rem; margin: 1.4rem 0; }
+details.prereq > summary { font-weight: 600; width: auto; }
+.prereq-mark { font-size: .82rem; font-weight: 500; color: $muted; margin-right: .5rem; }
+details.prereq > .fold-body { border-left: 0; padding: .4rem 0 .5rem; }
+
+/* 직접 해 보는 그림 */
+.lab { max-width: 520px; margin: 2rem auto; }
+.lab svg { width: 100%; background: $fill; display: block; }
+.lab button { background: $ink; color: #fff; border: 0; padding: .55rem 1rem; font-size: .92rem; min-height: 44px; }
+.lab button.plain { background: #fff; color: $ink; border: 1px solid $ink; }
+.lab .row-ctl { display: flex; gap: .6rem; align-items: center; margin: .8rem 0; flex-wrap: wrap; }
+.lab input[type=range] { flex: 1; accent-color: $ink; min-height: 44px; }
+.lab .read { min-height: 3.6em; }
+.flow { display: grid; gap: .5rem; margin: 2rem 0; }
+.flow > div { background: $fill; padding: .9rem 1.2rem; }
+.flow > .two { background: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.flow > .two > div { background: $fill; padding: .9rem 1.2rem; }
+.flow > .key { background: $ink; color: #fff; }
+.flow b { display: block; }
+.flow span { font-size: .92rem; }
+
 /* 4. 그림과 표 */
 .quarto-figure, .quarto-float { margin: 2.4rem 0; }
 figcaption, .quarto-float-caption { font-size: .88rem !important; color: $muted; line-height: 1.6; }
@@ -101,6 +129,7 @@ main.content table > thead { border-bottom: 1px solid $ink; }
 .ch-title { font-weight: 700; }
 .ch-topics { grid-column: 2; font-size: .9rem; color: $muted; line-height: 1.6; }
 .ch-todo { grid-column: 3; grid-row: 1; font-size: .82rem; color: $muted; }
+.part-for { font-size: .9rem; font-weight: 500; color: $muted; margin-left: .7rem; letter-spacing: 0; }
 .chapters .todo .ch-title, .chapters .todo .ch-no { font-weight: 400; color: $muted; }
 
 /* 7. 홈 */

@@ -4,4 +4,64 @@ toc: false
 page-navigation: false
 ---
 
-준비 중입니다.
+텐서의 인덱스를 평면의 점에 놓고 **정보를 나누는 비용**을 재는 이론입니다. 여기에 정수의 나누어떨어짐을 더해 수론의 문제에 씁니다. 1부는 누구나 읽을 수 있고, 뒤로 갈수록 깊어집니다.
+
+2026년 말에 원고가 공개된 새 이론이라 아직 검증이 진행 중입니다. 그래서 정리마다 상태를 표시합니다.
+
+- **표준 결과**: 이전부터 알려진 수학이거나, 그것만으로 이 노트에서 증명한 것
+- **Lean 확인**: 증명 검증 프로그램 Lean으로 확인되었다고 공개된 것
+- **원고의 주장**: 공개된 원고에 증명이 있지만 동료평가를 거치지 않은 것
+
+## 1부. 그림으로 이해하기 [누구나]{.part-for}
+
+```{=html}
+<ul class="chapters">
+<li><a href="01-sharing-cost.html"><span class="ch-no">1</span><span class="ch-title">정보를 나누는 비용</span><span class="ch-topics">정삼각형의 세 꼭짓점이 1비트를 나누면 왜 2가 아니라 3/2인가</span></a></li>
+<li><a href="02-multiples.html"><span class="ch-no">2</span><span class="ch-title">배수는 작을 수 없다</span><span class="ch-topics">나누어떨어짐과 크기, 소수마다 다른 크기, 곱 공식</span></a></li>
+<li><a href="03-big-picture.html"><span class="ch-no">3</span><span class="ch-title">둘을 합치면</span><span class="ch-topics">이론의 줄거리와 검증 현황</span></a></li>
+</ul>
+```
+
+## 2부. 텐서의 크기를 재다 [학부]{.part-for}
+
+```{=html}
+<ul class="chapters">
+<li><div class="todo"><span class="ch-no">4</span><span class="ch-title">텐서를 점 위에 놓기</span><span class="ch-topics">배치, 제한, 공유 라벨과 전선</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">5</span><span class="ch-title">랭크만으로는 부족하다</span><span class="ch-topics">어디를 잘라도 랭크가 같지만 비용은 다른 두 텐서</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">6</span><span class="ch-title">스펙트럼 점</span><span class="ch-topics">곱에서 곱해지고 합에서 더해지는 크기, 점근 스펙트럼</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">7</span><span class="ch-title">첫 응용</span><span class="ch-topics">행렬의 곱셈에 필요한 곱셈 횟수</span><span class="ch-todo">준비 중</span></div></li>
+</ul>
+```
+
+## 3부. 유클리드 텐서 기하학 [학부 고학년부터 대학원]{.part-for}
+
+```{=html}
+<ul class="chapters">
+<li><div class="todo"><span class="ch-no">8</span><span class="ch-title">비용은 평균 너비다</span><span class="ch-topics">주정리의 뜻, 볼록껍질과 평균 너비</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">9</span><span class="ch-title">거리에서 곡률로</span><span class="ch-topics">삼각부등식, 볼록성, 비양곡률</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">10</span><span class="ch-title">평평한 공간은 왜 있는가</span><span class="ch-topics">계산을 지나치게 압축하면 생기는 모순</span><span class="ch-todo">준비 중</span></div></li>
+</ul>
+```
+
+## 4부. 산술을 더하다 [대학원]{.part-for}
+
+```{=html}
+<ul class="chapters">
+<li><div class="todo"><span class="ch-no">11</span><span class="ch-title">두 가지 오차</span><span class="ch-topics">작은 오차와 나누어떨어지는 오차를 함께 허용하기</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">12</span><span class="ch-title">소수마다 다른 크기</span><span class="ch-topics">p진 절댓값, 수체의 자리, 곱 공식</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">13</span><span class="ch-title">아델 비교 정리</span><span class="ch-topics">곱 공식을 텐서로 확장하기</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">14</span><span class="ch-title">증명의 흐름</span><span class="ch-topics">거듭제곱으로 증폭하고 대각합으로 모으기</span><span class="ch-todo">준비 중</span></div></li>
+</ul>
+```
+
+## 5부. 어디에 쓰이나 [전문가]{.part-for}
+
+```{=html}
+<ul class="chapters">
+<li><div class="todo"><span class="ch-no">15</span><span class="ch-title">계산 복잡도</span><span class="ch-topics">행렬곱 지수, VP와 VNP, 해바라기 추측</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">16</span><span class="ch-title">리만 가설</span><span class="ch-topics">넘치는 소수와 충돌하는 두 한계</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">17</span><span class="ch-title">abc 추측</span><span class="ch-topics">같은 비교 정리, 다른 산술</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">18</span><span class="ch-title">주기와 초월수</span><span class="ch-topics">호지 여과의 비교, 샤누엘 추측</span><span class="ch-todo">준비 중</span></div></li>
+<li><div class="todo"><span class="ch-no">19</span><span class="ch-title">검증 현황과 남은 질문</span><span class="ch-topics">무엇이 확인되었고 무엇이 남았나</span><span class="ch-todo">준비 중</span></div></li>
+</ul>
+```

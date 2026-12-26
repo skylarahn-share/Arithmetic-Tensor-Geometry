@@ -1,0 +1,15 @@
+---
+title: "정보이론"
+toc: false
+page-navigation: false
+---
+
+불확실한 것에 담긴 정보의 양을 수로 재는 분야입니다.
+
+산술 텐서 기하학을 읽는 데 필요한 주제부터 골라 씁니다. 다른 개념은 [선수 지식](../arithmetic-tensor-geometry/prerequisites.qmd#정보이론)에 짧게 정리되어 있습니다.
+
+```{=html}
+<ul class="chapters">
+<li><a href="01-entropy.html"><span class="ch-no">1</span><span class="ch-title">엔트로피: 정보의 양</span><span class="ch-topics">엔트로피, 긴 열 세기, 조건부 엔트로피, 상호정보량</span></a></li>
+</ul>
+```

@@ -1,0 +1,212 @@
+---
+title: "[1장]{.chapter-no} 엔트로피: 정보의 양"
+pagetitle: "1장 엔트로피"
+chapter: 1
+---
+
+동전을 던진 결과를 알려 주는 말과 복권 당첨 번호를 알려 주는 말은 담긴 정보의 양이 다릅니다. **엔트로피**는 이 양을 수로 잰 것입니다. 이 장에서는 확률이 유한개의 값에만 있는 경우를 다룹니다. $\log$는 밑이 $2$인 로그이고, 단위는 **비트**입니다.
+
+## 몇 번 물어야 알 수 있나
+
+예·아니요로 답하는 질문 하나로는 가능성을 많아야 절반으로 줄일 수 있습니다. 똑같이 가능한 $8$가지 가운데 하나를 알아내려면 $\log8=3$번이 필요합니다.
+
+확률이 고르지 않으면 어떨까요? 네 값 A, B, C, D의 확률이 $\frac12,\frac14,\frac18,\frac18$이라 합시다. “A인가?”를 먼저 묻고, 아니면 “B인가?”, 그래도 아니면 “C인가?”를 묻습니다. 질문의 수는 $1,2,3,3$이고 평균은
+$$\tfrac12\cdot1+\tfrac14\cdot2+\tfrac18\cdot3+\tfrac18\cdot3=1.75$$
+입니다. 네 값을 똑같이 대할 때의 $2$번보다 적습니다. 확률이 $p$인 값을 알아내는 데 $\log\frac1p$번을 썼다는 데 주목하세요.
+
+::: {#def-entropy}
+## 엔트로피
+확률변수 $X$가 값 $1,\dots,q$를 확률 $p_1,\dots,p_q$로 가질 때
+$$\mathsf h(p)=\sum_{j=1}^qp_j\log\frac1{p_j}$$
+을 $X$의 **엔트로피**라 하고 $\mathsf h(X)$로도 쓴다. $p_j=0$인 항은 $0$으로 정한다.
+:::
+
+드물게 일어나는 일일수록 알게 되었을 때 얻는 정보 $\log\frac1p$이 큽니다. 엔트로피는 그 **평균**입니다. 값이 무엇인지는 상관없고 확률만 중요합니다.
+
+## 가장 불확실한 경우
+
+이 장의 부등식은 거의 다음 한 가지에서 나옵니다.
+
+::: {#prp-gibbs}
+## 깁스 부등식
+$p$가 확률이고 $r_1,\dots,r_q>0$의 합이 $1$ 이하이면
+$$\sum_jp_j\log\frac1{p_j}\le\sum_jp_j\log\frac1{r_j}$$
+이고, 등호는 $p=r$일 때만 성립한다.
+:::
+
+::: {.proof}
+자연로그로 보이면 된다. $\ln x\le x-1$이고 등호는 $x=1$일 때만 성립한다. $p_j>0$인 항만 더하면
+$$\sum_jp_j\ln\frac{r_j}{p_j}\le\sum_jp_j\Big(\frac{r_j}{p_j}-1\Big)=\sum_{p_j>0}r_j-1\le0.$$
+등호가 성립하려면 $p_j>0$인 모든 $j$에서 $r_j=p_j$여야 한다. 그러면 $\sum_{p_j>0}r_j=1$이므로 나머지 $r_j$가 있을 자리가 없고, $p=r$이다. $\square$
+:::
+
+왼쪽은 진짜 확률에 맞추어 질문을 짠 것이고, 오른쪽은 확률을 $r$로 잘못 알고 질문을 짠 것입니다. **잘못 알면 손해를 봅니다.**
+
+::: {#thm-max}
+## 엔트로피의 범위
+$q$가지 값을 가지는 확률변수의 엔트로피는 $0\le\mathsf h(p)\le\log q$다. 왼쪽 등호는 한 값의 확률이 $1$일 때, 오른쪽 등호는 모든 확률이 $\frac1q$일 때만 성립한다.
+:::
+
+::: {.proof}
+$p_j\log\frac1{p_j}\ge0$이고 $p_j$가 $0$이나 $1$일 때만 $0$이므로 왼쪽이 나온다. 오른쪽은 [@prp-gibbs]에서 $r_j=\frac1q$로 두면 된다. $\square$
+:::
+
+## 긴 열을 세기
+
+엔트로피가 왜 하필 이 식인지는 긴 열을 세어 보면 분명해집니다. $0$과 $1$로 된 길이 $n$의 열은 모두 $2^n$개입니다. 그 가운데 $1$이 $30\%$인 것은 몇 개일까요?
+
+::: {#thm-types}
+## 비율이 정해진 열의 개수
+$q$가지 기호로 된 길이 $n$의 열 가운데 기호 $j$가 정확히 $np_j$번 나오는 것의 개수를 $M$이라 하면($np_j$는 정수)
+$$\frac{2^{n\,\mathsf h(p)}}{(n+1)^q}\le M\le2^{n\,\mathsf h(p)}.$$
+:::
+
+::: {.proof}
+기호를 확률 $p$로 $n$번 독립적으로 뽑자. 비율이 정확히 $p$인 열 하나가 나올 확률은 $\prod_jp_j^{np_j}=2^{-n\,\mathsf h(p)}$이다.
+
+위의 한계
+
+:   이런 열이 나올 확률을 모두 더하면 $M\,2^{-n\,\mathsf h(p)}$이고, 이것은 $1$ 이하다.
+
+비율 $p$가 가장 잘 나온다
+
+:   $n_j=np_j$라 하고, 다른 비율에서 기호 $j$가 $m_j$번 나온다고 하자. $p_j=0$인데 $m_j>0$이면 그 비율이 나올 확률은 $0$이므로, 그렇지 않은 경우만 보면 된다. 비율이 $(n_j)$일 확률을 비율이 $(m_j)$일 확률로 나누면
+    $$\prod_j\frac{m_j!}{n_j!}\,p_j^{\,n_j-m_j}\ \ge\ \prod_jn_j^{\,m_j-n_j}\Big(\frac{n_j}n\Big)^{n_j-m_j}=\prod_jn^{\,m_j-n_j}=1$$
+    이다. 여기서 $\frac{m!}{k!}\ge k^{m-k}$을 썼다. $m\ge k$이면 $k$보다 큰 수를 $m-k$개 곱한 것이고, $m<k$이면 $k$ 이하의 수 $k-m$개로 나눈 것이므로 두 경우 모두 옳다.
+
+아래의 한계
+
+:   가능한 비율은 $(n+1)^q$가지를 넘지 않는다. 각 기호가 나오는 횟수가 $0$부터 $n$까지이기 때문이다. 모든 비율의 확률의 합이 $1$이고 $p$의 확률이 가장 크므로 $M\,2^{-n\,\mathsf h(p)}\ge\frac1{(n+1)^q}$이다. $\square$
+:::
+
+$(n+1)^q$은 $2^{n\,\mathsf h(p)}$에 비하면 아주 느리게 커집니다. 그래서 $n$이 크면 이런 열은 **약 $2^{n\,\mathsf h(p)}$개**이고, 하나를 가리키는 데 기호 하나당 $\mathsf h(p)$비트가 듭니다. 직접 확인해 보세요.
+
+```{=html}
+<div class="lab" id="entlab">
+  <svg viewBox="0 0 520 330" role="img" aria-label="1의 비율에 따른 엔트로피의 그래프">
+    <line x1="50" x2="490" y1="290" y2="290" stroke="#b9bcbe" stroke-width="1.5"/>
+    <line x1="50" x2="490" y1="40" y2="40" stroke="#b9bcbe" stroke-dasharray="5 5"/>
+    <text x="38" y="45" font-size="16" text-anchor="end" fill="#555">1</text><text x="38" y="295" font-size="16" text-anchor="end" fill="#555">0</text>
+    <text x="50" y="316" font-size="16" text-anchor="middle" fill="#555">0%</text><text x="270" y="316" font-size="16" text-anchor="middle" fill="#555">50%</text><text x="490" y="316" font-size="16" text-anchor="middle" fill="#555">100%</text>
+    <path id="en-c" fill="none" stroke="#2f6f8f" stroke-width="2.5"/>
+    <line id="en-l" y2="290" stroke="#c2513b" stroke-dasharray="4 4"/><circle id="en-d" r="7" fill="#c2513b"/>
+  </svg>
+  <div class="row-ctl"><label for="en-p">1의 비율</label><input id="en-p" type="range" min="0" max="100" value="30"><output id="en-o" style="min-width:3em;font-weight:700"></output></div>
+  <div class="read" id="en-t" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),h=p=>p<=0||p>=1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p),X=p=>50+440*p,Y=v=>290-250*v;
+  let d='';for(let i=0;i<=200;i++)d+=(i?'L':'M')+X(i/200).toFixed(1)+' '+Y(h(i/200)).toFixed(1);$('en-c').setAttribute('d',d);
+  function draw(){
+    const k=+$('en-p').value,p=k/100;let L=0;for(let i=1;i<=k;i++)L+=Math.log2((100-k+i)/i);
+    $('en-l').setAttribute('x1',X(p));$('en-l').setAttribute('x2',X(p));$('en-l').setAttribute('y1',Y(h(p)));
+    $('en-d').setAttribute('cx',X(p));$('en-d').setAttribute('cy',Y(h(p)));$('en-o').value=k+'%';
+    const f=v=>(Math.round(v*10)/10).toFixed(1);
+    $('en-t').innerHTML=`엔트로피는 ${h(p).toFixed(3)}비트입니다. 길이 100인 열 가운데 1이 정확히 ${k}개인 것은 약 2<sup>${f(L)}</sup>개이고, 엔트로피의 100배는 ${f(100*h(p))}입니다.`;
+  }
+  $('en-p').addEventListener('input',draw);draw();
+})();
+</script>
+```
+
+## 두 가지를 함께 볼 때
+
+$X$와 $Y$가 함께 정해지는 확률변수라 합시다. 순서쌍 $(X,Y)$도 하나의 확률변수이므로 엔트로피 $\mathsf h(X,Y)$가 있습니다.
+
+::: {#def-cond}
+## 조건부 엔트로피와 상호정보량
+$Y=y$임을 알았을 때 $X$의 엔트로피를 $\mathsf h(X\mid Y=y)$라 하고, 그 평균
+$$\mathsf h(X\mid Y)=\sum_yP(Y=y)\,\mathsf h(X\mid Y=y)$$
+을 **조건부 엔트로피**라 한다. 또 $I(X;Y)=\mathsf h(X)-\mathsf h(X\mid Y)$를 **상호정보량**이라 한다.
+:::
+
+조건부 엔트로피는 $Y$를 알고도 **남은** 정보이고, 상호정보량은 $Y$가 $X$에 대해 **알려 준** 정보입니다.
+
+::: {#thm-chain}
+## 연쇄 규칙
+$$\mathsf h(X,Y)=\mathsf h(Y)+\mathsf h(X\mid Y)$$
+:::
+
+::: {.proof}
+$P(x,y)=P(y)P(x\mid y)$이므로 $\log\frac1{P(x,y)}=\log\frac1{P(y)}+\log\frac1{P(x\mid y)}$다. 양변의 평균을 취하면 된다. $\square$
+:::
+
+**$Y$를 먼저 알아내고, 이어서 나머지를 알아낸다**는 뜻입니다. 나누어 물어도 전체 양은 같습니다. $X$와 $Y$의 역할을 바꾸면 $I(X;Y)=\mathsf h(X)+\mathsf h(Y)-\mathsf h(X,Y)=I(Y;X)$라는 것도 알 수 있습니다.
+
+::: {#thm-reduce}
+## 더 알면 덜 불확실하다
+$\mathsf h(X\mid Y)\le\mathsf h(X)$이다. 즉 $I(X;Y)\ge0$이고, 등호는 $X$와 $Y$가 독립일 때만 성립한다.
+:::
+
+::: {.proof}
+$P(x)>0$이고 $P(y)>0$인 쌍 $(x,y)$에서 $p=P(x,y)$, $r=P(x)P(y)$로 두면 둘 다 합이 $1$이다. [@prp-gibbs]에 의해
+$$\mathsf h(X,Y)\le\sum_{x,y}P(x,y)\Big(\log\frac1{P(x)}+\log\frac1{P(y)}\Big)=\mathsf h(X)+\mathsf h(Y)$$
+이고 등호는 $P(x,y)=P(x)P(y)$일 때만 성립한다. [@thm-chain]을 쓰면 된다. $\square$
+:::
+
+::: {#cor-submod}
+## 부분모듈성
+$\mathsf h(X\mid Y,Z)\le\mathsf h(X\mid Y)$이다. 다시 쓰면
+$$\mathsf h(X,Y,Z)+\mathsf h(Y)\le\mathsf h(X,Y)+\mathsf h(Y,Z).$$
+:::
+
+::: {.proof}
+$Y=y$인 경우마다 [@thm-reduce]를 $X$와 $Z$에 쓰고 $y$에 대해 평균을 취하면 첫 식이 나온다. [@thm-chain]으로 $\mathsf h(X\mid Y,Z)=\mathsf h(X,Y,Z)-\mathsf h(Y,Z)$와 $\mathsf h(X\mid Y)=\mathsf h(X,Y)-\mathsf h(Y)$를 넣으면 둘째 식이다. $\square$
+:::
+
+::: {#exm-xor}
+## 둘씩 보면 아무것도 모른다
+동전 두 개를 던져 $X,Y$를 $0$이나 $1$로 정하고, 둘이 같으면 $Z=0$, 다르면 $Z=1$이라 하자. $Z$만 알아서는 $X$에 대해 알 수 있는 것이 없어 $\mathsf h(X\mid Z)=1$이다. 하지만 $Y$까지 알면 $X$가 정해지므로 $\mathsf h(X\mid Y,Z)=0$이다. 셋 중 아무 둘은 서로 독립인데, 셋을 함께 보면 $\mathsf h(X,Y,Z)=2$로 $3$보다 작다.
+:::
+
+## 묶음의 크기
+
+마지막으로, 여러 상자에 나누어 담긴 것을 셉시다. 상자 $j$에 똑같이 가능한 것이 $2^{a_j}$개 있으면 전체는 $\sum_j2^{a_j}$개입니다. 이 수의 로그를 엔트로피로 읽을 수 있습니다.
+
+::: {#thm-gibbsvar}
+## 묶음의 로그
+실수 $a_1,\dots,a_q$에 대해
+$$\log\sum_j2^{a_j}=\max_p\Big(\mathsf h(p)+\sum_jp_ja_j\Big)$$
+이고, 최댓값은 $p_j$가 $2^{a_j}$에 비례할 때 나온다.
+:::
+
+::: {.proof}
+$Z=\sum_j2^{a_j}$, $r_j=2^{a_j}/Z$라 하자. $\log\frac1{r_j}=\log Z-a_j$이므로 [@prp-gibbs]은 $\mathsf h(p)\le\log Z-\sum_jp_ja_j$가 되고, 등호는 $p=r$일 때 성립한다. $\square$
+:::
+
+**어느 상자인지**의 정보 $\mathsf h(p)$와 **상자 안의 어디인지**의 평균 정보 $\sum p_ja_j$를 더한 것입니다. 연쇄 규칙과 같은 모양입니다.
+
+## 산술 텐서 기하학에서는
+
+방금 본 [@thm-gibbsvar]이 텐서의 가격에 그대로 나타납니다. 텐서가 점들의 집합 $S$에 놓여 있고 $H$가 산술 텐서 기하학 [정의 8.4](../arithmetic-tensor-geometry/08-mean-width.qmd#space-def)의 가격이면 $H(T)=\delta(S)\log\varphi_S(T)$이고, $\varphi_S$는 직합에서 더해집니다. 그러므로 $T_j\ne0$일 때 $T=T_1\oplus\cdots\oplus T_q$에서 $a_j=H(T_j)/\delta(S)$로 두면
+$$H(T)=\max_p\Big(\delta(S)\,\mathsf h(p)+\sum_jp_jH(T_j)\Big)$$
+입니다. 직합이란 $S$의 모든 점이 라벨 $j$를 알고 있는 텐서이므로, 첫 항은 **라벨을 나누는 비용**이고 둘째 항은 **남은 비용의 평균**입니다.
+
+일부 점 $A$만 라벨을 알고 있을 때도 $\delta(S)$를 $\delta(A)$로 바꾼 아래 한계가 성립한다는 것이 [원고의 주장](../arithmetic-tensor-geometry/prerequisites.qmd#엔트로피가-가격에-들어가는-자리)입니다. 11장의 두 오차 정리에서는 여러 벌 가운데 어느 것에 어떤 오차가 있는지를 적는 비용을 [@thm-types]으로 셉니다.
+
+## 연습문제
+
+::: {.exercise}
+앞면이 나올 확률이 $\frac14$인 동전의 엔트로피를 구하라. $\log3\approx1.585$를 써도 좋다.
+:::
+
+::: {.solution}
+$\frac14\log4+\frac34\log\frac43=\frac12+\frac34(2-\log3)=2-\frac34\log3\approx0.811$비트다.
+:::
+
+::: {.exercise}
+함수 $f$에 대해 $\mathsf h(f(X))\le\mathsf h(X)$임을 보여라. 등호는 언제 성립하는가?
+:::
+
+::: {.solution}
+$X$를 알면 $f(X)$가 정해지므로 $\mathsf h(f(X)\mid X)=0$이고 $\mathsf h(X,f(X))=\mathsf h(X)$다. 다른 순서로 쓰면 $\mathsf h(X,f(X))=\mathsf h(f(X))+\mathsf h(X\mid f(X))\ge\mathsf h(f(X))$다. 등호는 $f(X)$에서 $X$를 되찾을 수 있을 때, 즉 확률이 $0$이 아닌 값들에서 $f$가 일대일일 때 성립한다.
+:::
+
+::: {.exercise}
+앞면과 뒷면이 반반인 동전을 앞면이 나올 때까지 던진다. $2^{-k}$의 확률로 $k$번째에 끝난다. 무한히 많은 값에도 같은 식을 쓸 때, 던진 횟수의 엔트로피는 얼마인가?
+:::
+
+::: {.solution}
+$\sum_{k\ge1}2^{-k}\cdot k=2$비트다. “첫 번째에 끝났는가?”, “두 번째에 끝났는가?”를 차례로 묻는 평균 질문 수와 같다.
+:::

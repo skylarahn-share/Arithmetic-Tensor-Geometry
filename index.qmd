@@ -31,6 +31,24 @@ page-navigation: false
       <p>소수, 합동식, 정수의 구조</p>
       <span class="state">준비 중</span>
     </a>
+    <a class="card-subject" href="abstract-algebra/index.html">
+      <img src="assets/abstract-algebra.svg" alt="">
+      <h2>현대대수학</h2>
+      <p>군, 환, 체와 갈루아 이론</p>
+      <span class="state">준비 중</span>
+    </a>
+    <a class="card-subject" href="topology/index.html">
+      <img src="assets/topology.svg" alt="">
+      <h2>위상수학</h2>
+      <p>열린집합, 연결성, 콤팩트성, 기본군</p>
+      <span class="state">준비 중</span>
+    </a>
+    <a class="card-subject" href="differential-geometry/index.html">
+      <img src="assets/differential-geometry.svg" alt="">
+      <h2>미분기하학</h2>
+      <p>곡선과 곡면, 측지선, 곡률</p>
+      <span class="state">준비 중</span>
+    </a>
     <a class="card-subject wide" href="arithmetic-tensor-geometry/index.html">
       <img src="assets/arithmetic-tensor-geometry.svg" alt="">
       <h2>산술 텐서 기하학</h2>

@@ -132,6 +132,15 @@ main.content table > thead { border-bottom: 1px solid $ink; }
 .part-for { font-size: .9rem; font-weight: 500; color: $muted; margin-left: .7rem; letter-spacing: 0; }
 .chapters .todo .ch-title, .chapters .todo .ch-no { font-weight: 400; color: $muted; }
 
+/* 선수 지식: 개념 이름 | 핵심 내용과 쓰이는 곳 */
+.know dl { margin: 0 0 1rem; border-top: 1px solid $ink; display: grid; grid-template-columns: 11rem minmax(0, 1fr); }
+.know dt, .know dd { margin: 0; padding: 1.1rem 0; border-bottom: 1px solid $line; line-height: 1.6; }
+.know dt { font-weight: 700; padding-right: 1.2rem; }
+.know dd p { margin: 0; line-height: 1.75; }
+.know dd p + p { margin-top: .5rem; font-size: .93rem; color: #555; }
+.use { font-weight: 600; color: $ink; font-size: .82rem; margin-right: .4rem; }
+main.content h3 { font-size: 1.15rem; font-weight: 700; margin: 2.6rem 0 .8rem; opacity: 1; }
+
 /* 7. 홈 */
 .home { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 3rem !important; }
 .home h1 { font-family: $serif; font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.25; letter-spacing: -.015em; margin: 0 0 .7rem; }
@@ -155,6 +164,9 @@ main.content table > thead { border-bottom: 1px solid $ink; }
   #title-block-header { margin-bottom: 2rem !important; }
   .home header p { margin-bottom: 2rem; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .know dl { grid-template-columns: minmax(0, 1fr); }
+  .know dt { border-bottom: 0; padding-bottom: .3rem; }
+  .know dd { padding-top: 0; }
   .card-subject.wide img { aspect-ratio: 5 / 3; object-position: 20% 50%; }
   #title-block-header .title { font-size: 1.8rem; }
   main.content h2 { font-size: 1.35rem; margin-top: 3rem; }

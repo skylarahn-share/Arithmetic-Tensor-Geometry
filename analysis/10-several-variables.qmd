@@ -1,0 +1,241 @@
+---
+title: "[10장]{.chapter-no} 여러 변수의 미분"
+pagetitle: "10장 여러 변수의 미분"
+chapter: 10
+jupyter: python3
+---
+
+한 변수에서 미분은 곡선을 직선으로 바꾸어 보는 일이었습니다. 여러 변수에서는 **함수를 선형사상으로** 바꾸어 봅니다. 미분계수가 수가 아니라 **행렬**이 됩니다. [선형대수학](../linear-algebra/index.qmd)이 여기서 들어옵니다. 이 장의 목표는 이 행렬이 가역이면 함수도 근처에서 뒤집을 수 있다는 **역함수 정리**입니다.
+
+이 장에서 $|x|$는 $\mathbb R^n$의 보통 크기이고, $U$는 $\mathbb R^n$의 열린집합입니다.
+
+## 편미분만으로는 부족하다
+
+다른 변수를 고정하고 한 변수로만 미분한 것이 **편미분** $\frac{\partial f}{\partial x_i}(a)=\lim_{t\to0}\frac{f(a+te_i)-f(a)}t$입니다. 계산하기는 쉽지만 축 방향만 봅니다.
+
+::: {#prp-partialbad}
+## 편미분은 있지만 연속이 아닌 함수
+$f(0,0)=0$이고 다른 점에서 $f(x,y)=\dfrac{xy}{x^2+y^2}$이면, 모든 점에서 두 편미분이 있지만 원점에서 연속이 아니다.
+:::
+
+::: {.proof}
+축 위에서 $f=0$이므로 원점의 편미분은 모두 $0$이고, 다른 점에서는 유리함수이므로 편미분이 있다. 그런데 직선 $y=x$ 위에서는 언제나 $f=\frac12$이다. $\square$
+:::
+
+모든 방향에서 한꺼번에 가까워지는 조건이 필요합니다.
+
+## 전미분
+
+::: {#def-totalder}
+## 미분가능과 도함수
+$f:U\to\mathbb R^m$과 $a\in U$에 대해
+$$\lim_{h\to0}\frac{|f(a+h)-f(a)-Ah|}{|h|}=0$$
+인 $m\times n$ 행렬 $A$가 있으면 $f$가 $a$에서 **미분가능**하다고 하고, $A$를 $f$의 $a$에서의 **도함수** $Df(a)$라 한다.
+:::
+
+$f(a+h)\approx f(a)+Ah$이고 오차가 $|h|$보다 훨씬 작다는 뜻입니다. $n=m=1$이면 $A$는 $1\times1$ 행렬, 곧 $f'(a)$입니다.
+
+::: {#prp-jacobian}
+## 도함수와 편미분
+$f=(f_1,\dots,f_m)$이 $a$에서 미분가능하면 $f$는 $a$에서 연속이고, 편미분이 모두 있으며
+$$Df(a)=\begin{bmatrix}\frac{\partial f_1}{\partial x_1}&\cdots&\frac{\partial f_1}{\partial x_n}\\\vdots&&\vdots\\\frac{\partial f_m}{\partial x_1}&\cdots&\frac{\partial f_m}{\partial x_n}\end{bmatrix}(a)$$
+이다. 특히 $A$는 하나뿐이다. 이 행렬을 **야코비 행렬**이라 한다.
+:::
+
+::: {.proof}
+$|f(a+h)-f(a)|\le|Ah|+|f(a+h)-f(a)-Ah|\to0$이므로 연속이다. $h=te_i$를 넣고 $t\to0$으로 보내면 $\frac{f(a+te_i)-f(a)}t\to Ae_i$다. 왼쪽의 극한은 편미분을 모은 벡터이고, $Ae_i$는 $A$의 $i$번째 열이다. $\square$
+:::
+
+$m=1$이면 $Df(a)$는 행벡터입니다. 세워서 쓴 $\nabla f(a)=\bigl(\frac{\partial f}{\partial x_1},\dots,\frac{\partial f}{\partial x_n}\bigr)$을 **기울기 벡터**라 합니다. 단위벡터 $u$ 방향의 변화율은 $\nabla f(a)\cdot u$이고, 코시–슈바르츠 부등식에 의해 $u$가 $\nabla f(a)$와 같은 방향일 때 가장 큽니다. **기울기 벡터는 가장 가파르게 올라가는 방향입니다.**
+
+편미분을 계산해서 미분가능한지 알 수 있을까요? 편미분이 연속이면 됩니다.
+
+::: {#thm-c1}
+## 연속인 편미분
+$U$에서 $f$의 편미분이 모두 있고 연속이면 $f$는 $U$에서 미분가능하다. 이런 함수를 **$C^1$ 함수**라 한다.
+:::
+
+::: {.proof}
+성분마다 보면 되므로 $m=1$이라 하자. $h=(h_1,\dots,h_n)$이 작을 때 $a$에서 $a+h$까지 축을 따라 한 번에 한 좌표씩 움직인다. $i$번째 걸음에 평균값 정리를 쓰면 그 변화는 $\frac{\partial f}{\partial x_i}(c_i)h_i$이고, $c_i$는 $a$에서 $|h|$ 이하 떨어진 점이다. 그러므로
+$$\Bigl|f(a+h)-f(a)-\sum_i\frac{\partial f}{\partial x_i}(a)h_i\Bigr|\le\sum_i\Bigl|\frac{\partial f}{\partial x_i}(c_i)-\frac{\partial f}{\partial x_i}(a)\Bigr||h_i|$$
+이다. $|h_i|\le|h|$이고, 편미분이 연속이므로 $|h|$로 나눈 값은 $0$으로 간다. $\square$
+:::
+
+::: {#thm-chain}
+## 연쇄법칙
+$f$가 $a$에서, $g$가 $f(a)$에서 미분가능하면 $g\circ f$는 $a$에서 미분가능하고
+$$D(g\circ f)(a)=Dg(f(a))\,Df(a)$$
+이다. 오른쪽은 행렬의 곱이다.
+:::
+
+::: {.proof}
+$A=Df(a)$, $B=Dg(f(a))$라 하고 $f(a+h)=f(a)+Ah+r(h)$, $g(f(a)+k)=g(f(a))+Bk+s(k)$로 쓰자. $\frac{|r(h)|}{|h|}\to0$, $\frac{|s(k)|}{|k|}\to0$이다. $k=Ah+r(h)$를 넣으면
+$$g(f(a+h))=g(f(a))+BAh+Br(h)+s(k)$$
+이다. $h$가 작으면 $|k|\le C|h|$인 상수 $C$가 있으므로 $\frac{|s(k)|}{|h|}\to0$이고, $\frac{|Br(h)|}{|h|}\to0$이다. $\square$
+:::
+
+행렬의 곱이 왜 그렇게 정의되었는지 기억나시나요? 선형사상의 합성이 행렬의 곱이기 때문이었습니다. 함수의 합성을 선형으로 바꾸어 보면 도함수의 곱이 되는 것은 자연스러운 일입니다.
+
+## 평균값 부등식
+
+벡터 값을 가지는 함수에서는 평균값 정리의 등식이 성립하지 않습니다. 원을 한 바퀴 도는 $f(t)=(\cos t,\sin t)$는 $f(2\pi)-f(0)=0$이지만 $f'(t)$는 $0$이 되는 일이 없습니다. 대신 부등식은 성립합니다. 행렬 $A$에 대해 $\|A\|=\max_{|v|=1}|Av|$라 합시다.
+
+::: {#thm-mvi}
+## 평균값 부등식
+$a,b$를 잇는 선분이 $U$ 안에 있고 그 위에서 $\|Df\|\le M$이면 $|f(b)-f(a)|\le M|b-a|$다.
+:::
+
+::: {.proof}
+$f(b)=f(a)$이면 분명하다. 아니면 $u=\frac{f(b)-f(a)}{|f(b)-f(a)|}$라 하고 $g(t)=u\cdot f(a+t(b-a))$에 한 변수의 평균값 정리를 쓴다. 어떤 $t$에서
+$$|f(b)-f(a)|=g(1)-g(0)=g'(t)=u\cdot Df(a+t(b-a))(b-a)$$
+이고, 오른쪽은 $M|b-a|$ 이하다. $\square$
+:::
+
+## 두 번 미분하기
+
+::: {#thm-mixed}
+## 미분하는 순서
+$f$의 두 번 편미분이 모두 있고 연속이면 $\dfrac{\partial^2f}{\partial x_i\partial x_j}=\dfrac{\partial^2f}{\partial x_j\partial x_i}$다.
+:::
+
+::: {.proof}
+변수가 둘인 경우만 보면 된다. 작은 직사각형의 네 꼭짓점에서 값을 모은
+$$\Delta=f(a+s,b+t)-f(a+s,b)-f(a,b+t)+f(a,b)$$
+를 두 가지로 읽는다. $\phi(x)=f(x,b+t)-f(x,b)$라 하면 $\Delta=\phi(a+s)-\phi(a)$이고, 평균값 정리를 두 번 쓰면 $\Delta=st\,\frac{\partial^2f}{\partial y\partial x}(c,d)$다. $x$와 $y$의 역할을 바꾸면 $\Delta=st\,\frac{\partial^2f}{\partial x\partial y}(c',d')$다. $s,t\to0$이면 두 점이 모두 $(a,b)$로 가고, 두 번 편미분이 연속이므로 같은 값이 된다. $\square$
+:::
+
+그러므로 두 번 편미분을 모은 **헤세 행렬** $Hf(a)=\bigl[\frac{\partial^2f}{\partial x_i\partial x_j}(a)\bigr]$은 대칭행렬입니다.
+
+::: {#thm-taylor2}
+## 이차 근사와 극값
+$f:U\to\mathbb R$의 두 번 편미분이 연속이면
+$$f(a+h)=f(a)+\nabla f(a)\cdot h+\tfrac12h^{\mathsf T}Hf(a)h+r(h),\qquad\frac{r(h)}{|h|^2}\to0$$
+이다. 따라서 $\nabla f(a)=0$일 때 $Hf(a)$의 고윳값이 모두 양수이면 $f(a)$는 근처에서 가장 작은 값이고, 모두 음수이면 가장 큰 값이고, 양수와 음수가 섞이면 어느 쪽도 아니다.
+:::
+
+::: {.proof}
+근사식
+
+:   $g(t)=f(a+th)$에 테일러 정리를 쓰면 $f(a+h)=g(0)+g'(0)+\frac12g''(c)$인 $c\in(0,1)$이 있다. 연쇄법칙에 의해 $g'(0)=\nabla f(a)\cdot h$, $g''(c)=h^{\mathsf T}Hf(a+ch)h$다. 헤세 행렬의 성분이 연속이므로 $Hf(a)$로 바꿀 때의 오차는 $|h|^2$보다 훨씬 작다.
+
+극값
+
+:   고윳값이 모두 양수이고 가장 작은 것이 $\mu$이면, [스펙트럼 정리](../linear-algebra/10-spectral.qmd)에 의해 $h^{\mathsf T}Hf(a)h\ge\mu|h|^2$이다. $h$가 작아 $|r(h)|<\frac\mu4|h|^2$이면 $f(a+h)-f(a)\ge\frac\mu4|h|^2$이다. 음수인 경우도 같다. 섞여 있으면 고유벡터 방향에 따라 커지기도 하고 작아지기도 한다. $\square$
+:::
+
+## 역함수 정리
+
+선형사상 $x\mapsto Ax$는 $A$가 가역이면 뒤집을 수 있습니다. 함수가 거의 선형이라면 그 근처에서는 마찬가지일 것입니다.
+
+::: {#thm-inverse}
+## 역함수 정리
+$f:U\to\mathbb R^n$이 $C^1$이고 $Df(a)$가 가역이면, $a$를 포함하는 열린집합 $V$와 $f(a)$를 포함하는 열린집합 $W$가 있어 $f:V\to W$는 일대일 대응이고 역함수 $g$도 $C^1$이다. 또 $Dg(f(x))=Df(x)^{-1}$이다.
+:::
+
+::: {.proof}
+준비
+
+:   $A=Df(a)$라 하자. $f$ 대신 $A^{-1}f$를 보아도 되므로 $Df(a)=I$라 하자. $\phi(x)=x-f(x)$는 $D\phi(a)=O$이고 $D\phi$가 연속이므로, 닫힌 공 $\overline B=\{|x-a|\le r\}$에서 $\|D\phi\|\le\frac12$이 되는 $r>0$이 있다. 평균값 부등식에 의해 $\overline B$에서
+    $$|\phi(x)-\phi(x')|\le\tfrac12|x-x'|.\qquad(*)$$
+
+일대일
+
+:   $f(x)=f(x')$이면 $\phi(x)-\phi(x')=x-x'$이므로 $(*)$에서 $x=x'$이다. 더 정확하게 $|f(x)-f(x')|\ge\frac12|x-x'|$다.
+
+방정식 $f(x)=y$ 풀기
+
+:   $|y-f(a)|<\frac r2$이라 하자. $f(x)=y$는 $\phi_y(x)=y+\phi(x)=x$와 같다. $x\in\overline B$이면
+    $$|\phi_y(x)-a|\le|y-f(a)|+|\phi(x)-\phi(a)|<\tfrac r2+\tfrac r2=r$$
+    이므로 $\phi_y$는 $\overline B$를 자기 안으로 보내는 축소사상이다. 축소사상 정리([정리 9.8](09-metric-spaces.qmd#contraction-thm))에 의해 해 $x$가 꼭 하나 있고 $|x-a|<r$이다. $W=\{|y-f(a)|<\frac r2\}$, $V=f^{-1}(W)\cap\{|x-a|<r\}$로 두면 $f:V\to W$는 일대일 대응이다.
+
+역함수의 미분
+
+:   $|g(y)-g(y')|\le2|y-y'|$이므로 $g$는 연속이다. $\|D\phi(x)\|\le\frac12$이면 $Df(x)=I-D\phi(x)$는 가역이다. $Df(x)v=0$이면 $|v|=|D\phi(x)v|\le\frac12|v|$이기 때문이다. $x=g(y)$, $g(y+k)=x+h$라 하면 $k=Df(x)h+r(h)$이고 $|h|\le2|k|$이므로
+    $$|h-Df(x)^{-1}k|=|Df(x)^{-1}r(h)|$$
+    를 $|k|$로 나눈 값은 $0$으로 간다. 즉 $Dg(y)=Df(x)^{-1}$이다. 역행렬의 성분은 원래 성분의 유리식이므로 $Dg$는 연속이다. $\square$
+:::
+
+**전체에서** 뒤집을 수 있다는 말은 아닙니다. $f(x,y)=(e^x\cos y,\ e^x\sin y)$는 모든 점에서 $\det Df=e^{2x}\ne0$이지만, $y$에 $2\pi$를 더해도 값이 같으므로 일대일이 아닙니다.
+
+::: {#thm-implicit}
+## 음함수 정리
+$F:\mathbb R^n\times\mathbb R^m\to\mathbb R^m$이 $(a,b)$ 근처에서 $C^1$이고 $F(a,b)=0$이라 하자. $y$에 대한 편미분만 모은 $m\times m$ 행렬 $D_yF(a,b)$가 가역이면, $a$ 근처에서 정의된 $C^1$ 함수 $g$가 있어 $(a,b)$ 근처에서 $F(x,y)=0$은 $y=g(x)$와 같은 말이다.
+:::
+
+::: {.proof}
+$\Phi(x,y)=(x,F(x,y))$라 하면 $D\Phi(a,b)=\begin{bmatrix}I&O\\D_xF&D_yF\end{bmatrix}$이고, 행렬식이 $\det D_yF\ne0$이므로 가역이다. 역함수 정리에 의해 $(a,b)$ 근처에서 $\Phi$의 $C^1$ 역함수가 있고, 첫 성분을 그대로 두므로 $(x,z)\mapsto(x,G(x,z))$ 꼴이다. $F(x,y)=0$은 $\Phi(x,y)=(x,0)$, 즉 $y=G(x,0)$과 같다. $g(x)=G(x,0)$으로 둔다. $\square$
+:::
+
+원 $x^2+y^2=1$은 전체로는 함수의 그래프가 아니지만, $y\ne0$인 점 근처에서는 $y=\pm\sqrt{1-x^2}$이라는 그래프입니다. $\frac{\partial F}{\partial y}=2y\ne0$인 점입니다.
+
+## 조건이 있을 때의 최대와 최소
+
+$g(x)=0$이라는 조건 아래에서 $f(x)$를 가장 크게 하는 점을 찾아봅시다. 조건을 따라 움직일 때 $f$가 더 커질 수 없으려면, $f$의 기울기 벡터가 조건을 따라가는 방향의 성분을 가지면 안 됩니다.
+
+::: {#thm-lagrange}
+## 라그랑주 승수
+$f,g_1,\dots,g_m:U\to\mathbb R$이 $C^1$이고, 조건 $g_1=\cdots=g_m=0$을 만족하는 점들 가운데 $a$에서 $f$가 (근처에서) 가장 크거나 작다고 하자. $\nabla g_1(a),\dots,\nabla g_m(a)$가 선형독립이면
+$$\nabla f(a)=\lambda_1\nabla g_1(a)+\cdots+\lambda_m\nabla g_m(a)$$
+인 실수 $\lambda_1,\dots,\lambda_m$이 있다.
+:::
+
+::: {.proof}
+그렇지 않다고 하자. 그러면 $\nabla f(a),\nabla g_1(a),\dots,\nabla g_m(a)$가 선형독립이다. $\Psi=(f,g_1,\dots,g_m):U\to\mathbb R^{m+1}$의 도함수는 랭크가 $m+1$이므로, 도함수의 열 가운데 독립인 $m+1$개에 해당하는 변수만 움직이고 나머지는 $a$의 값으로 고정하면 역함수 정리를 쓸 수 있다. 따라서 $\Psi(a)=(f(a),0,\dots,0)$ 근처의 모든 점, 특히 $(f(a)\pm t,0,\dots,0)$이 $a$ 근처의 값으로 나온다. 조건을 지키면서 $f$를 키울 수도 줄일 수도 있으므로 모순이다. $\square$
+:::
+
+```{python}
+#| label: fig-lagrange
+#| fig-cap: "검은 곡선 $g=0$ 위에서 $f$가 가장 큰 점. 그곳에서 $f$의 등고선과 조건의 곡선이 접하고, 두 기울기 벡터가 나란하다. 다른 점에서는 곡선을 따라가며 등고선을 더 넘을 수 있다."
+#| fig-alt: "등고선들과 닫힌 곡선. 접하는 점에서 두 화살표가 같은 방향을 가리킨다"
+import sys; sys.path.insert(0, "../linear-algebra")
+from _fig import *
+fig, ax = plt.subplots(figsize=(6, 3.7)); X, Y = np.meshgrid(np.linspace(-2.6, 3.4, 300), np.linspace(-1.7, 2.3, 300))
+f = lambda x, y: x + 1.6 * y - .12 * x**2; t = np.linspace(0, 2 * np.pi, 4001); cx, cy = 1.9 * np.cos(t), 1.1 * np.sin(t)
+k = np.argmax(f(cx, cy)); p = np.array([cx[k], cy[k]]); m = f(*p)
+ax.contour(X, Y, f(X, Y), levels=np.sort(m + .75 * np.arange(-6, 4)), colors=BLUE, linewidths=1, alpha=.6, linestyles="solid")
+ax.contour(X, Y, f(X, Y), levels=[m], colors=BLUE, linewidths=2.2, linestyles="solid"); ax.plot(cx, cy, color="black", lw=2.2)
+gf = np.array([1 - .24 * p[0], 1.6]); gg = np.array([2 * p[0] / 1.9**2, 2 * p[1] / 1.1**2])
+arrow(ax, p, p + .95 * gf / np.linalg.norm(gf), RED); arrow(ax, p, p + .5 * gg / np.linalg.norm(gg), "black"); ax.plot(*p, "o", color="black", ms=6)
+ax.text(*(p + [.62, .62]), r"$\nabla f$", color=RED, fontsize=15); ax.text(*(p + [-.32, .3]), r"$\nabla g$", fontsize=15)
+q = 60; ax.text(cx[2400] - .15, cy[2400] - .42, "$g=0$", fontsize=14)
+ax.set_aspect("equal"); ax.axis("off"); plt.tight_layout(); plt.show()
+```
+
+::: {#exm-lagrange}
+## 합이 정해진 양수들의 곱
+$x_i>0$, $x_1+\cdots+x_n=s$일 때 $f=\ln x_1+\cdots+\ln x_n$을 가장 크게 하자. 경계로 가면 $f\to-\infty$이므로 최댓값이 안쪽에 있다. $\nabla f=\bigl(\frac1{x_1},\dots,\frac1{x_n}\bigr)$이 $(1,\dots,1)$과 나란해야 하므로 모든 $x_i=\frac sn$이다. 산술·기하 평균 부등식을 다시 얻는다.
+:::
+
+## 연습문제
+
+::: {.exercise}
+$f(x,y)=x^3-3xy+y^3$의 $\nabla f=0$인 점을 찾고 각각 어떤 점인지 판정하라.
+:::
+
+::: {.solution}
+$3x^2-3y=0$, $-3x+3y^2=0$에서 $(0,0)$과 $(1,1)$이다. 헤세 행렬은 $\begin{bmatrix}6x&-3\\-3&6y\end{bmatrix}$이다. $(0,0)$에서 고윳값은 $\pm3$이므로 극값이 아니다. $(1,1)$에서 고윳값은 $3,9$이므로 근처에서 가장 작다.
+:::
+
+::: {.exercise}
+$|x|=1$일 때 대칭행렬 $A$에 대한 $f(x)=x^{\mathsf T}Ax$의 최댓값이 $A$의 가장 큰 고윳값임을 라그랑주 승수로 보여라.
+:::
+
+::: {.solution}
+단위구면은 콤팩트하므로 최댓값이 있다. $\nabla f=2Ax$, $g=|x|^2-1$에서 $\nabla g=2x$이므로 $Ax=\lambda x$다. 이때 $f(x)=\lambda$다. 즉 최댓값은 고윳값이고, 모든 고윳값이 값으로 나오므로 가장 큰 고윳값이다.
+:::
+
+::: {.exercise}
+$x$가 작을 때 $x+y+\sin(xy)=0$을 $y$에 대해 풀 수 있음을 보이고, $(0,0)$에서 $\frac{dy}{dx}$를 구하라.
+:::
+
+::: {.solution}
+$F=x+y+\sin(xy)$는 $F(0,0)=0$, $\frac{\partial F}{\partial y}=1+x\cos(xy)$이고 원점에서 $1\ne0$이다. 음함수 정리에 의해 $y=g(x)$로 풀린다. $F(x,g(x))=0$을 미분하면 $g'(0)=-\frac{\partial F/\partial x}{\partial F/\partial y}=-1$이다.
+:::
+
+::: {.exercise}
+연결된 열린집합 $U$에서 $Df=O$이면 $f$가 상수임을 보여라.
+:::
+
+::: {.solution}
+$a\in U$를 고정하고 $S=\{x\in U:f(x)=f(a)\}$라 하자. $x\in S$ 둘레의 공 안에서는 평균값 부등식에 의해 $f$가 상수이므로 $S$는 열린집합이다. $f$가 연속이므로 $U\setminus S$도 열린집합이다. $U$가 연결되고 $S\ne\varnothing$이므로 $S=U$다.
+:::

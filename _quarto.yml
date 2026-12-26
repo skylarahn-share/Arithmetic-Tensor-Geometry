@@ -74,10 +74,15 @@ website:
           - text: "8. 함수열과 균등수렴"
             href: analysis/08-uniform-convergence.qmd
           - text: "9. 거리공간"
+            href: analysis/09-metric-spaces.qmd
           - text: "10. 여러 변수의 미분"
+            href: analysis/10-several-variables.qmd
           - text: "11. 측도"
+            href: analysis/11-measure.qmd
           - text: "12. 르베그 적분"
+            href: analysis/12-lebesgue-integral.qmd
           - text: "13. 함수의 크기와 공간"
+            href: analysis/13-lp-spaces.qmd
           - text: "14. 힐베르트 공간"
           - text: "15. 푸리에 급수와 변환"
           - text: "16. 볼록집합의 분리"

@@ -1,0 +1,257 @@
+---
+title: "[5장]{.chapter-no} 랭크와 네 부분공간"
+pagetitle: "5장 랭크와 네 부분공간"
+chapter: 5
+jupyter: python3
+---
+
+1장에서는 연립방정식 $A\mathbf x=\mathbf b$를 푸는 방법을 배웠습니다. 이 장에서는 풀기 전에 $A$만 보고 알 수 있는 것을 묻습니다. 어떤 $\mathbf b$에 대해 해가 있을까요? 해가 있다면 얼마나 많을까요? 답은 **랭크**라는 수 하나에 들어 있습니다.
+
+## 열공간과 행공간
+
+2장에서 $A\mathbf x$는 $A$의 열들을 섞은 것이라고 했습니다. 그러면 $A\mathbf x$로 만들 수 있는 벡터를 모두 모은 것은 열들이 생성하는 공간입니다.
+
+::: {#def-spaces}
+## 열공간과 행공간
+$m\times n$ 행렬 $A$에 대해
+
+- $A$의 열들이 생성하는 $\mathbb R^m$의 부분공간을 $A$의 **열공간**이라 하고 $C(A)$로 쓴다.
+- $A$의 행들이 생성하는 $\mathbb R^n$의 부분공간을 $A$의 **행공간**이라 한다. 행은 $A^{\mathsf T}$의 열이므로 $C(A^{\mathsf T})$로 쓴다.
+:::
+
+::: {#prp-solvable}
+## 해가 있을 조건
+$A\mathbf x=\mathbf b$의 해가 있다는 것은 $\mathbf b\in C(A)$라는 것과 같다.
+:::
+
+::: {.proof}
+$A$의 열을 $\mathbf a_1,\dots,\mathbf a_n$이라 하면 $A\mathbf x=x_1\mathbf a_1+\cdots+x_n\mathbf a_n$이다. 따라서 $A\mathbf x=\mathbf b$인 $\mathbf x$가 있다는 말은 $\mathbf b$가 열들의 선형결합이라는 말이다. $\square$
+:::
+
+## 행연산이 지키는 것
+
+기저를 구할 때도 소거법을 씁니다. 그러려면 행연산이 무엇을 바꾸고 무엇을 그대로 두는지 알아야 합니다.
+
+::: {#prp-invariant}
+## 행연산이 바꾸지 않는 것
+$A$에 행연산을 하여 $R$을 얻었다고 하자.
+
+(가) $A$와 $R$은 영공간이 같다.
+
+(나) $A$와 $R$은 행공간이 같다.
+
+(다) $A$의 열들과 $R$의 열들은 같은 선형관계를 만족한다. 즉 $c_1\mathbf a_1+\cdots+c_n\mathbf a_n=\mathbf 0$이라는 것은 $c_1\mathbf r_1+\cdots+c_n\mathbf r_n=\mathbf 0$이라는 것과 같다. 여기서 $\mathbf a_j,\mathbf r_j$는 각각 $A,R$의 $j$열이다.
+:::
+
+::: {.proof}
+(가)
+
+:   $A\mathbf x=\mathbf 0$과 $R\mathbf x=\mathbf 0$은 행연산으로 오갈 수 있는 연립방정식이다. [정리 1.3](01-linear-systems.qmd#rowop-thm)에 의해 해가 같다.
+
+(나)
+
+:   기본행연산을 한 번 하면 새 행은 모두 원래 행들의 선형결합이다. 따라서 새 행공간은 원래 행공간에 포함된다. 행연산은 되돌릴 수 있으므로 반대쪽 포함도 성립하고, 둘은 같다.
+
+(다)
+
+:   $\mathbf c=(c_1,\dots,c_n)$이라 하면 두 식은 각각 $A\mathbf c=\mathbf 0$, $R\mathbf c=\mathbf 0$이다. (가)에 의해 둘은 같은 말이다. $\square$
+:::
+
+**열공간은 바뀔 수 있습니다.** 예를 들어 $\begin{bmatrix}1\\1\end{bmatrix}$에 $R_2-R_1$을 하면 $\begin{bmatrix}1\\0\end{bmatrix}$이 되는데, 두 벡터가 생성하는 직선은 다릅니다. 그래서 아래 정리에서 열공간의 기저만은 원래 행렬에서 고릅니다.
+
+## 기저 읽어내기
+
+::: {#thm-read}
+## 기약행사다리꼴에서 기저 읽기
+$A$의 기약행사다리꼴을 $R$이라 하고 피벗이 $r$개라 하자.
+
+(가) $R$의 $0$이 아닌 $r$개의 행은 $A$의 행공간의 기저다.
+
+(나) $R$의 피벗열과 같은 자리에 있는 **$A$의** 열 $r$개는 $A$의 열공간의 기저다.
+
+(다) 자유변수 중 하나만 $1$, 나머지는 $0$으로 두고 얻은 $A\mathbf x=\mathbf 0$의 해 $n-r$개는 $A$의 영공간의 기저다.
+:::
+
+::: {.proof}
+(가) 행공간
+
+:   $R$과 $A$는 행공간이 같으므로 $R$의 $0$이 아닌 행들이 행공간을 생성한다.
+
+    독립임을 보이자. $R$의 피벗열에서는 피벗이 있는 행만 $1$이고 나머지는 $0$이다. 그러므로 $c_1(\text{1행})+\cdots+c_r(\text{$r$행})$의 $i$번째 피벗열 성분은 $c_i$다. 이것이 $\mathbf 0$이면 모든 $c_i=0$이다.
+
+(나) 열공간
+
+:   먼저 $R$에서 확인한다. $R$의 피벗열은 $\mathbf e_1,\dots,\mathbf e_r$이므로 독립이다. $R$의 다른 열은 $r$행 아래가 모두 $0$이므로 $\mathbf e_1,\dots,\mathbf e_r$의 선형결합이다.
+
+    [@prp-invariant]의 (다)에 의해 $A$의 열들도 같은 관계를 만족한다. 따라서 $A$의 피벗 자리 열들은 독립이고, 나머지 열은 이들의 선형결합이다.
+
+(다) 영공간
+
+:   얻은 해를 $\mathbf s_1,\dots,\mathbf s_{n-r}$이라 하자. 자유변수 자리만 보면 $\mathbf s_j$는 $j$번째만 $1$이고 나머지는 $0$이다. 그러므로 $\sum t_j\mathbf s_j=\mathbf 0$이면 모든 $t_j=0$, 즉 독립이다.
+
+    생성하는지 보자. $\mathbf x$가 해이고 자유변수의 값이 $t_1,\dots,t_{n-r}$이면 $\mathbf x-\sum t_j\mathbf s_j$도 해이며 자유변수가 모두 $0$이다. 자유변수가 피벗변수를 정하므로 이 벡터는 $\mathbf 0$이다. 즉 $\mathbf x=\sum t_j\mathbf s_j$다. $\square$
+:::
+
+::: {#exm-read}
+## 세 공간의 기저 구하기
+$$A=\begin{bmatrix}1&2&1&3\\2&4&3&8\\3&6&4&11\end{bmatrix}\quad\longrightarrow\quad R=\begin{bmatrix}1&2&0&1\\0&0&1&2\\0&0&0&0\end{bmatrix}$$
+
+피벗열은 1열과 3열이고, 자유변수는 $x_2,x_4$다.
+
+- **행공간**: $R$의 행에서 $(1,2,0,1)$, $(0,0,1,2)$.
+- **열공간**: $A$의 1열과 3열에서 $(1,2,3)$, $(1,3,4)$.
+- **영공간**: $x_2=1,x_4=0$에서 $(-2,1,0,0)$, $x_2=0,x_4=1$에서 $(-1,0,-2,1)$.
+:::
+
+## 랭크
+
+행공간은 $\mathbb R^n$에, 열공간은 $\mathbb R^m$에 있습니다. 사는 곳부터 다르지만 차원은 늘 같습니다.
+
+::: {#thm-rowcol}
+## 행공간과 열공간의 차원은 같다
+모든 행렬 $A$에 대해 $\dim C(A)=\dim C(A^{\mathsf T})$다.
+:::
+
+::: {.proof}
+[@thm-read]의 (가)와 (나)에 의해 둘 다 피벗의 개수 $r$과 같다. $\square$
+:::
+
+::: {#def-rank}
+## 랭크
+$A$의 열공간의 차원을 $A$의 **랭크**라 하고 $\operatorname{rank}A$로 쓴다.
+:::
+
+랭크는 피벗의 개수이고, 독립인 열의 최대 개수이며, 독립인 행의 최대 개수이기도 합니다. "겹치는 것을 뺀 진짜 식의 개수"라고 읽어도 좋습니다.
+
+::: {#thm-ranknull}
+## 랭크 정리
+$m\times n$ 행렬 $A$에 대해
+$$\operatorname{rank}A+\dim N(A)=n.$$
+:::
+
+::: {.proof}
+$n$개의 열은 피벗열이거나 아니다. 피벗열은 $\operatorname{rank}A$개다. 피벗이 없는 열은 자유변수에 해당하고, 그 개수는 [@thm-read]의 (다)에 의해 $\dim N(A)$다. $\square$
+:::
+
+미지수 $n$개 중 $\operatorname{rank}A$개는 식이 묶어 두고, 남은 만큼 해가 자유롭다는 뜻입니다.
+
+## 네 부분공간
+
+::: {#def-leftnull}
+## 왼쪽 영공간
+$A^{\mathsf T}$의 영공간 $N(A^{\mathsf T})=\{\mathbf y\in\mathbb R^m : A^{\mathsf T}\mathbf y=\mathbf 0\}$을 $A$의 **왼쪽 영공간**이라 한다.
+:::
+
+$A^{\mathsf T}\mathbf y=\mathbf 0$을 전치하면 $\mathbf y^{\mathsf T}A=\mathbf 0^{\mathsf T}$입니다. $\mathbf y$가 $A$의 왼쪽에 곱해지므로 이런 이름이 붙었습니다. 왼쪽 영공간의 벡터는 $A$의 행들 사이의 선형관계를 알려 줍니다.
+
+::: {#cor-four}
+## 네 부분공간의 차원
+$m\times n$ 행렬 $A$의 랭크가 $r$이면 다음과 같다.
+
+| 부분공간 | 어디에 있나 | 차원 |
+|---|:-:|:-:|
+| 행공간 $C(A^{\mathsf T})$ | $\mathbb R^n$ | $r$ |
+| 영공간 $N(A)$ | $\mathbb R^n$ | $n-r$ |
+| 열공간 $C(A)$ | $\mathbb R^m$ | $r$ |
+| 왼쪽 영공간 $N(A^{\mathsf T})$ | $\mathbb R^m$ | $m-r$ |
+:::
+
+::: {.proof}
+앞의 셋은 이미 보였다. $A^{\mathsf T}$는 $n\times m$ 행렬이고 [@thm-rowcol]에 의해 랭크가 $r$이다. $A^{\mathsf T}$에 [@thm-ranknull]을 쓰면 $\dim N(A^{\mathsf T})=m-r$이다. $\square$
+:::
+
+```{python}
+#| label: fig-four
+#| fig-cap: "$A=\\begin{bmatrix}1&2\\\\3&6\\end{bmatrix}$의 네 부분공간. 왼쪽은 $\\mathbf{x}$가 사는 $\\mathbb{R}^2$, 오른쪽은 $\\mathbf{b}$가 사는 $\\mathbb{R}^2$이다."
+#| fig-alt: "왼쪽 평면에 행공간과 영공간, 오른쪽 평면에 열공간과 왼쪽 영공간이 각각 직교하는 두 직선으로 그려져 있다."
+from _fig import *
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.9))
+t = np.array([-5, 5])
+for ax, p, q, a, b, pa, pb in [
+    (axs[0], (1, 2), (-2, 1), r"$C(A^{\mathsf{T}})$", "$N(A)$", (1.45, 2.3), (-2.9, .75)),
+    (axs[1], (1, 3), (-3, 1), "$C(A)$", r"$N(A^{\mathsf{T}})$", (1.05, 2.3), (-2.9, 1.75))]:
+    plane(ax)
+    ax.plot(t * p[0], t * p[1], color=BLUE, lw=2.5); ax.plot(t * q[0], t * q[1], color=RED, lw=2.5)
+    ax.text(*pa, a, color=BLUE, fontsize=15); ax.text(*pb, b, color=RED, fontsize=15, va="top")
+plt.tight_layout(); plt.show()
+```
+
+그림에서 두 직선은 직각으로 만납니다. 우연이 아닙니다. 이유는 내적을 배우는 9장에서 밝힙니다.
+
+::: {#exm-left}
+## 왼쪽 영공간
+[@exm-read]의 $A$는 $3\times4$이고 랭크가 $2$이므로 왼쪽 영공간은 $3-2=1$차원이다. $A$의 3행은 1행과 2행의 합이므로 $(1,1,-1)$이 그 기저다.
+:::
+
+## 랭크로 보는 해의 개수
+
+::: {#thm-ranksol}
+## 랭크와 해
+$m\times n$ 행렬 $A$의 랭크를 $r$이라 하자.
+
+(가) 모든 $\mathbf b\in\mathbb R^m$에 대해 $A\mathbf x=\mathbf b$의 해가 있다는 것은 $r=m$이라는 것과 같다.
+
+(나) 모든 $\mathbf b$에 대해 $A\mathbf x=\mathbf b$의 해가 많아야 하나라는 것은 $r=n$이라는 것과 같다.
+
+(다) $m=n$일 때, $A$가 가역이라는 것은 $r=n$이라는 것과 같다.
+:::
+
+::: {.proof}
+(가)
+
+:   모든 $\mathbf b$에 대해 해가 있다는 것은 $C(A)=\mathbb R^m$이라는 뜻이다. [따름정리 4.9.2](04-basis-dimension.qmd#subdim-cor)에 의해 이는 $\dim C(A)=m$과 같다.
+
+(나)
+
+:   [정리 2.6](02-matrices.qmd#structure-thm)에 의해, 해가 있을 때 해가 하나뿐이라는 것은 $N(A)=\{\mathbf 0\}$과 같다. $\mathbf b=\mathbf 0$일 때는 해가 항상 있으므로, 모든 $\mathbf b$에 대해 해가 많아야 하나라는 것도 $N(A)=\{\mathbf 0\}$과 같다. [@thm-ranknull]에 의해 이는 $r=n$과 같다.
+
+(다)
+
+:   [정리 2.11](02-matrices.qmd#imt-thm)에 의해 $A$가 가역이라는 것은 $N(A)=\{\mathbf 0\}$이라는 것과 같고, 이는 다시 $r=n$과 같다. $\square$
+:::
+
+::: {#prp-rankprod}
+## 곱의 랭크
+곱할 수 있는 두 행렬 $A,B$에 대해 $\operatorname{rank}(AB)\le\operatorname{rank}A$이고 $\operatorname{rank}(AB)\le\operatorname{rank}B$다.
+:::
+
+::: {.proof}
+$\operatorname{rank}(AB)\le\operatorname{rank}A$
+
+:   $AB$의 열은 $A\mathbf b_j$ 꼴이므로 $C(A)$에 속한다. 따라서 $C(AB)\subseteq C(A)$이고 차원도 그만큼 작거나 같다.
+
+$\operatorname{rank}(AB)\le\operatorname{rank}B$
+
+:   전치를 하면 랭크가 그대로이므로 앞의 결과를 쓸 수 있다.
+    $$\operatorname{rank}(AB)=\operatorname{rank}(B^{\mathsf T}A^{\mathsf T})\le\operatorname{rank}B^{\mathsf T}=\operatorname{rank}B\qquad\square$$
+:::
+
+곱하면 정보가 줄어들 수는 있어도 늘어나지는 않는다는 뜻입니다.
+
+## 연습문제
+
+::: {.exercise}
+$A=\begin{bmatrix}1&1&1\\1&2&3\\2&3&4\end{bmatrix}$의 랭크와 영공간의 기저를 구하라.
+:::
+
+::: {.solution}
+$R_2-R_1$, $R_3-2R_1$을 하면 2행과 3행이 모두 $(0,1,2)$가 된다. 따라서 기약행사다리꼴은 $\begin{bmatrix}1&0&-1\\0&1&2\\0&0&0\end{bmatrix}$이고 랭크는 $2$다. $x_3=1$로 두면 영공간의 기저 $(1,-2,1)$을 얻는다.
+:::
+
+::: {.exercise}
+$3\times5$ 행렬의 영공간은 적어도 몇 차원인가?
+:::
+
+::: {.solution}
+랭크는 행의 개수 $3$을 넘지 못하므로 $\dim N(A)=5-\operatorname{rank}A\ge2$다.
+:::
+
+::: {.exercise}
+랭크가 $1$인 $m\times n$ 행렬은 $\mathbf 0$이 아닌 열벡터 $\mathbf u,\mathbf v$로 $\mathbf u\mathbf v^{\mathsf T}$ 꼴로 쓸 수 있음을 보여라.
+:::
+
+::: {.solution}
+열공간이 1차원이므로 기저를 $\mathbf u$라 하자. 각 열은 $\mathbf a_j=v_j\mathbf u$ 꼴이다. $\mathbf v=(v_1,\dots,v_n)$이라 하면
+$$A=\begin{bmatrix}v_1\mathbf u&\cdots&v_n\mathbf u\end{bmatrix}=\mathbf u\mathbf v^{\mathsf T}$$
+이다. $A\ne O$이므로 $\mathbf v\neq\mathbf 0$이다.
+:::

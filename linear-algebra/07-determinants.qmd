@@ -1,0 +1,290 @@
+---
+title: "[7장]{.chapter-no} 행렬식"
+pagetitle: "7장 행렬식"
+chapter: 7
+jupyter: python3
+---
+
+선형변환은 도형을 늘이고 기울이고 납작하게 만듭니다. 그때 넓이나 부피가 몇 배가 되는지를 나타내는 수가 **행렬식**입니다. 이 수가 $0$이면 공간이 납작해져 되돌릴 수 없고, $0$이 아니면 되돌릴 수 있습니다.
+
+## 넓이에서 출발하기
+
+::: {#prp-area}
+## 평행사변형의 넓이
+$\mathbf a=(a,b)$, $\mathbf b=(c,d)$를 두 변으로 하는 평행사변형의 넓이는 $|ad-bc|$다.
+:::
+
+::: {.proof}
+두 벡터가 이루는 각을 $\theta$라 하면 넓이는 $S=|\mathbf a||\mathbf b|\sin\theta$다. 고등학교에서 배운 $\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$를 쓰면
+$$\begin{aligned}S^2&=|\mathbf a|^2|\mathbf b|^2(1-\cos^2\theta)=|\mathbf a|^2|\mathbf b|^2-(\mathbf a\cdot\mathbf b)^2\\
+&=(a^2+b^2)(c^2+d^2)-(ac+bd)^2=(ad-bc)^2\end{aligned}$$
+이다. $\square$
+:::
+
+$ad-bc$는 2장의 역행렬 공식에 나온 바로 그 수입니다. 넓이가 어떤 규칙을 따르는지 살펴봅시다.
+
+```{python}
+#| label: fig-area
+#| fig-cap: "왼쪽: 한 변을 2배로 늘이면 넓이도 2배가 된다. 오른쪽: 한 변에 다른 변의 상수배를 더해도 밑변과 높이가 같으므로 넓이는 그대로다."
+#| fig-alt: "한 변을 두 배로 늘인 평행사변형과, 옆으로 밀어 넓이가 그대로인 평행사변형"
+from _fig import *
+fig, axs = plt.subplots(1, 2, figsize=(8.6, 3.1))
+def para(ax, p, q, c, al, ls="-"):
+    P = np.array([[0, 0], p, np.add(p, q), q, [0, 0]]).T
+    ax.fill(*P, color=c, alpha=al, lw=0); ax.plot(*P, color=c, lw=1.8, ls=ls)
+ax = axs[0]; plane(ax, (-.4, 5.6), (-.5, 2.4))
+para(ax, (4, .6), (.7, 1.5), RED, .13); para(ax, (2, .3), (.7, 1.5), BLUE, .25)
+ax.text(1.35, .75, "$S$", fontsize=16, color=BLUE); ax.text(3.35, 1.05, "$S$", fontsize=16, color=RED)
+ax = axs[1]; plane(ax, (-.4, 5.6), (-.5, 2.4))
+para(ax, (2.2, 0), (.4, 1.6), BLUE, .25); para(ax, (2.2, 0), (2.6, 1.6), RED, .13)
+arrow(ax, (.4, 1.85), (2.6, 1.85), GRAY); ax.text(1.25, 1.98, r"$+\,\mathbf{a}$", fontsize=14)
+ax.text(1.05, -.4, r"$\mathbf{a}$", fontsize=14)
+plt.tight_layout(); plt.show()
+```
+
+두 변을 맞바꾸면 $ad-bc$의 부호가 바뀝니다. 넓이의 크기는 같지만 "방향"이 뒤집힌 것으로 봅니다. 부호까지 기억하면 계산 규칙이 훨씬 깔끔해집니다.
+
+## 행렬식의 정의
+
+$n\times n$ 행렬로 넓힐 때는 공식 대신 **넓이가 따라야 할 규칙**을 정의로 삼습니다.
+
+::: {#def-det}
+## 행렬식
+$n\times n$ 행렬마다 실수를 하나씩 정하는 함수 $\det$가 다음을 만족하면 **행렬식**이라 한다.
+
+1. $\det I=1$
+2. 두 행을 맞바꾸면 부호가 바뀐다.
+3. 다른 행을 고정하고 한 행만 보면 선형이다. 즉 한 행이 $\mathbf r=a\mathbf r'+b\mathbf r''$이면, 그 행을 $\mathbf r',\mathbf r''$으로 바꾼 행렬을 각각 $A',A''$이라 할 때 $\det A=a\det A'+b\det A''$이다.
+:::
+
+이런 함수가 정말 있는지, 하나뿐인지는 아직 모릅니다. 있다고 하고 무엇이 따라 나오는지 먼저 봅시다.
+
+성질 3은 **행 하나마다** 선형이라는 뜻입니다. $\det(A+B)=\det A+\det B$라는 뜻이 아닙니다.
+
+::: {#prp-detprops}
+## 정의에서 따라 나오는 성질
+(가) 두 행이 같으면 $\det A=0$이다.
+
+(나) 한 행에 다른 행의 상수배를 더해도 $\det A$는 그대로다.
+
+(다) 모두 $0$인 행이 있으면 $\det A=0$이다.
+
+(라) 삼각행렬의 행렬식은 대각성분의 곱이다. 여기서 **삼각행렬**이란 대각선의 한쪽이 모두 $0$인 정사각행렬이다.
+:::
+
+::: {.proof}
+(가)
+
+:   같은 두 행을 맞바꾸면 행렬은 그대로인데 부호는 바뀐다. $\det A=-\det A$이므로 $\det A=0$이다.
+
+(나)
+
+:   $i$행에 $j$행의 $c$배를 더했다고 하자. 성질 3에 의해 새 행렬식은 $\det A+c\det A'$이다. $A'$은 $i$행 자리에 $j$행이 들어간 행렬이므로 두 행이 같고, (가)에 의해 $\det A'=0$이다.
+
+(다)
+
+:   그 행을 $0\cdot\mathbf r$로 보고 성질 3을 쓰면 $0$이 나온다.
+
+(라)
+
+:   **대각성분이 모두 $0$이 아닐 때.** 한 행에 다른 행의 상수배를 더해 대각선 밖을 모두 $0$으로 만들 수 있다. 이때 행렬식과 대각성분은 바뀌지 않는다. 이제 각 행에서 대각성분 $d_i$를 꺼내면 $d_1d_2\cdots d_n\det I=d_1d_2\cdots d_n$이다.
+
+    **대각성분에 $0$이 있을 때.** 대각선 아래가 모두 $0$이고 $i$번째 대각성분이 $0$이라 하자. 처음 $i$개의 열은 위쪽 $i-1$개 성분 말고는 모두 $0$이므로 종속이다. 대각선 위가 모두 $0$일 때는 처음 $i$개의 행이 같은 이유로 종속이다. 어느 쪽이든 랭크가 $n$보다 작다. 이제 행 더하기와 교환만으로 행사다리꼴을 만들면 모두 $0$인 행이 생기므로 (다)에 의해 행렬식이 $0$이다. 대각성분의 곱도 $0$이다. $\square$
+:::
+
+이제 계산할 수 있습니다. **소거법으로 삼각행렬을 만들고 대각성분을 곱하되, 행을 바꿀 때마다 부호를 바꾸면 됩니다.**
+
+::: {#exm-det}
+## 소거법으로 계산하기
+$$\det\begin{bmatrix}1&2&3\\2&5&3\\1&0&8\end{bmatrix}
+=\det\begin{bmatrix}1&2&3\\0&1&-3\\0&-2&5\end{bmatrix}
+=\det\begin{bmatrix}1&2&3\\0&1&-3\\0&0&-1\end{bmatrix}=-1$$
+첫째 등호는 $R_2-2R_1$과 $R_3-R_1$, 둘째 등호는 $R_3+2R_2$다. 행을 더하기만 했으므로 값이 바뀌지 않는다.
+:::
+
+## 존재와 유일성
+
+$n\times n$ 행렬 $A$에서 $i$행과 $j$열을 지운 $(n-1)\times(n-1)$ 행렬을 $A_{ij}$로 쓰겠습니다.
+
+::: {#thm-exist}
+## 행렬식은 꼭 하나 있다
+각 $n$에 대해 행렬식은 하나뿐이다. $n=1$이면 $\det[a]=a$이고, $n\ge2$이면
+$$\det A=\sum_{i=1}^n(-1)^{i+1}a_{i1}\det A_{i1}$$
+이다.
+:::
+
+::: {.proof note="존재 부분은 처음 읽을 때 넘어가도 좋다"}
+유일하다
+
+:   소거법으로 $A$를 삼각행렬로 만들 수 있고, 각 단계에서 행렬식이 어떻게 바뀌는지는 정의와 [@prp-detprops]로 정해진다. 그러므로 $\det A$의 값은 하나로 정해진다.
+
+존재한다
+
+:   $n$에 대한 귀납법을 쓴다. $n=1$은 분명하다. $(n-1)\times(n-1)$ 행렬의 행렬식이 있다고 하고, 정리의 식으로 정한 함수가 세 성질을 만족하는지 확인한다.
+
+    **성질 1.** $A=I$이면 $i=1$인 항만 남아 $1\cdot\det I=1$이다.
+
+    **성질 3.** $k$행만 움직인다고 하자. $i=k$인 항에서는 $a_{k1}$이 $k$행에 대해 선형이고 $A_{k1}$은 $k$행과 무관하다. $i\neq k$인 항에서는 $a_{i1}$이 무관하고 $\det A_{i1}$이 귀납 가정에 의해 $k$행에 대해 선형이다. 따라서 합도 선형이다.
+
+    **성질 2.** 먼저 이웃한 $k$행과 $k+1$행을 맞바꾼 행렬을 $B$라 하자.
+
+    - $i\ne k,k+1$이면 $B_{i1}$은 $A_{i1}$에서 두 행을 바꾼 것이므로 항의 부호가 바뀐다.
+    - $b_{k1}=a_{k+1,1}$이고 $B_{k1}=A_{k+1,1}$이므로 $B$의 $k$번째 항은 $A$의 $k+1$번째 항과 부호만 다르다. $B$의 $k+1$번째 항과 $A$의 $k$번째 항도 마찬가지다.
+
+    따라서 이웃한 행을 바꾸면 부호가 바뀐다. 거리가 $d$인 두 행의 교환은 이웃한 행의 교환 $2d-1$번으로 할 수 있고 $2d-1$은 홀수이므로, 이때도 부호가 바뀐다. $\square$
+:::
+
+$n=2$이면 이 공식은 $\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-cb$가 되어 처음의 식과 맞습니다.
+
+## 행렬식의 핵심 성질
+
+::: {#thm-detinv}
+## 행렬식과 가역성
+$A$가 가역이라는 것은 $\det A\neq0$이라는 것과 같다.
+:::
+
+::: {.proof}
+행연산을 하면 행렬식은 부호가 바뀌거나, $0$이 아닌 수가 곱해지거나, 그대로다. 그러므로 $A$의 기약행사다리꼴을 $R$이라 하면 $\det A\ne0$은 $\det R\neq0$과 같다.
+
+$A$가 가역일 때
+
+:   $R=I$이므로 $\det R=1\ne0$이다.
+
+$A$가 가역이 아닐 때
+
+:   피벗이 $n$개보다 적으므로 $R$에 모두 $0$인 행이 있고 $\det R=0$이다. $\square$
+:::
+
+::: {#thm-detprod}
+## 곱의 행렬식
+$n\times n$ 행렬 $A,B$에 대해 $\det(AB)=\det A\,\det B$다.
+:::
+
+::: {.proof}
+$B$가 가역이 아닐 때
+
+:   [명제 5.10](05-rank.qmd#rankprod-prp)에 의해 $\operatorname{rank}(AB)\le\operatorname{rank}B<n$이므로 $AB$도 가역이 아니다. [@thm-detinv]에 의해 양변이 모두 $0$이다.
+
+$B$가 가역일 때
+
+:   $B$를 고정하고 $f(A)=\dfrac{\det(AB)}{\det B}$라 하자. $AB$의 $i$행은 ($A$의 $i$행)$\,B$다. 이로부터 $f$가 행렬식의 세 성질을 만족함을 알 수 있다.
+
+    1. $f(I)=\det B/\det B=1$
+    2. $A$의 두 행을 바꾸면 $AB$의 두 행도 바뀌므로 부호가 바뀐다.
+    3. $A$의 한 행에 대해 $AB$의 그 행이 선형이므로 $f$도 선형이다.
+
+    행렬식은 하나뿐이므로 $f(A)=\det A$다. $\square$
+:::
+
+변환을 이어서 하면 부피의 배율은 곱해진다는 뜻입니다.
+
+::: {#cor-detinv}
+## 역행렬과 닮은 행렬의 행렬식
+$A$가 가역이면 $\det A^{-1}=\dfrac1{\det A}$이다. 또 닮은 두 행렬은 행렬식이 같다.
+:::
+
+::: {.proof}
+$\det A\,\det A^{-1}=\det I=1$이다. 또 $\det(P^{-1}AP)=\det P^{-1}\det A\det P=\det A$다. $\square$
+:::
+
+::: {#thm-dettrans}
+## 전치행렬의 행렬식
+$\det A^{\mathsf T}=\det A$. 따라서 행에 대해 성립하는 성질은 모두 열에 대해서도 성립한다.
+:::
+
+::: {.proof}
+$A$가 가역이 아닐 때
+
+:   $\operatorname{rank}A^{\mathsf T}=\operatorname{rank}A<n$이므로 양변이 모두 $0$이다.
+
+$A$가 가역일 때
+
+:   [정리 2.11](02-matrices.qmd#imt-thm)에 의해 $A=E_1\cdots E_k$로 쓸 수 있다($E_i$는 기본행렬). $\det A^{\mathsf T}=\det E_k^{\mathsf T}\cdots\det E_1^{\mathsf T}$이므로 기본행렬에서 $\det E^{\mathsf T}=\det E$임을 보이면 된다.
+
+    - 교환과 상수배에 해당하는 기본행렬은 대칭이므로 $E^{\mathsf T}=E$다.
+    - 더하기에 해당하는 기본행렬은 대각성분이 모두 $1$인 삼각행렬이고 전치해도 그렇다. 둘 다 행렬식이 $1$이다. $\square$
+:::
+
+## 여인수 전개
+
+::: {#def-cofactor}
+## 여인수
+$C_{ij}=(-1)^{i+j}\det A_{ij}$를 $A$의 $(i,j)$ **여인수**라 한다.
+:::
+
+::: {#thm-cofactor}
+## 여인수 전개
+어떤 열 $j$나 어떤 행 $i$를 골라도
+$$\det A=\sum_{i=1}^na_{ij}C_{ij}=\sum_{j=1}^na_{ij}C_{ij}$$
+이다. 가운데는 $j$열에 대한 전개, 오른쪽은 $i$행에 대한 전개다.
+:::
+
+::: {.proof}
+열에 대한 전개
+
+:   $j$열을 왼쪽 이웃과 차례로 $j-1$번 바꾸어 맨 앞으로 보낸 행렬을 $B$라 하자. [@thm-dettrans]에 의해 열을 바꿀 때마다 부호가 바뀌므로 $\det A=(-1)^{j-1}\det B$다. $b_{i1}=a_{ij}$이고 $B_{i1}=A_{ij}$이므로 [@thm-exist]의 식에서
+    $$\det A=(-1)^{j-1}\sum_i(-1)^{i+1}a_{ij}\det A_{ij}=\sum_i(-1)^{i+j}a_{ij}\det A_{ij}.$$
+
+행에 대한 전개
+
+:   $A^{\mathsf T}$를 열에 대해 전개하고 $\det A^{\mathsf T}=\det A$를 쓴다. $\square$
+:::
+
+$0$이 많은 행이나 열을 고르면 계산이 짧아집니다.
+
+::: {#exm-cofactor}
+## 0이 많은 열 고르기
+2열에서 $0$이 아닌 성분은 $6$ 하나뿐이므로
+$$\det\begin{bmatrix}2&0&1\\3&0&4\\5&6&7\end{bmatrix}=(-1)^{3+2}\cdot6\cdot\det\begin{bmatrix}2&1\\3&4\end{bmatrix}=-6\cdot5=-30.$$
+:::
+
+::: {#thm-cramer}
+## 크라메르 공식
+$A$가 가역이면 $A\mathbf x=\mathbf b$의 해는
+$$x_j=\frac{\det A_j(\mathbf b)}{\det A}$$
+이다. 여기서 $A_j(\mathbf b)$는 $A$의 $j$열을 $\mathbf b$로 바꾼 행렬이다.
+:::
+
+::: {.proof}
+단위행렬의 $j$열을 $\mathbf x$로 바꾼 행렬을 $I_j(\mathbf x)$라 하자. $A\mathbf e_k=\mathbf a_k$이고 $A\mathbf x=\mathbf b$이므로 $A\,I_j(\mathbf x)=A_j(\mathbf b)$다. 양변의 행렬식을 구하면
+$$\det A\cdot\det I_j(\mathbf x)=\det A_j(\mathbf b)$$
+이다. $I_j(\mathbf x)$를 $j$행에 대해 전개하면 $\det I_j(\mathbf x)=x_j$다. $\square$
+:::
+
+::: {#cor-adjugate}
+## 역행렬 공식
+$A$가 가역이면 $(A^{-1})_{ij}=\dfrac{C_{ji}}{\det A}$이다. 첨자의 순서가 뒤집히는 데 주의한다.
+:::
+
+::: {.proof}
+$A^{-1}$의 $j$열은 $A\mathbf x=\mathbf e_j$의 해다. 크라메르 공식에 의해 그 $i$번째 성분은 $\det A_i(\mathbf e_j)/\det A$다. $A_i(\mathbf e_j)$를 $i$열에 대해 전개하면 $j$행의 $1$만 남아 $C_{ji}$가 된다. $\square$
+:::
+
+두 공식은 이론에서 유용하지만, 실제 계산은 소거법이 훨씬 빠릅니다.
+
+## 연습문제
+
+::: {.exercise}
+$\det\begin{bmatrix}0&1&2\\1&0&3\\4&-3&8\end{bmatrix}$를 소거법으로 구하라.
+:::
+
+::: {.solution}
+1행과 2행을 바꾸면 부호가 바뀐다. 이어서 $R_3-4R_1$, $R_3+3R_2$를 하면
+$$-\det\begin{bmatrix}1&0&3\\0&1&2\\4&-3&8\end{bmatrix}=-\det\begin{bmatrix}1&0&3\\0&1&2\\0&-3&-4\end{bmatrix}=-\det\begin{bmatrix}1&0&3\\0&1&2\\0&0&2\end{bmatrix}=-2.$$
+:::
+
+::: {.exercise}
+$A$가 $3\times3$ 행렬이고 $\det A=5$일 때 $\det(2A)$는?
+:::
+
+::: {.solution}
+세 행에서 각각 $2$를 꺼내므로 $2^3\cdot5=40$이다. $10$이 아니다.
+:::
+
+::: {.exercise}
+$n$이 홀수이고 $A^{\mathsf T}=-A$인 $n\times n$ 행렬은 가역이 아님을 보여라.
+:::
+
+::: {.solution}
+$\det A=\det A^{\mathsf T}=\det(-A)=(-1)^n\det A=-\det A$이므로 $\det A=0$이다.
+:::
